@@ -1,0 +1,8 @@
+{
+  "method": "analytic",
+  "model_version": "cardona_v29",
+  "interpretation": "comparative hazard-adjusted risk baseline, not a city probabilistic loss model",
+  "engine": "_code/giri/r_ph_downscale.py",
+  "output": "step_07_r_ph_city_full_6275.parquet",
+  "rows": 5862
+}
