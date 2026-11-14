@@ -1,7 +1,7 @@
 """Additive, offline validation composite. All points and correlations read/recomputed locally."""
 from common import *
 from scipy.stats import pearsonr,spearmanr,t as student_t
-from matplotlib.colors import TwoSlopeNorm
+from matplotlib.colors import TwoSlopeNorm,LinearSegmentedColormap
 import matplotlib.patheffects as pe
 from matplotlib.transforms import Bbox
 from matplotlib.patches import FancyBboxPatch
@@ -77,9 +77,9 @@ def export_polished(fig,stem,c,caption):
 
 def density(ax,x,y,color='#9BB5C8',alpha=.35):
  xx=np.linspace(min(x),max(x),55);yy=np.linspace(min(y),max(y),55);gx,gy=np.meshgrid(xx,yy);z=gaussian_kde(np.vstack([x,y]))(np.vstack([gx.ravel(),gy.ravel()])).reshape(gx.shape)
- ax.contourf(gx,gy,z,levels=5,colors=[color],alpha=alpha,zorder=0);ax.contour(gx,gy,z,levels=5,colors=color,linewidths=.45,alpha=.65,zorder=1)
+ pos=z[z>0];levels=np.unique(np.quantile(pos,[.48,.65,.78,.89,.96,1]));ax.contourf(gx,gy,z,levels=levels,colors=[color],alpha=alpha,zorder=0);ax.contour(gx,gy,z,levels=levels,colors=color,linewidths=.45,alpha=.65,zorder=1)
 def main():
- c=data();fig=plt.figure(figsize=(183/25.4,200/25.4),dpi=300);fig._panel_count=6;matplotlib.rcParams.update({'font.size':5.5});extra={}
+ c=data();e_pills=[];e_dividers=[];f_values=[];f_references=[];tile_audits=[];fig=plt.figure(figsize=(183/25.4,200/25.4),dpi=300);fig._panel_count=6;matplotlib.rcParams.update({'font.size':5.5});extra={}
  old=lambda name:load(OUT/'source_data'/f'fig6_{name}_v2.csv')
  country=old('a');country=country.merge(c.groupby('iso3').agg(pop=('pop_2025','sum'),income_group=('income_group','first'),q25=('gciri',lambda x:x.quantile(.25)),q75=('gciri',lambda x:x.quantile(.75)),weighted_mean=('gciri',lambda x:np.average(x,weights=c.loc[x.index,'pop_2025']))),on='iso3')
  # a: full-city density fan and separate country spread spine.
@@ -93,18 +93,22 @@ def main():
  spine=axis_mm(fig,[12,123,49,23]);rank=country[country.n_cities.ge(3)].nlargest(10,'pop').sort_values('gciri_mean');
  for i,r in enumerate(rank.itertuples()):
   col=INCOME_COLORS.get(r.income_group,'#9BA8B0');spine.plot([r.gciri_min,r.gciri_max],[i,i],color=col,lw=.65);spine.plot([r.q25,r.q75],[i,i],color=col,lw=2.4,solid_capstyle='round');spine.plot([r.official_giri,r.gciri_mean],[i,i],color='#667984',lw=.65);spine.scatter(r.official_giri,i,marker='D',s=9,fc='white',ec='#162830',lw=.5,zorder=4);spine.scatter(r.gciri_mean,i,s=7,color=col,zorder=5)
- spine.set(xlim=(0,100),ylim=(-.6,9.6),yticks=range(10),yticklabels=rank.iso3,xticks=[0,50,100],xlabel='Domestic city spread · D national');setup(spine);spine.tick_params(labelsize=5,length=1,pad=1);spine.xaxis.label.set_size(5.2);save('a_country_spine',rank);save('a_quantile_fan',fan);save('a_city_density',c[['city','iso3','pop_2025','official_giri','gciri']])
+ spine.set(xlim=(0,100),ylim=(-.6,9.6),yticks=range(10),yticklabels=rank.iso3,xticks=[0,50,100],xlabel='City GCIRI range & IQR');setup(spine);spine.tick_params(labelsize=5,length=1,pad=1);spine.xaxis.label.set_size(5.2);spine.legend(handles=[Line2D([],[],marker='o',color=P['blue'],ls='none',ms=2.5,label='City mean'),Line2D([],[],marker='D',color='#162830',mfc='white',ls='none',ms=2.5,label='Official GIRI')],loc='upper left',bbox_to_anchor=(1.01,1.05),ncol=1,fontsize=5,frameon=False,handletextpad=.25,columnspacing=.8);save('a_country_spine',rank);save('a_quantile_fan',fan);save('a_city_density',c[['city','iso3','pop_2025','official_giri','gciri']])
  # b: standardized within-country residuals, geographic context, profile and matrix.
  master=pd.read_parquet(ROOT/'_outputs/master_v27_6/master_v28_ucdb.parquet');d=c.merge(master[['ucdb_id','exp_ntl_city__RAW']],on='ucdb_id',validate='one_to_one');d=d[d.groupby('iso3').city.transform('size').ge(3)].copy();d['log_ntl']=np.log1p(d.exp_ntl_city__RAW)
  for col in ['log_ntl']+METRICS+['r_ph_city']:
   dm=d[col]-d.groupby('iso3')[col].transform('mean');d[col+'_z']=dm/dm.std(ddof=1)
  x=d.log_ntl_z.to_numpy();y=d.restorative_strength_z.to_numpy();beta=float(x@y/(x@x));d['rest_ntl_residual']=y-beta*x;d['decile']=pd.qcut(pd.Series(x,index=d.index).rank(method='first'),10,labels=False);assert len(d)==5819 and d.iso3.nunique()==127;assert abs(d.rest_ntl_residual.mean())<1e-12 and abs(x@d.rest_ntl_residual)<1e-8
  save('b_city_residual',d[['city','city_name','iso3','ucdb_id','lon','lat','pop_2025','income_group','log_ntl_z','restorative_strength_z','rest_ntl_residual','decile']]);extra['residual']={'n':len(d),'countries':127,'beta':beta,'pearson_r':pearsonr(x,y).statistic,'mean_country_r':float(d.groupby('iso3').apply(lambda z:pearsonr(z.log_ntl_z,z.restorative_strength_z).statistic if z.log_ntl_z.std()>0 and z.restorative_strength_z.std()>0 else np.nan,include_groups=False).mean()),'percentiles':d.rest_ntl_residual.quantile([.01,.05,.25,.5,.75,.95,.99]).to_dict(),'interpretation':'Descriptive OLS residual, not truth error or causal institutional effect. North/South are income-group proxies.'}
- b=map_mm(fig,[75,148,91,39],c,False);tag_mm(fig,68,198,'b');b.set_aspect('equal');b.scatter(d.lon,d.lat,c=d.rest_ntl_residual,s=1+10*np.sqrt(d.pop_2025/d.pop_2025.max()),cmap=CMAP_RESILIENCE_SCORE,norm=TwoSlopeNorm(vcenter=0,vmin=-1.8,vmax=1.8),ec='white',lw=.08,transform=ccrs.PlateCarree(),zorder=4,rasterized=True);b.apply_aspect();b._offshore=True
+ residual_cmap=LinearSegmentedColormap.from_list('rose_pearl_sapphire',['#A62B38','#DE7A82','#F4ECE8','#6B9EC2','#1B4F7A']);b=map_mm(fig,[75,148,91,39],c,False);b.set_facecolor('white');ocean=Rectangle((0,0),1,1,transform=b.transAxes,fc='#F3F7FA',ec='none',zorder=-10);b.add_patch(ocean);ocean.set_clip_path(b.patch);
+ country_mean=d.groupby('iso3').gciri.mean();geo=geography()
+ for row in geo.itertuples():
+  code=row.ISO_A3_EH if row.ISO_A3_EH in country_mean else row.ADM0_A3;col=light(CMAP_RESILIENCE_SCORE(NORM(country_mean[code])),.62) if code in country_mean else '#E4EAEE';b.add_geometries([row.geometry],ccrs.PlateCarree(),facecolor=col,edgecolor='#B8C2CA',linewidth=.3,zorder=2)
+ b.spines['geo'].set_edgecolor('#9AA8B2');b.spines['geo'].set_linewidth(.6);tag_mm(fig,68,198,'b');b.set_aspect('equal');b.scatter(d.lon,d.lat,c=d.rest_ntl_residual,s=2.2+12.8*np.sqrt(d.pop_2025/d.pop_2025.max()),alpha=.90,cmap=residual_cmap,norm=TwoSlopeNorm(vcenter=0,vmin=-1.8,vmax=1.8),ec='white',lw=.08,transform=ccrs.PlateCarree(),zorder=4,rasterized=True);b.apply_aspect();b._offshore=True
  coords=b.projection.transform_points(ccrs.PlateCarree(),d.lon.to_numpy(),d.lat.to_numpy())[:,:2];names=['Tokyo','Singapore','São Paulo','Mumbai','Lagos','Shanghai','Sydney','Johannesburg'];selected=d[d.city_name.isin(names)].drop_duplicates('city_name').head(8);labels=[]
  for r in selected.itertuples():q=b.projection.transform_point(r.lon,r.lat,ccrs.PlateCarree());labels.append((r.city_name,q[0],q[1],P['blue'] if r.rest_ntl_residual>=0 else P['south']))
  callouts(fig,b,coords[:,0],coords[:,1],labels,radius=np.repeat(.6,len(d)))
- cbax=axis_mm(fig,[87,193,65,1.6]);cb=fig.colorbar(matplotlib.cm.ScalarMappable(norm=TwoSlopeNorm(vcenter=0,vmin=-1.8,vmax=1.8),cmap=CMAP_RESILIENCE_SCORE),cax=cbax,orientation='horizontal',ticks=[-1.8,0,1.8]);cb.ax.tick_params(labelsize=5,length=1,pad=1);text_mm(fig,87,197,'Restorative − VIIRS OLS residual (SD)',fontsize=5.5)
+ cbax=axis_mm(fig,[87,193,65,1.6]);cb=fig.colorbar(matplotlib.cm.ScalarMappable(norm=TwoSlopeNorm(vcenter=0,vmin=-1.8,vmax=1.8),cmap=residual_cmap),cax=cbax,orientation='horizontal',ticks=[-1.8,0,1.8]);cb.ax.tick_params(labelsize=5,length=1,pad=1);text_mm(fig,87,197,'Restorative − VIIRS OLS residual (SD)',fontsize=5.5)
  # Height lock profile to the actual equal-aspect map, not its requested box.
  pos=b.get_position();profile=axis_mm(fig,[169,pos.y0*200,9,pos.height*200]);profile_rows=[]
  def wquant(v,w,qs):order=np.argsort(v);return np.interp(qs,(np.cumsum(w[order])-.5*w[order])/w.sum(),v[order])
@@ -117,20 +121,24 @@ def main():
    out.append((lat,mean,q1,q3));profile_rows.append({'group':name,'latitude':lat,'mean':mean,'q25':q1,'q75':q3,'n_eff':ne})
   arr=np.array(out);profile.plot(arr[:,1],arr[:,0],color=col,lw=.8)
   if name=='All':profile.fill_betweenx(arr[:,0],arr[:,2],arr[:,3],color=P['blue'],alpha=.13,lw=0)
- profile.axvline(0,color='#9CAAB3',lw=.4,ls='--');profile.set(xlim=(-1,1),ylim=(-60,70),xticks=[-1,0,1],yticks=[-60,0,60],xlabel='SD');setup(profile);profile.tick_params(labelsize=5,length=1,pad=1);profile.yaxis.tick_right();profile.xaxis.label.set_size(5);save('b_latitude_profile',pd.DataFrame(profile_rows));text_mm(fig,169,189,'N / S',fontsize=5)
- matrix=axis_mm(fig,[84,125,42,14]);order=['restorative_strength','response_strength','absorptive_strength','gciri','r_ph_city'];mat=np.array([d.groupby('decile')[v+'_z'].mean().values for v in order]);matrix.pcolormesh(np.arange(11)-.5,np.arange(6)-.5,mat,cmap=CMAP_RESILIENCE_SCORE,vmin=-.7,vmax=.8,edgecolors='white',linewidth=.5);matrix.set(ylim=(4.5,-.5),xticks=[0,4,9],xticklabels=['D1','D5','D10'],yticks=range(5),yticklabels=['Rest.','Resp.','Abs.','GCIRI','Risk']);matrix.tick_params(labelsize=5,length=0,pad=1);[sp.set_visible(False) for sp in matrix.spines.values()];mr=[]
+ profile.axvline(0,color='#9CAAB3',lw=.4,ls='--');profile.set(xlim=(-1,1),ylim=(-60,70),xticks=[-1,0,1],yticks=[-60,0,60],xlabel='SD');setup(profile);profile.tick_params(labelsize=5,length=1,pad=1);profile.yaxis.tick_right();profile.xaxis.label.set_size(5);save('b_latitude_profile',pd.DataFrame(profile_rows));profile.legend(handles=[Line2D([],[],color=P['north'],lw=1,label='North'),Line2D([],[],color=P['south'],lw=1,label='South')],loc='lower right',bbox_to_anchor=(1.25,1.04),frameon=False,fontsize=5,handlelength=1,handletextpad=.35,labelspacing=.2)
+ matrix=axis_mm(fig,[82,125,46,14]);order=['restorative_strength','response_strength','absorptive_strength','gciri','r_ph_city'];mat=np.array([d.groupby('decile')[v+'_z'].mean().values for v in order]);matrix.pcolormesh(np.arange(11)-.5,np.arange(6)-.5,mat,cmap=CMAP_RESILIENCE_SCORE,vmin=-.7,vmax=.8,edgecolors='white',linewidth=.5);matrix.set(ylim=(4.5,-.5),xticks=[0,4,9],xticklabels=['D1','D5','D10'],yticks=range(5),yticklabels=['Rest.','Resp.','Abs.','GCIRI','Risk']);matrix.tick_params(labelsize=5,length=0,pad=1);[sp.set_visible(False) for sp in matrix.spines.values()];mr=[]
  for i,v in enumerate(order):
-  r=pearsonr(x,d[v+'_z']).statistic;delta=mat[i,-1]-mat[i,0];matrix.text(10.2,i,f'{r:.2f} {delta:+.2f}',fontsize=5,va='center',clip_on=False);mr.extend({'variable':v,'decile':j+1,'mean_z':val,'pearson_r':r,'D10_minus_D1':delta} for j,val in enumerate(mat[i]))
- text_mm(fig,128,141,'r    Δ',fontsize=5);save('b_decile_matrix',pd.DataFrame(mr));gdp=old('b_gdp');card=axis_mm(fig,[150,125,29,14]);card.set(xlim=(0,1),ylim=(-.5,3.7));card.set_xticks([]);card.set_yticks([]);card.set_facecolor('#F9FBFD')
+  r=pearsonr(x,d[v+'_z']).statistic;delta=mat[i,-1]-mat[i,0];matrix.text(10.0,i,f'{r:.2f}',fontsize=5,va='center',clip_on=False);matrix.text(11.0,i,f'{delta:+.2f}',fontsize=5,va='center',clip_on=False)
+  for j in [0,4,9]:
+   color=CMAP_RESILIENCE_SCORE((mat[i,j]+.7)/1.5);matrix.text(j,i,f'{mat[i,j]:.1f}',ha='center',va='center',fontsize=5,color=fpv.contrast_text(color),gid='white_text' if fpv.contrast_text(color)=='white' else None)
+  mr.extend({'variable':v,'decile':j+1,'mean_z':val,'pearson_r':r,'D10_minus_D1':delta} for j,val in enumerate(mat[i]))
+ text_mm(fig,130,141,'r     Δ',fontsize=5);save('b_decile_matrix',pd.DataFrame(mr));gdp=old('b_gdp');card=axis_mm(fig,[144,125,35,14]);card.set(xlim=(0,1),ylim=(-.5,3.7));card.set_xticks([]);card.set_yticks([]);card.set_facecolor('#F9FBFD')
  for i,v in enumerate(order[:4]):
   row=gdp[gdp.variable.eq(v)].iloc[0];col=COLS[METRICS.index(v)];yy=3-i;card.plot([.25,.78],[yy,yy],color='#E6ECEF',lw=2.6,solid_capstyle='round');card.plot([.25,.25+.53*row.pearson_r/.6],[yy,yy],color=col,lw=2.6,solid_capstyle='round');card.text(.02,yy,['Rest.','Resp.','Abs.','GCIRI'][i],va='center',fontsize=5);card.text(.98,yy,f'{row.pearson_r:.2f}',ha='right',va='center',fontsize=5)
  for sp in card.spines.values():sp.set_color('#CBD4DC');sp.set_linewidth(.4)
- text_mm(fig,150,141,'PPP-GDP r · n = 120',fontsize=5)
+ text_mm(fig,144,141,'PPP-GDP r · n = 120',fontsize=5)
  # c: 13x4 corrgram with separate correlation-range and sample-size margins.
- cr=old('c');bench=cr.benchmark.drop_duplicates().tolist();ca=axis_mm(fig,[33,67,28,46]);tag_mm(fig,2,119,'c');values=np.array([[cr[(cr.benchmark.eq(n))&(cr.variable.eq(v))].spearman_rho.iloc[0] for v in METRICS] for n in bench]);from matplotlib.colors import LinearSegmentedColormap
- corrmap=LinearSegmentedColormap.from_list('rose_pearl_teal',['#B8525A','#F8FAFA','#598C78']);ca.pcolormesh(np.arange(5)-.5,np.arange(14)-.5,values,cmap=corrmap,vmin=-.85,vmax=.85,alpha=.22,edgecolors='white',linewidth=.5)
+ cr=old('c');bench=cr.benchmark.drop_duplicates().tolist();ca=axis_mm(fig,[33,67,28,46]);tag_mm(fig,2,119,'c');values=np.array([[cr[(cr.benchmark.eq(n))&(cr.variable.eq(v))].spearman_rho.iloc[0] for v in METRICS] for n in bench])
+ corrmap=LinearSegmentedColormap.from_list('rose_pearl_teal',[(0,'#8C293B'),(.206,'#9E3444'),(.31,'#EBCDD1'),(.5,'#FFFFFF'),(.69,'#D5E6DD'),(.794,'#386D58'),(1,'#20523F')]);
  for i in range(13):
-  for j in range(4):ca.scatter(j,i,s=4+70*abs(values[i,j]),c=[corrmap((values[i,j]+.85)/1.7)],ec='white',lw=.25);ca.text(j,i,f'{values[i,j]:+.2f}',ha='center',va='center',fontsize=5)
+  for j in range(4):
+   value=values[i,j];tile=FancyBboxPatch((j-.46,i-.42),.92,.84,boxstyle='round,pad=0,rounding_size=.07',fc=corrmap((value+.85)/1.7),ec='white',lw=1,zorder=2);ca.add_patch(tile);txt=ca.text(j,i,f'{value:+.2f}',ha='center',va='center',fontsize=5,fontweight='bold',color='white' if abs(value)>=.5 else '#162830',gid='white_text' if abs(value)>=.5 else 'preserve_color',zorder=3);tile_audits.append((tile,txt))
  ca.set(xlim=(-.5,3.5),ylim=(12.5,-.5),yticks=range(13),yticklabels=bench,xticks=range(4),xticklabels=['Abs.','Resp.','Rest.','GCIRI']);ca.xaxis.tick_top();ca.tick_params(labelsize=5,length=0,pad=1.5);[sp.set_visible(False) for sp in ca.spines.values()]
  for lo,hi,col in [(-.5,4.5,P['teal']),(4.5,7.5,P['plum']),(7.5,12.5,P['rose'])]:ca.plot([-.58,-.58],[lo,hi],color=col,lw=2,clip_on=False)
  for boundary in [4.5,7.5]:ca.axhline(boundary,color='#A4AFB7',ls='--',lw=.5)
@@ -138,7 +146,7 @@ def main():
  for i,n in enumerate(bench):
   rr=cr[cr.benchmark.eq(n)];gg=rr[rr.variable.eq('gciri')].iloc[0];span.plot([rr.spearman_rho.min(),rr.spearman_rho.max()],[i,i],color=P['teal'] if gg.spearman_rho>0 else P['rose'],lw=3.3,alpha=.4,solid_capstyle='round');span.scatter(gg.spearman_rho,i,s=9,marker='D',color='#162830');span.text(1.25,i,f'{gg.spearman_rho:+.2f}',ha='left',va='center',fontsize=5);sample.barh(i,np.log10(gg.n),height=.53,color='#7B8D98',alpha=.45);sample.text(4,i,f'{int(gg.n):,}',ha='right',va='center',fontsize=5)
  for ax in [span,sample]:ax.set(ylim=(12.5,-.5),yticks=[],xticks=[]);[sp.set_visible(False) for sp in ax.spines.values()]
- span.set_xlim(-1,2.8);sample.set_xlim(0,4);text_mm(fig,64,115,'Range · ρ',fontsize=5);text_mm(fig,80,115,'log n · n',fontsize=5)
+ span.set_xlim(-1,2.8);sample.set_xlim(0,4);text_mm(fig,70,115,'Span & GCIRI ρ',fontsize=5,ha='center');text_mm(fig,85.5,115,'Sample n',fontsize=5,ha='center')
  # d: joint-density main axes, marginal KDEs, three empirical regimes.
  tag_mm(fig,98,119,'d');reg=[]
  for ii,(frame,xcol,box,label) in enumerate([(load(VALID/'wb_outages_per_month_ic_elc_country_matches.csv'),'wb_outages_per_month_ic_elc',[104,69,27,40],'log(1 + outages)'),(load(VALID/'eiu_safe_cities_2024_matches.csv'),'infra_security',[146,69,27,40],'EIU infrastructure')]):
@@ -151,7 +159,10 @@ def main():
   if ii==0:ax.set_ylabel('Capacity or GCIRI',fontsize=5.5)
   badge(ax,.98,.98,f'n = {len(frame)}\n'+('ρ −0.78 Abs.\nρ −0.71 GCIRI' if ii==0 else 'r 0.90 Abs.\nr 0.83 GCIRI'),ha='right')
   top=axis_mm(fig,[box[0],110,box[2],3]);side=axis_mm(fig,[box[0]+box[2]+1,69,3,40]);grid=np.linspace(xx.min(),xx.max(),100);top.fill_between(grid,gaussian_kde(xx)(grid),color=P['blue'],alpha=.35);top.set_xlim(ax.get_xlim());top.axis('off');yg=np.linspace(0,105,100)
-  for v,col in [('absorptive_strength',CC[0]),('gciri','#162830')]:side.plot(gaussian_kde(frame[v])(yg),yg,color=col,lw=.6)
+  yg=np.linspace(0,105,220);max_den=0
+  for v,col in [('absorptive_strength',CC[0]),('gciri','#162830')]:
+   den=gaussian_kde(frame[v])(yg);max_den=max(max_den,float(den.max()));side.fill_betweenx(yg,0,den,color=col,alpha=.22,lw=0);side.plot(den,yg,color=col,lw=.95)
+  side.set_xlim(0,max_den*1.2)
   side.set_ylim(0,105);side.axis('off');key='iso3' if ii==0 else 'city_name' if 'city_name' in frame else 'city';names=['CHN','NGA','IND','CAF','AFG'] if ii==0 else ['Singapore','London','São Paulo','Tokyo','Mumbai','Lagos'];chosen=frame[frame[key].isin(names)].drop_duplicates(key);callouts(fig,ax,xx,yy,[(r[key],np.log1p(r[xcol]) if ii==0 else r[xcol],r.gciri,P['blue']) for _,r in chosen.iterrows()],radius=np.repeat(1,len(frame)))
  save('d_regimes',pd.DataFrame(reg))
  # e: paired split violins and Bland–Altman-style archive difference stems.
@@ -160,23 +171,53 @@ def main():
  for i,(name,inds) in enumerate(groups):
   med=[]
   for stage,sgn,col in [('R1',-1,'#D67E7D'),('R2',1,'#4C7A99')]:
-   vals=spread.loc[spread['round'].eq(stage)&(spread.indicator.isin(inds) if inds else True),'between_model_sd'].values;grid=np.linspace(0,45,160);den=gaussian_kde(vals)(grid);width=.40*den/den.max();ea.fill_betweenx(grid,i,i+sgn*width,color=col,alpha=.6,lw=.4,edgecolor=col);q=np.quantile(vals,[.25,.5,.75]);ea.plot([i+sgn*.1]*2,[q[0],q[2]],color=col,lw=1.8);ea.scatter(i+sgn*.1,q[1],s=7,color='white',ec=col,lw=.5,zorder=4);med.append(q[1]);vr.append({'group':name,'round':stage,'n':len(vals),'q25':q[0],'median':q[1],'q75':q[2]})
-  ea.plot([i-.1,i+.1],med,color='#637984',lw=.65,zorder=3);ea.text(i,43,f'−{100*(1-med[1]/med[0]):.1f}%',ha='center',fontsize=5)
- ea.set(xlim=(-.55,3.55),ylim=(0,46),xticks=range(4),xticklabels=[n for n,_ in groups],yticks=[0,15,30,45],ylabel='Between-model SD (points)');setup(ea);ea.tick_params(labelsize=5,pad=1);text_mm(fig,11,56,'R1 rose · R2 blue',fontsize=5);vv=pd.DataFrame(vr);pv=vv.pivot(index='group',columns='round',values='median');vv['median_reduction_pct']=vv.group.map(100*(1-pv.R2/pv.R1));save('e_violin_stats',vv)
+   vals=spread.loc[spread['round'].eq(stage)&(spread.indicator.isin(inds) if inds else True),'between_model_sd'].values;grid=np.linspace(0,45,160);den=gaussian_kde(vals)(grid);width=.40*den/den.max();body=ea.fill_betweenx(grid,i,i+sgn*width,color=col,alpha=.6,lw=0,edgecolor='none');q=np.quantile(vals,[.25,.5,.75]);ea.plot([i+sgn*.1]*2,[q[0],q[2]],color=col,lw=1.8);ea.scatter(i+sgn*.1,q[1],s=7,color='white',ec=col,lw=.5,zorder=4);med.append(q[1]);vr.append({'group':name,'round':stage,'n':len(vals),'q25':q[0],'median':q[1],'q75':q[2]})
+  ea.plot([i-.1,i+.1],med,color='#637984',lw=.8,zorder=3);e_dividers.append(ea.vlines(i,0,38,color='#8C969E',lw=.6));e_pills.append(ea.text(i,41.5,f'−{100*(1-med[1]/med[0]):.1f}%',ha='center',va='center',fontsize=5,bbox={'boxstyle':'round,pad=.14','fc':'#F7F9FB','ec':'#CBD4DC','lw':.45}))
+ ea.set(xlim=(-.55,3.55),ylim=(0,46),xticks=range(4),xticklabels=[n for n,_ in groups],yticks=[0,15,30,45],ylabel='Between-model SD (points)');setup(ea);ea.tick_params(labelsize=5,pad=1);ea.legend(handles=[Rectangle((0,0),1,1,fc='#D67E7D',label='R1 (initial)'),Rectangle((0,0),1,1,fc='#4C7A99',label='R2 (deliberated)')],loc='lower left',bbox_to_anchor=(-.08,1.015),frameon=False,fontsize=5,ncol=1,handlelength=1,handletextpad=.35,labelspacing=.2);vv=pd.DataFrame(vr);pv=vv.pivot(index='group',columns='round',values='median');vv['median_reduction_pct']=vv.group.map(100*(1-pv.R2/pv.R1));save('e_violin_stats',vv)
  pair=old('e_retrieval');pair['mean_score']=(pair.archive+pair.comparison)/2;pair['difference']=pair.comparison-pair.archive;bias=pair.difference.mean();sd=pair.difference.std(ddof=1);save('e_bland_altman',pair);ins=axis_mm(fig,[57,13,31,40]);ins.axhspan(-5,5,color='#EFF4F8');ins.axhspan(bias-1.96*sd,bias+1.96*sd,color='#D9E6F0',alpha=.65);ins.axhline(0,color='#899CA9',lw=.6,ls='--');ins.axhline(bias,color=P['blue'],lw=.7);tiers=load(V.parent/'v28_b50_7council_20260530/step_09_gciri.csv').set_index('city').gciri.reindex(pair.city);cols=[TIER_COLORS[0] if v<40 else TIER_COLORS[1] if v<70 else TIER_COLORS[2] for v in tiers];ins.vlines(pair.archive,0,pair.difference,color=cols,lw=.55,alpha=.65);ins.scatter(pair.archive,pair.difference,s=12,c=cols,ec='white',lw=.35,zorder=4);ins.set(xlim=(0,100),ylim=(-5.7,5.7),xticks=[0,50,100],yticks=[-5,0,5],xlabel='Archive mean score',ylabel='Comparison − archive (pts)');setup(ins);ins.tick_params(labelsize=5);ins.xaxis.label.set_size(5.2);ins.yaxis.label.set_size(5.2);badge(ins,.03,.98,'n 50 · r 0.9983\nρ 0.9983 · MAE 1.21');chosen=pair[pair.city.isin(['Shanghai','Sydney','Johannesburg','Dhaka'])];callouts(fig,ins,pair.archive.values,pair.difference.values,[(r.city,r.archive,r.difference,P['blue']) for r in chosen.itertuples()],radius=np.repeat(2,len(pair)));side=axis_mm(fig,[89,13,3,40]);grid=np.linspace(-5.7,5.7,100);side.fill_betweenx(grid,0,gaussian_kde(pair.difference)(grid),color=P['blue'],alpha=.4);side.set_ylim(-5.7,5.7);side.axis('off');extra['bland_altman']={'bias':bias,'sample_sd':sd,'LoA_low':bias-1.96*sd,'LoA_high':bias+1.96*sd,'x_axis':'Archive mean, as requested; not pair mean.','five_point_zone':'Descriptive±5point comparison corridor, not a validated statistical equivalence margin.'}
  # f: three diagnostic columns across the canonical nine-row roster.
  tag_mm(fig,98,60,'f');table=old('f');save('f_scorecard',table);axes=[axis_mm(fig,box) for box in [[126,13,15,40],[145,13,14,40],[164,13,14,40]]];short={'DeepSeek V4 Flash':'DeepSeek V4','Doubao Seed 2.0 Mini':'Doubao Seed','Gemini 2.5 Flash-Lite':'Gemini Flash-Lite','Moonshot v1 128k':'Moonshot (partial)'}
  for j,(ax,col,lim,title) in enumerate(zip(axes,['National agreement (rho)','Repeat-run difference','South tilt'],[(.6,.735),(0,2.05),(-5,12)],['Agreement ρ','Repeat MAE','South tilt'])):
+  toplot=lambda value:(value-lim[0])/(lim[1]-lim[0])*.8
+  zero=toplot(0) if j==2 else 0
   for i,row in table.iterrows():
    yy=8-i;value=row[col];color=P['south'] if row.Rater=='Council' else P['blue'];ax.axhspan(yy-.45,yy+.45,color='#F9EBEC' if i==0 else '#F4F7F9' if i%2==0 else 'white',zorder=0)
    if pd.notna(value):
-    if j<2:ax.plot(lim,[yy,yy],color='#E6ECEF',lw=3.5,solid_capstyle='round');ax.plot([lim[0],value],[yy,yy],color=color,lw=2.1,solid_capstyle='round');ax.scatter(value,yy,s=10,marker='D' if i==0 else 'o',color=color,ec='white',lw=.3)
-    else:ax.barh(yy,value,height=.46,color=P['blue'] if value<0 else P['south'],alpha=.8)
-    ax.text(.98,yy+.28,f'{value:.3f}' if j==0 else f'{value:+.1f}' if j==2 else f'{value:.1f}',transform=ax.get_yaxis_transform(),ha='right',va='bottom',fontsize=5)
-   else:ax.text(.5,yy,'NA',transform=ax.get_yaxis_transform(),ha='center',va='center',fontsize=5)
-  ax.set(xlim=lim,ylim=(-.5,8.9),yticks=[],xticks=[.6,.7] if j==0 else [0,1,2] if j==1 else [-5,0,10]);setup(ax);ax.tick_params(labelsize=5,length=1,pad=1);text_mm(fig,[126,145,164][j],56,title,fontsize=5)
-  ax.axvline(.706 if j==0 else .6 if j==1 else 0,color=P['south'] if j<2 else '#8A9BA6',lw=.5,ls='--')
+    end=toplot(value)
+    if j<2:ax.plot([0,.8],[yy,yy],color='#E6ECEF',lw=3.5,solid_capstyle='round');ax.plot([0,end],[yy,yy],color=color,lw=2.1,solid_capstyle='round')
+    else:ax.barh(yy,end-zero,left=zero,height=.46,color=P['blue'] if value<0 else P['south'],alpha=.8)
+    ax.scatter(end,yy,s=11,marker='D' if i==0 else 'o',color=color if j<2 else P['blue'] if value<0 else P['south'],ec='white',lw=.45,zorder=4)
+    label=f'{value:.3f}' if j==0 else f'{value:+.1f}' if j==2 else f'{value:.1f}'
+   else:label='NA'
+   txt=ax.text(1.53,yy,label,ha='right',va='center',fontsize=5,zorder=7);f_values.append((ax,txt))
+  ticks=[.6,.7] if j==0 else [0,1,2] if j==1 else [-5,0,10]
+  ax.set(xlim=(0,1.6),ylim=(-.5,8.9),yticks=[],xticks=[toplot(v) for v in ticks],xticklabels=[str(v) for v in ticks]);setup(ax);ax.tick_params(labelsize=5,length=1,pad=1);text_mm(fig,[126,145,164][j],56,title,fontsize=5)
+  ref=ax.axvline(toplot(.706 if j==0 else .6 if j==1 else 0),color=P['south'] if j<2 else '#8A9BA6',lw=.5,ls='--');f_references.append((ax,ref))
  axes[0].set_yticks(range(9));axes[0].set_yticklabels([short.get(n,n) for n in reversed(table.Rater.tolist())],fontsize=5);axes[0].tick_params(axis='y',length=0,pad=2);text_mm(fig,104,59,'Council LOO tier retention 99.6%',fontsize=5)
  fig._geometry_audit={'panel_layout':'Six distinct archetypes; full-city density/spine,global map/profile/matrix,corrgram,joint-density regime grids,splitviolins/BlandAltman,three-diagnostic scorecard','statistical_boundaries':extra,'latitude_profile_height_matches_map':bool(np.isclose(profile.get_position().height,b.get_position().height)),'country_stats':'Unweighted country-citymean correlations; plotted national centroids are population-weighted and explicitly labeled.','source_data':'Additive CSV tables retain prior canonical tables untouched.'}
+ shared.normalize_fonts(fig);fig.canvas.draw();ren=fig.canvas.get_renderer()
+ e_clear=[]
+ for divider,pill in zip(e_dividers,e_pills):
+  tip=ea.transData.transform([0,38])[1];bottom=pill.get_bbox_patch().get_window_extent(ren).y0;e_clear.append(float(bottom-tip));assert bottom>tip
+ f_hits=[]
+ for ax,txt in f_values:
+  bb=txt.get_window_extent(ren)
+  for other,line in f_references:
+   if other is ax:
+    xline=ax.transData.transform([line.get_xdata()[0],0])[0]
+    if bb.x0<=xline<=bb.x1:f_hits.append(txt.get_text())
+  for spine in ax.spines.values():
+   if spine.get_visible():
+    path=spine.get_transform().transform_path(spine.get_path());verts=path.vertices
+    if np.ptp(verts[:,0])<.1 and bb.x0<=verts[0,0]<=bb.x1 and bb.y0<verts[:,1].max() and bb.y1>verts[:,1].min():f_hits.append(txt.get_text())
+ assert not f_hits,f_hits
+ white_contrasts=[]
+ for tile,txt in tile_audits:
+  tb=tile.get_window_extent(ren);bb=txt.get_window_extent(ren);assert tb.contains(*bb.min) and tb.contains(*bb.max),(txt.get_text(),tb,bb)
+  if np.allclose(to_rgb(txt.get_color()),1):
+   rgb=np.array(tile.get_facecolor()[:3]);linear=np.where(rgb<=.04045,rgb/12.92,((rgb+.055)/1.055)**2.4);lum=linear@np.array([.2126,.7152,.0722]);white_contrasts.append(1.05/(lum+.05))
+ assert min(white_contrasts)>=4.5,white_contrasts
+ fig._geometry_audit['c_min_white_text_contrast_ratio']=float(min(white_contrasts))
+ fig._geometry_audit.update({'e_split_line_to_pill_clearance_px':e_clear,'f_reference_or_spine_numeric_intersections':f_hits,'c_all52labels_inside_tiles':True,'heatmap_text_exception':'Leader explicitly requests bold white high-contrast numeric labels within corrgram tiles; axis and body text remain black regular Times New Roman.','density_fill':'Positive-density48th–100thpercentile cores only','map_land_wash':'Country mean GCIRI in127multicitycountries;neutral otherland. Colors are a context layer distinct fromcity residuals.'})
  export_polished(fig,'fig6_validation_fpv_v2',c,'Canonical six-archetype validation. Density fans and domestic spreads; country-demeaned nightlight-restorative OLS residual map,latitude profile,decile matrix andGDP; Spearman corrgram; joint-density regimes; split-violin convergence and50city archive differences; national-reference agreement,repeat differences andrelativeSouthern tilt. Residuals andcorridor are descriptive,not citytruth or causality.')
 if __name__=='__main__':main()

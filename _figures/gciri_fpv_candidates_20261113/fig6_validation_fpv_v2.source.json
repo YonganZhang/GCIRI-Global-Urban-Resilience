@@ -83,6 +83,18 @@
     "latitude_profile_height_matches_map": true,
     "country_stats": "Unweighted country-citymean correlations; plotted national centroids are population-weighted and explicitly labeled.",
     "source_data": "Additive CSV tables retain prior canonical tables untouched.",
+    "c_min_white_text_contrast_ratio": 6.701429694455242,
+    "e_split_line_to_pill_clearance_px": [
+      23.029926965651043,
+      23.029926965651043,
+      23.029926965651043,
+      23.029926965651043
+    ],
+    "f_reference_or_spine_numeric_intersections": [],
+    "c_all52labels_inside_tiles": true,
+    "heatmap_text_exception": "Leader explicitly requests bold white high-contrast numeric labels within corrgram tiles; axis and body text remain black regular Times New Roman.",
+    "density_fill": "Positive-density48th\u2013100thpercentile cores only",
+    "map_land_wash": "Country mean GCIRI in127multicitycountries;neutral otherland. Colors are a context layer distinct fromcity residuals.",
     "all_text_bbox_overlap_pairs": [],
     "callout_count": 30,
     "callout_placement": "deterministic nearest free grid position; pill rectangles avoid data marker extents and all earlier text",
