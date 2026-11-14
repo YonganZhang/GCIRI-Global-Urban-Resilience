@@ -95,6 +95,17 @@
     "heatmap_text_exception": "Leader explicitly requests contrast-white numeric heatmap labels including the VIIRS NTL row, with bold labels in corrgram tiles. Axis and body text remain black regular Times New Roman.",
     "density_fill": "Positive-density48th\u2013100thpercentile cores only",
     "map_land_wash": "Dark country tones encode mean observed log1p VIIRS intensity across161 assessed countries; glow halos use actual observed city intensity; cores retain the original OLS residual. This is a city-aggregate visualization, not a NASA Black Marble raster.",
+    "all6_panel_tags_present_unique_bold": true,
+    "panel_tag_bbox_overlap_pairs": [],
+    "a_to_map_latitude_labels_min_clearance_mm": 9.041973209275161,
+    "map_latitude_label_count": 6,
+    "decile_matrix_system_mm": [
+      73,
+      121,
+      62,
+      15
+    ],
+    "density_panel_right_mm": 59.00000000000001,
     "upper_xlabel_vs_lower_axes_occlusion": false,
     "corrgram_accent_to_tick_label_min_clearance_px": 4.187992125984266,
     "column_alignment": {
@@ -120,8 +131,8 @@
     },
     "nightlight_identity": {
       "observed_intensity_halo_range": [
-        8.0,
-        50.0
+        1.8,
+        9.0
       ],
       "residual_core_palette": [
         "#FF5E5B",
