@@ -22,30 +22,77 @@
     "south": "#B8525A"
   },
   "palette_interpolation": "Linear RGB with neutral pearl midpoint",
-  "caption": "Multi-source empirical validation and council robustness. a National input anchoring. b Standardized country-demeaned activity gradients and GDP correlations. c Spearman matrix including county-linked FEMA and national WBES/WDI outcomes. d National outage and city infrastructure gradients. e Independent and cross-checked model spread with a separate historical50city comparison. f Official-reference agreement and repeat-run differences; Moonshot repeat result unavailable.",
+  "caption": "Canonical six-archetype validation. Density fans and domestic spreads; country-demeaned nightlight-restorative OLS residual map,latitude profile,decile matrix andGDP; Spearman corrgram; joint-density regimes; split-violin convergence and50city archive differences; national-reference agreement,repeat differences andrelativeSouthern tilt. Residuals andcorridor are descriptive,not citytruth or causality.",
   "formal_assets_modified": false,
-  "map_audits": [],
+  "map_audits": [
+    {
+      "projection": "Robinson",
+      "extent_degrees": [
+        -180.0,
+        180.0,
+        -60.0,
+        85.0
+      ],
+      "longitude_labels": [
+        "120\u00b0W",
+        "60\u00b0W",
+        "0\u00b0",
+        "60\u00b0E",
+        "120\u00b0E"
+      ],
+      "latitude_labels": [
+        "60\u00b0S",
+        "30\u00b0S",
+        "0\u00b0",
+        "30\u00b0N",
+        "60\u00b0N",
+        "80\u00b0N"
+      ],
+      "no_data_removal": "View extent only; plot datasets unchanged."
+    }
+  ],
   "geometry_audit": {
-    "panel_layout": "2 columns by3 rows; retrieval comparison disjoint from KDE",
-    "uncertainty": "b uses pointwise2.5\u201397.5percentiles of24 fixed-seed within-decile bootstrap trajectories; d uses OLS95percent mean-fit intervals",
-    "p_value_and_scope_caveats": "National anchor uses inherited national input. Demeaning removes additive country effects only. EIU secondary-source edition and Numbeo perception caveats retained in validation ledger. Retrieval is observational cross-run. MAE is mean absolute difference, not median.",
-    "bootstrap": {
-      "replicates": 24,
-      "seed": 42,
-      "resampling": "within each fixed VIIRS decile; pooled standardized residuals",
-      "interval": "pointwise2.5\u201397.5percentiles of24replicates; descriptive Monte Carlo interval"
+    "panel_layout": "Six distinct archetypes; full-city density/spine,global map/profile/matrix,corrgram,joint-density regime grids,splitviolins/BlandAltman,three-diagnostic scorecard",
+    "statistical_boundaries": {
+      "residual": {
+        "n": 5819,
+        "countries": 127,
+        "beta": 0.41162979319620696,
+        "pearson_r": 0.4116297931962071,
+        "mean_country_r": 0.46577012635114773,
+        "percentiles": {
+          "0.01": -2.2585375920816735,
+          "0.05": -1.406659853414053,
+          "0.25": -0.5604421370039769,
+          "0.5": -0.02921027356902758,
+          "0.75": 0.5168493971582937,
+          "0.95": 1.5833963748886588,
+          "0.99": 2.4177819588555516
+        },
+        "interpretation": "Descriptive OLS residual, not truth error or causal institutional effect. North/South are income-group proxies."
+      },
+      "bland_altman": {
+        "bias": -0.4362333333333341,
+        "sample_sd": 1.431158575720614,
+        "LoA_low": -3.2413041417457373,
+        "LoA_high": 2.3688374750790695,
+        "x_axis": "Archive mean, as requested; not pair mean.",
+        "five_point_zone": "Descriptive\u00b15point comparison corridor, not a validated statistical equivalence margin."
+      }
     },
+    "latitude_profile_height_matches_map": true,
+    "country_stats": "Unweighted country-citymean correlations; plotted national centroids are population-weighted and explicitly labeled.",
+    "source_data": "Additive CSV tables retain prior canonical tables untouched.",
     "all_text_bbox_overlap_pairs": [],
-    "callout_count": 27,
+    "callout_count": 30,
     "callout_placement": "deterministic nearest free grid position; pill rectangles avoid data marker extents and all earlier text",
     "minimum_font_pt": 5.0,
     "canvas_mm": [
       183,
-      196
+      200
     ],
     "canonical_semantics_preserved": true,
-    "crossrun_tier_colors": "Archived50-cityGCIRI tiers from v28_b50_7council_20260530/step_09_gciri.csv; not rating-mean thresholds",
-    "bootstrap_interval_note": "24 fixed-seed pointwise bootstrap trajectories are descriptive, not simultaneous inferential bands"
+    "crossrun_tier_colors": "Archived50-cityGCIRI tiers from v28_b50_7council_20260530/step_09_gciri.csv; not rating-mean thresholds"
   },
   "layout_units": "millimetres",
   "panel_count": 6,
