@@ -30,30 +30,24 @@ benchmark is released separately at
 
 ## Reproducing the results
 
-```bash
-pip install -r requirements.txt
+Start at the repository root with dependencies from requirements.txt already installed.
+Steps 6–9 independently reproduce all 5,862 city core fields exactly. The verifier
+reattaches the released frozen metadata and ancillary ensemble diagnostics, without
+re-estimating those fields, and verifies every column of the reconstructed full table.
+Scratch outputs stay under outputs/rerun and never overwrite canonical results.
 
-# GCIRI from the released council ratings (exactly reproduces analysis/full_gciri_with_meta.csv)
+```bash
 cd _pipelines/01_baseline_gciri
 mkdir -p outputs/rerun
 cp outputs/v29_full5862_cardona_detaut_20261112/step_01_meta.yml outputs/v29_full5862_cardona_detaut_20261112/step_05_consul.csv outputs/rerun/
-for step in step_06_compute_f step_07_compute_r_ph_city step_08_compute_capacities step_09_compute_gciri; do
-  python3 $step.py --out outputs/rerun
-done
+python3 step_06_compute_f.py --out outputs/rerun
+python3 step_07_compute_r_ph_city.py --out outputs/rerun --model-version cardona_v29
+python3 step_08_compute_capacities.py --out outputs/rerun
+python3 step_09_compute_gciri.py --out outputs/rerun --model-version cardona_v29
 cd ../..
-
-# Statistics reported in the manuscript
+python3 analysis/verify_v29_replay.py
 python3 analysis/mainline_diagnostics.py
-
-# Sensitivity to the downscaling parameters and exposure bounds (Supplementary Note 3 and Table 4)
-python3 _code/plotting_v28_full5862/downscaling_sensitivity.py
-
-# Figures (written to _figures/)
-cd _code/plotting_v28_full5862
-python3 fig2_redesign_candidates.py              # Fig. 2
-python3 storyline_figures.py                     # Figs. 3-5
-python3 extended_data_hazard_development.py      # Extended Data Fig. 1
-python3 supplementary_figures_redesign.py        # Extended Data Figs. 2-7 and Supplementary Fig. 1
+python3 _code/plotting_v28_full5862/external_validation_v29.py
 ```
 
 Re-running the council (steps 1 and 3-5) requires an OpenAI-compatible gateway
@@ -62,7 +56,7 @@ that serves the eight registered models. Set `LLM_BASE_URL`, `LLM_API_KEY` (or
 or credential is stored in this repository. Model outputs vary over time, so a
 new run will not reproduce the released ratings exactly.
 
-Web retrieval of city sources (Stage 1 in Fig. 1) is optional and off by
+Web retrieval of city sources (Stage 1 in Extended Data Fig. 1) is optional and off by
 default. Set `LLM_INCLUDE_TAVILY=1` and `TAVILY_API_KEY` (or `TAVILY_API_KEYS`,
 comma-separated) to add encyclopaedia, government and international-organization
 and academic summaries to the first-round prompts. Cities without cached sources
@@ -74,11 +68,12 @@ The released ratings were produced without retrieval.
 - `analysis/full_gciri_with_meta.csv`: one row per city with UCDB identifier,
   country, coordinates, 2025 population, absorptive loss (`cap_abs`), response
   deficit (`cap_resp`), restorative capacity (`cap_rest`), city physical risk
-  (`r_ph_city`), absorptive factor (`f_city`) and GCIRI. Strengths used in the
-  paper are `100 - cap_abs`, `100 - cap_resp` and `cap_rest`.
+  (`r_ph_city`), absorptive factor (`f_city`) and GCIRI. Strengths used in the paper are the unmixed indicator means reported as
+  `absorptive_strength`, `response_strength`, and `restorative_strength`.
+  `cap_abs` is the risk-integrated loss depth and must not be inverted as a pure capacity.
 - `step_05_consul.csv`: final rating tier and score for each city and indicator,
-  with retained and excluded council models and evidence weights. The free-text
-  reasoning of the models is not released.
+  with retained and excluded council models and evidence weights. Consul screening rationales are included; compact R1 and R2 extracts omit
+  raw free-text reasoning while retaining structured evidence and marker fields.
 - `step_07_r_ph_city.csv`: local hazard (`h_ratio`), exposure (`e_ratio`) and
   vulnerability (`v_ratio`) ratios and the downscaled physical risk;
   `step_07_r_ph_city_full_6275.parquet` holds the same quantities at full precision
@@ -89,14 +84,12 @@ The released ratings were produced without retrieval.
   filled from the 2024 annual VIIRS Nighttime Lights composite (Supplementary Note 2).
 - Extended Data Tables 2 and 3 and Supplementary Tables 1, 2 and 4 are given as
   data in `_figures/.../source_data/` and `_paper/.../downscaling_sensitivity_*/`.
-  The first row of Extended Data Table 3 and the council comparison of
-  Supplementary Note 4 use the first-round ratings of the individual models,
-  which are not included, so `supplementary_tables.py` runs only on the complete
-  run directory.
+  Structured individual R1 and R2 ratings are included as compressed extracts.
+  Older analysis scripts expecting raw uncompressed reasoning dumps require
+  adaptation; the verified offline entrypoints above use the compact release.
 
 Not included: raw hazard rasters, population and night-time-light grids, urban
-centre polygons, model logs, first-round ratings of the individual models and
-API records. The upstream data are available from their providers: GHSL Urban
+centre polygons, raw multi-turn model logs and API request records. The upstream data are available from their providers: GHSL Urban
 Centre Database R2024A, GIRI (UNEP-GRID and CDRI), WorldPop and the VIIRS
 night-time light composites of the Earth Observation Group.
 
@@ -110,7 +103,7 @@ terms. Please cite the article (see `CITATION.cff`) when using this material.
 ## v29 offline validation release
 
 The active canonical run is v29_full5862_cardona_detaut_20261112. It contains
-5,862 cities in161 countries, an H-only local hazard adjustment, pure capacity
+5,862 cities in 161 countries, an H-only local hazard adjustment, pure capacity
 ratings and the Cardona/GIRI theoretical normalization. Older v28 folders are
 historical and must not be mixed with the v29 analysis or mode table.
 
@@ -136,8 +129,12 @@ multi-turn transcripts remain archived for reasonable verification requests.
 The mode table is in `result4_mode_validation_20261112_211732`, and the restorative
 ablation export is in `result4_restorative_boundary_20261112_211732` beneath the
 paper directory. Table S1 retains the historical FEMA n=184 entries and adds
-explicitly tagged validation scopes. Figure1 is aligned to the current workflow.
+explicitly tagged validation scopes. Extended Data Fig. 1 is aligned to the current workflow.
 This update is committed locally; it has not been pushed or submitted.
 
-For offline v29 replay, steps7 and9 require `--model-version cardona_v29`; the
+For offline v29 replay, steps 7 and 9 require `--model-version cardona_v29`; the
 legacy default remains available for frozen v28 reproduction. Do not rerun the paid council.
+
+Architecture is Extended Data Fig. 1. Empirical source images fig2_fpv_v2.png
+through fig5_fpv_v2.png are now main Figs. 1–4; image bytes and panel letters
+are unchanged. Existing hazard-development panels are Extended Data Fig. 2.

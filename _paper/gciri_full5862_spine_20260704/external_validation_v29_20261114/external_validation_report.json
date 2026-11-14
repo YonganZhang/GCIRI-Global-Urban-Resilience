@@ -24,10 +24,10 @@
   "matching": {
     "GDP": {
       "n_poc_rows": 500,
-      "n_unique_canonical": 199,
-      "rule": "nearest Euclidean candidate with each coordinate difference <0.2 degrees within identical ISO3; canonical collisions retain nearest",
       "raw_matched_poc_rows": 215,
-      "canonical_collisions_removed": 16
+      "canonical_collisions_removed": 16,
+      "n_unique_canonical": 199,
+      "rule": "nearest Euclidean candidate with each coordinate difference <0.2 degrees within identical ISO3; canonical collisions retain nearest"
     },
     "wb_td_loss_pct_eg_unmatched_names": [
       "Africa Eastern and Southern",
