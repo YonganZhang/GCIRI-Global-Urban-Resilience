@@ -161,3 +161,5 @@ The bilingual sources now include main Figs. 1–5 and architecture Extended Dat
 Fig. 1, with original image filenames retained for stable provenance.
 
 The additive six-image HTML entrypoint is `source/build_v29_html_6fig.py` in the figure directory; it calls `embed_html_png_6fig.py`. The original five-image scripts retain their frozen bytes. The HTML builder requires the shared bilingual builder at its declared local path.
+
+Fig. 5 uses a 183 × 196 mm canvas, 600 dpi PNG and vector PDF, with Times New Roman typography. Its fixed-seed bootstrap fans describe within-decile sampling variation (24 replicates; seed 42), not simultaneous confidence bands. Cross-run scatter colors use the archived 50-city GCIRI tiers from the released `v28_b50_7council_20260530/step_09_gciri.csv`; these colors do not recalculate the two rating-mean axes. Canonical Fig. 5 source CSVs and all manuscript/caption text remain unchanged. The self-contained six-figure preview is `_outputs/paper2-bilingual-html/index.html`.

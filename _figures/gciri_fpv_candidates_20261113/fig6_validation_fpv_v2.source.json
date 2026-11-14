@@ -6,7 +6,7 @@
   "truth_source": "_pipelines/01_baseline_gciri/outputs/v29_full5862_cardona_detaut_20261112/analysis/full_gciri_with_meta.csv",
   "truth_sha256": "f449f7f39904e1288a0fb2dbac3eb1b65fcc3dccd52ae68f358e08d7a2810d5a",
   "script": "source/render_fig6.py",
-  "dpi": 300,
+  "dpi": 600,
   "palette": {
     "blue": "#5882A6",
     "teal": "#598C78",
@@ -27,8 +27,25 @@
   "map_audits": [],
   "geometry_audit": {
     "panel_layout": "2 columns by3 rows; retrieval comparison disjoint from KDE",
-    "uncertainty": "b uses one standard error of bin mean for GCIRI; d uses OLS95percent mean-fit intervals",
-    "p_value_and_scope_caveats": "National anchor uses inherited national input. Demeaning removes additive country effects only. EIU secondary-source edition and Numbeo perception caveats retained in validation ledger. Retrieval is observational cross-run. MAE is mean absolute difference, not median."
+    "uncertainty": "b uses pointwise2.5\u201397.5percentiles of24 fixed-seed within-decile bootstrap trajectories; d uses OLS95percent mean-fit intervals",
+    "p_value_and_scope_caveats": "National anchor uses inherited national input. Demeaning removes additive country effects only. EIU secondary-source edition and Numbeo perception caveats retained in validation ledger. Retrieval is observational cross-run. MAE is mean absolute difference, not median.",
+    "bootstrap": {
+      "replicates": 24,
+      "seed": 42,
+      "resampling": "within each fixed VIIRS decile; pooled standardized residuals",
+      "interval": "pointwise2.5\u201397.5percentiles of24replicates; descriptive Monte Carlo interval"
+    },
+    "all_text_bbox_overlap_pairs": [],
+    "callout_count": 27,
+    "callout_placement": "deterministic nearest free grid position; pill rectangles avoid data marker extents and all earlier text",
+    "minimum_font_pt": 5.0,
+    "canvas_mm": [
+      183,
+      196
+    ],
+    "canonical_semantics_preserved": true,
+    "crossrun_tier_colors": "Archived50-cityGCIRI tiers from v28_b50_7council_20260530/step_09_gciri.csv; not rating-mean thresholds",
+    "bootstrap_interval_note": "24 fixed-seed pointwise bootstrap trajectories are descriptive, not simultaneous inferential bands"
   },
   "layout_units": "millimetres",
   "panel_count": 6,
