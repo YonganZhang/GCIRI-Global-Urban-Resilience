@@ -65,7 +65,7 @@ def main() -> None:
 
     # ---- Round 2 (author asked to give Result 1 more scientific value): population, hazard by development level ----
     hev = pd.read_csv(ROOT / HEV_REL)
-    df = df.merge(hev[["city", "h_ratio", "e_ratio"]], on="city", validate="one_to_one")
+    df = df.merge(hev[["city"] + [col for col in ["h_ratio", "e_ratio"] if col not in df.columns]], on="city", validate="one_to_one")
     total = df.pop_2025.sum()
     for lo, hi in [(0, 40), (40, 70), (70, 101)]:
         d = df[(df.gciri >= lo) & (df.gciri < hi)]

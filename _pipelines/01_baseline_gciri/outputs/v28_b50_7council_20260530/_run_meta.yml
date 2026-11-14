@@ -1,0 +1,28 @@
+run_id: v28_b50_7council_20260530
+start_time: '2026-05-30T11:09:46.923175Z'
+git_commit: e8528f9
+why_this_run: '50城benchmark: 议会7票(grok删除), both flash-lite, 对比论文1 SCS frozen (2026-05-30)'
+dry_run: false
+skip_llm: false
+pipeline: _pipelines/01_baseline_gciri
+steps:
+- step: step_01_load_metadata.py
+  status: ok
+- step: step_02_load_tavily.py
+  status: ok
+- step: step_03_run_r1.py
+  status: ok
+- step: step_04_run_r2.py
+  status: ok
+- step: step_05_consul.py
+  status: failed rc=1
+- step: step_06_compute_f.py
+  status: failed rc=1
+- step: step_07_compute_r_ph_city.py
+  status: ok
+- step: step_08_compute_capacities.py
+  status: failed rc=1
+- step: step_09_compute_gciri.py
+  status: failed rc=1
+end_time: '2026-05-30T11:19:01.008689Z'
+outcome: partial

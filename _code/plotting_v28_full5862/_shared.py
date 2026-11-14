@@ -21,24 +21,39 @@ EXPECTED_FULL_ROWS = 5862
 # GCIRI_PAPER_RUN=<run id> switches every paper analysis to another run, e.g. the parent run for a
 # reproduction check.
 FULL_RUN_REL = Path("_pipelines/01_baseline_gciri/outputs") / os.environ.get(
-    "GCIRI_PAPER_RUN", "v28_full5862_viirsfill_tierfix_20261021")
+    "GCIRI_PAPER_RUN", "v29_full5862_cardona_detaut_20261112")
 HEV_REL = FULL_RUN_REL / "step_07_r_ph_city.csv"
 # Paper analyses derived from the run, regenerated in this order after any run change (each script
 # writes a new stamped directory; update the stamp here only).
 PAPER_DIR_REL = Path("_paper/gciri_full5862_spine_20260704")
-MODE_DIR_REL = PAPER_DIR_REL / "result4_mode_validation_20261021_195143"  # development_mode_analysis.py
-POLICY_DIR_REL = PAPER_DIR_REL / "policy_pathway_analysis_20261021_195143"  # policy_pathway_analysis.py
-RESTORATIVE_DIR_REL = PAPER_DIR_REL / "result4_restorative_boundary_20261021_195227"  # restorative_mode_boundary.py
-SUPPLEMENTARY_TABLES_REL = Path("_figures/gciri_full5862_supplementary_tables_20261021_200350")  # supplementary_tables.py
-DOWNSCALING_SENSITIVITY_REL = PAPER_DIR_REL / "downscaling_sensitivity_20261022_001624"  # downscaling_sensitivity.py
+MODE_DIR_REL = PAPER_DIR_REL / "result4_mode_validation_20261112_211732"
+POLICY_DIR_REL = PAPER_DIR_REL / "policy_pathway_analysis_20261112_205227"
+RESTORATIVE_DIR_REL = PAPER_DIR_REL / "result4_restorative_boundary_20261112_211732"
+SUPPLEMENTARY_TABLES_REL = Path("_figures/gciri_full5862_supplementary_tables_20261112_213759")
+DOWNSCALING_SENSITIVITY_REL = PAPER_DIR_REL / "downscaling_sensitivity_20261112_213901"
 # Council versus single-model comparison (Supplementary Note 4, Supplementary Table 3 and Fig. 2),
 # written by council_single_model_comparison.py and council_repeat_analysis.py.
-COUNCIL_COMPARISON_REL = Path("_figures/gciri_full5862_council_comparison_20261021")
+COUNCIL_COMPARISON_REL = Path("_figures/gciri_full5862_council_comparison_v29_20261112_220308")
 FULL_GCIRI_REL = FULL_RUN_REL / "analysis/full_gciri_with_meta.csv"
 COUNTRY_SPREAD_REL = FULL_RUN_REL / "analysis/within_country_spread.csv"
 COUNTRY_GIRI_REL = FULL_RUN_REL / "analysis/country_vs_official_giri.csv"
+# Explicit legacy selection restores the entire frozen analytical package,
+# rather than combining old scores with newly regenerated v29 typology tables.
+if FULL_RUN_REL.name=='v28_full5862_viirsfill_tierfix_20261021':
+    MODE_DIR_REL = PAPER_DIR_REL/'result4_mode_validation_20261021_195143'
+    POLICY_DIR_REL = PAPER_DIR_REL/'policy_pathway_analysis_20261021_195143'
+    RESTORATIVE_DIR_REL = PAPER_DIR_REL/'result4_restorative_boundary_20261021_195227'
+    SUPPLEMENTARY_TABLES_REL = Path('_figures/gciri_full5862_supplementary_tables_20261021_200350')
+    DOWNSCALING_SENSITIVITY_REL = PAPER_DIR_REL/'downscaling_sensitivity_20261022_001624'
+    COUNCIL_COMPARISON_REL = Path('_figures/gciri_full5862_council_comparison_20261021')
 MASTER_UCDB_REL = Path("_outputs/master_v27_6/master_v28_ucdb.parquet")
-COASTLINE_SHP_REL = Path("代码/compound_hazard_pipeline/data/ne_10m_coastline.shp")
+_COASTLINE_PRIMARY_REL = Path("_data/natural_earth/ne_10m_coastline.shp")
+_COASTLINE_FALLBACK_REL = Path("代码/compound_hazard_pipeline/data/ne_10m_coastline.shp")
+COASTLINE_SHP_REL = (
+    _COASTLINE_PRIMARY_REL
+    if (PROJECT_ROOT / _COASTLINE_PRIMARY_REL).exists()
+    else _COASTLINE_FALLBACK_REL
+)
 
 REQUIRED_FULL_COLUMNS = {
     "city",
@@ -110,6 +125,25 @@ def _validate_full_gciri(df: pd.DataFrame, source: Path) -> pd.DataFrame:
     for col in ["cap_abs", "cap_resp", "cap_rest", "gciri"]:
         if not df[col].between(0, 100).all():
             raise ValueError(f"{col} outside [0, 100]")
+    for col in ["r_ph_city", "f_city"]:
+        if not df[col].between(0, 1).all():
+            raise ValueError(f"{col} outside [0, 1]")
+    # Polarity invariants (3-layer reversal gate check, see _方向规范-双逆转门.md):
+    # - cap_abs is Moncho loss depth L(R_c) = 50 * R_c * (1 + (1 - f_city)) in deficit/loss direction
+    # - cap_resp is response deficit D_R = 100 - S_R in deficit direction
+    # - cap_rest is restorative strength S_T in resilience direction
+    # - f_city is absorptive resilience factor f in resilience direction
+    expected_cap_abs = np.minimum(df["r_ph_city"], 1.0) * 100.0 * (1.0 + (1.0 - df["f_city"])) / 2.0
+    if not np.allclose(df["cap_abs"], expected_cap_abs, atol=0.05):
+        raise ValueError("cap_abs violates Moncho equation L(R_c) = 50 * R_c * (1 + (1 - f_city))")
+    if df["cap_abs"].corr(df["r_ph_city"]) < 0.90:
+        raise ValueError("cap_abs must be in loss/deficit direction (positively correlated with r_ph_city)")
+    if df["cap_resp"].corr(df["gciri"]) > -0.50:
+        raise ValueError("cap_resp must be in deficit direction (negatively correlated with gciri)")
+    if df["cap_rest"].corr(df["gciri"]) < 0.50:
+        raise ValueError("cap_rest must be in resilience strength direction (positively correlated with gciri)")
+    if df["f_city"].corr(df["gciri"]) < 0.50:
+        raise ValueError("f_city must be in resilience strength direction (positively correlated with gciri)")
     return df
 
 
@@ -182,11 +216,19 @@ def load_plotting_backend():
 
 
 def apply_style(mpl) -> None:
+    from matplotlib import font_manager
+    fonts=list((Path.home()/'.local/share/fonts/msttcorefonts').glob('Times*.TTF'))
+    if not fonts:
+        raise RuntimeError('Times New Roman font files are required; refusing silent fallback')
+    for font in fonts:font_manager.fontManager.addfont(str(font))
     mpl.rcParams.update(
         {
             "font.family": "serif",
-            "font.serif": ["Liberation Serif", "DejaVu Serif", "Times New Roman"],
-            "mathtext.fontset": "stix",
+            "font.serif": ["Times New Roman"],
+            "mathtext.fontset": "custom",
+            "mathtext.rm": "Times New Roman",
+            "mathtext.it": "Times New Roman:italic",
+            "mathtext.bf": "Times New Roman:bold",
             "font.size": 8,
             "axes.labelsize": 8,
             "xtick.labelsize": 7,
@@ -225,6 +267,9 @@ def panel_label(ax, letter: str) -> None:
 
 
 def normalize_fonts(fig) -> None:
+    from matplotlib.text import Text
+    for text in fig.findobj(Text):
+        text.set_fontfamily('Times New Roman')
     for ax in fig.get_axes():
         ax.xaxis.label.set_fontsize(8)
         ax.yaxis.label.set_fontsize(8)

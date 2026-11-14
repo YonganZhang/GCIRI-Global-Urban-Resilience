@@ -46,7 +46,8 @@ def _f(val):
         return None
 
 
-def compute_gciri_for_all(cap_csv: Path, r_ph_csv: Path, f_csv: Path, out_dir: Path) -> list[dict]:
+def compute_gciri_for_all(cap_csv: Path, r_ph_csv: Path, f_csv: Path, out_dir: Path,
+                           *, normalization: str = 'legacy_v28') -> list[dict]:
     """读 step_08 (议会真跑三能力) + step_07 (真 R_Ph_city) + step_06 (议会真跑 F), 调 trapezoid 真函数算 GCIRI.
 
     V27.3.20: 真函数路径, 不再走 18 城 legacy STUB.
@@ -106,6 +107,7 @@ def compute_gciri_for_all(cap_csv: Path, r_ph_csv: Path, f_csv: Path, out_dir: P
                 cap_resp=cap_resp,
                 cap_rest=cap_rest,
                 R_Ph=r_ph_city,
+                normalization=normalization,
             )
         except Exception as e:
             print(f"⚠️  trapezoid fail for {city}: {e}", file=sys.stderr)
@@ -126,7 +128,7 @@ def compute_gciri_for_all(cap_csv: Path, r_ph_csv: Path, f_csv: Path, out_dir: P
             "r_ph_city": round(r_ph_city, 4),
             "f_city": round(f_city, 4),
             "gciri": round(gciri, 2),
-            "source": "v27_3_20_real_trapezoid",
+            "source": "cardona_v29_theoretical_ap" if normalization=='theoretical' else "v27_3_20_real_trapezoid",
         })
         n_ok += 1
 
@@ -145,13 +147,14 @@ def compute_gciri_for_all(cap_csv: Path, r_ph_csv: Path, f_csv: Path, out_dir: P
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="outputs/v01")
+    p.add_argument('--model-version',choices=['legacy_v28','cardona_v29'],default='legacy_v28')
     args = p.parse_args()
     out = Path(args.out)
     compute_gciri_for_all(
         out / "step_08_capacities.csv",
         out / "step_07_r_ph_city.csv",
         out / "step_06_f.csv",
-        out,
+        out, normalization='theoretical' if args.model_version=='cardona_v29' else 'legacy_v28',
     )
 
 

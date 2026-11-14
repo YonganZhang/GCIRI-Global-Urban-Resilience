@@ -1,0 +1,1338 @@
+schema: v1
+indicators:
+- real_name: ind__cap_abs__Building_quality_control_index
+  alias_name: Building_safety_governance
+  anchor_tier_map: 'S+    ( 97.5) → Reykjavik
+
+    S     ( 92.5) → Singapore
+
+    A+    ( 87.5) → Zurich
+
+    A     ( 82.5) → Vienna
+
+    B+    ( 77.5) → Helsinki
+
+    B     ( 72.5) → Brussels
+
+    B-    ( 67.5) → Copenhagen
+
+    C+    ( 62.5) → Munich
+
+    C     ( 57.5) → Riyadh
+
+    C-    ( 52.5) → Belgrade
+
+    D+    ( 47.5) → Bogota
+
+    D     ( 42.5) → Kuala Lumpur
+
+    D-    ( 37.5) → Manila
+
+    E+    ( 32.5) → Jakarta
+
+    E     ( 27.5) → Istanbul
+
+    E-    ( 22.5) → Mumbai
+
+    F+    ( 17.5) → Bamako
+
+    F     ( 12.5) → Bujumbura
+
+    F-    (  7.5) → Baghdad
+
+    BOT   (  2.5) → Pyongyang'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_abs__Building_quality_control_index\
+    \ (alias: Building_safety_governance)\nCity-level definition: 城市建筑安全治理: (1) 灾害知情的规范采纳\
+    \ (2) 许可证审批严格度 (3) 检查覆盖率 (4) 监管/纪律 (5) 既有建筑/非正规建筑改造 (6) 占用控制 (7) 日常维护 (8) 灾后居住安全评估.\n\
+    \n# 20 Anchor Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Tokyo\n\
+    S     ( 92.5) → Singapore\nA+    ( 87.5) → Helsinki\nA     ( 82.5) → Oslo\nB+\
+    \    ( 77.5) → Wellington\nB     ( 72.5) → Hong Kong\nB-    ( 67.5) → Berlin\n\
+    C+    ( 62.5) → Vienna\nC     ( 57.5) → Seoul\nC-    ( 52.5) → London\nD+    (\
+    \ 47.5) → Madrid\nD     ( 42.5) → Toronto\nD-    ( 37.5) → Sao Paulo\nE+    (\
+    \ 32.5) → Shanghai\nE     ( 27.5) → Beijing\nE-    ( 22.5) → Bangkok\nF+    (\
+    \ 17.5) → Mumbai\nF     ( 12.5) → Cairo\nF-    (  7.5) → Lagos\nBOT   (  2.5)\
+    \ → Port-au-Prince\n↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n\
+    <target_cities_inserted_at_runtime>\n\n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity\
+    \ 指标按薄弱子维度评分\n2. CITY EVIDENCE PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING\
+    \ — 找 2-3 anchor city 夹住目标城市的预期位置\n\n# 输出格式 (JSON)\n{{\n  \"ind__cap_abs__Building_quality_control_index\"\
+    : {{\n    \"target_assignments\": {{\n      \"<target_city_1>\": {{\n        \"\
+    tier\": \"<S+/S/A+/.../BOT>\",\n        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名\
+    \ (例: HK 在 Building 高于 SZ 因 X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n\
+    \  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级 GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier\
+    \ label)\n- ❌ Evidence 不要空话, 必须含 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮):\
+    \ 你会看到其他 LLM 中跟你排名不一致 model 的 evidence, 决定是否调整.\n"
+  city_def: '城市建筑安全治理: (1) 灾害知情的规范采纳 (2) 许可证审批严格度 (3) 检查覆盖率 (4) 监管/纪律 (5) 既有建筑/非正规建筑改造
+    (6) 占用控制 (7) 日常维护 (8) 灾后居住安全评估.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_abs__Ecosystem_vitality
+  alias_name: Urban_ecosystem_health
+  anchor_tier_map: 'S+    ( 97.5) → Helsinki
+
+    S     ( 92.5) → Stockholm
+
+    A+    ( 87.5) → Vienna
+
+    A     ( 82.5) → Wellington
+
+    B+    ( 77.5) → Zurich
+
+    B     ( 72.5) → Copenhagen
+
+    B-    ( 67.5) → Vancouver
+
+    C+    ( 62.5) → Berlin
+
+    C     ( 57.5) → Munich
+
+    C-    ( 52.5) → Belgrade
+
+    D+    ( 47.5) → Bucharest
+
+    D     ( 42.5) → Kiev
+
+    D-    ( 37.5) → Quito
+
+    E+    ( 32.5) → Mexico City
+
+    E     ( 27.5) → Jakarta
+
+    E-    ( 22.5) → Bangkok
+
+    F+    ( 17.5) → Bujumbura
+
+    F     ( 12.5) → Karachi
+
+    F-    (  7.5) → Lagos
+
+    BOT   (  2.5) → Kabul'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_abs__Ecosystem_vitality\
+    \ (alias: Urban_ecosystem_health)\nCity-level definition: 城市及周边生态系统的状态与韧性服务: (1)\
+    \ 绿/蓝空间覆盖与可达 (2) 空气/水质 (PM2.5/NO2) (3) 城市热岛缓和能力 (4) 棕地/污染负担 (5) 流域/海岸防护缓冲 (6)\
+    \ 树冠/透水面比.\n\n# 20 Anchor Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5)\
+    \ → Helsinki\nS     ( 92.5) → Stockholm\nA+    ( 87.5) → Copenhagen\nA     ( 82.5)\
+    \ → Oslo\nB+    ( 77.5) → Vancouver\nB     ( 72.5) → Vienna\nB-    ( 67.5) → Zurich\n\
+    C+    ( 62.5) → Wellington\nC     ( 57.5) → Singapore\nC-    ( 52.5) → Tokyo\n\
+    D+    ( 47.5) → Berlin\nD     ( 42.5) → London\nD-    ( 37.5) → Buenos Aires\n\
+    E+    ( 32.5) → Seoul\nE     ( 27.5) → New York\nE-    ( 22.5) → Shanghai\nF+\
+    \    ( 17.5) → Beijing\nF     ( 12.5) → Tehran\nF-    (  7.5) → Mumbai\nBOT  \
+    \ (  2.5) → Lagos\n↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n\
+    <target_cities_inserted_at_runtime>\n\n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity\
+    \ 指标按薄弱子维度评分\n2. CITY EVIDENCE PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING\
+    \ — 找 2-3 anchor city 夹住目标城市的预期位置\n\n# 输出格式 (JSON)\n{{\n  \"ind__cap_abs__Ecosystem_vitality\"\
+    : {{\n    \"target_assignments\": {{\n      \"<target_city_1>\": {{\n        \"\
+    tier\": \"<S+/S/A+/.../BOT>\",\n        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名\
+    \ (例: HK 在 Building 高于 SZ 因 X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n\
+    \  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级 GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier\
+    \ label)\n- ❌ Evidence 不要空话, 必须含 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮):\
+    \ 你会看到其他 LLM 中跟你排名不一致 model 的 evidence, 决定是否调整.\n"
+  city_def: '城市及周边生态系统的状态与韧性服务: (1) 绿/蓝空间覆盖与可达 (2) 空气/水质 (PM2.5/NO2) (3) 城市热岛缓和能力
+    (4) 棕地/污染负担 (5) 流域/海岸防护缓冲 (6) 树冠/透水面比.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_abs__GINI_Index
+  alias_name: Urban_income_equity
+  anchor_tier_map: 'S+    ( 97.5) → Reykjavik
+
+    S     ( 92.5) → Oslo
+
+    A+    ( 87.5) → Helsinki
+
+    A     ( 82.5) → Stockholm
+
+    B+    ( 77.5) → Copenhagen
+
+    B     ( 72.5) → Vienna
+
+    B-    ( 67.5) → Munich
+
+    C+    ( 62.5) → Berlin
+
+    C     ( 57.5) → Paris
+
+    C-    ( 52.5) → Kuwait City
+
+    D+    ( 47.5) → Hanoi
+
+    D     ( 42.5) → Auckland
+
+    D-    ( 37.5) → Quito
+
+    E+    ( 32.5) → Tashkent
+
+    E     ( 27.5) → Manila
+
+    E-    ( 22.5) → Bogotá
+
+    F+    ( 17.5) → Atlanta
+
+    F     ( 12.5) → Rio de Janeiro
+
+    F-    (  7.5) → Cape Town
+
+    BOT   (  2.5) → Johannesburg'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_abs__GINI_Index (alias:\
+    \ Urban_income_equity)\nCity-level definition: 城市内收入/财富/机会的均衡分布: (1) 城内基尼系数 (2)\
+    \ 富人区-slum 空间隔离程度 (3) 移民/非正规居民排斥 (4) 城-郊/城-乡服务差 (5) 灾前脆弱性的群体不均匀.\n\n# 20 Anchor\
+    \ Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Tokyo\nS     ( 92.5)\
+    \ → Helsinki\nA+    ( 87.5) → Oslo\nA     ( 82.5) → Stockholm\nB+    ( 77.5) →\
+    \ Vienna\nB     ( 72.5) → Berlin\nB-    ( 67.5) → Copenhagen\nC+    ( 62.5) →\
+    \ Seoul\nC     ( 57.5) → Madrid\nC-    ( 52.5) → London\nD+    ( 47.5) → Toronto\n\
+    D     ( 42.5) → Vancouver\nD-    ( 37.5) → Shanghai\nE+    ( 32.5) → Tel Aviv\n\
+    E     ( 27.5) → Sao Paulo\nE-    ( 22.5) → New York\nF+    ( 17.5) → Mexico City\n\
+    F     ( 12.5) → Mumbai\nF-    (  7.5) → Lagos\nBOT   (  2.5) → Johannesburg\n\
+    ↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n<target_cities_inserted_at_runtime>\n\
+    \n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE\
+    \ PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\
+    \n# 输出格式 (JSON)\n{{\n  \"ind__cap_abs__GINI_Index\": {{\n    \"target_assignments\"\
+    : {{\n      \"<target_city_1>\": {{\n        \"tier\": \"<S+/S/A+/.../BOT>\",\n\
+    \        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例: HK 在 Building 高于 SZ 因\
+    \ X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级\
+    \ GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n- ❌ Evidence 不要空话, 必须含\
+    \ 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM 中跟你排名不一致 model 的 evidence,\
+    \ 决定是否调整.\n"
+  city_def: '城市内收入/财富/机会的均衡分布: (1) 城内基尼系数 (2) 富人区-slum 空间隔离程度 (3) 移民/非正规居民排斥 (4) 城-郊/城-乡服务差
+    (5) 灾前脆弱性的群体不均匀.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_abs__Global_Peace_Index
+  alias_name: Urban_safety_and_social_cohesion
+  anchor_tier_map: 'S+    ( 97.5) → Tokyo
+
+    S     ( 92.5) → Osaka
+
+    A+    ( 87.5) → Zurich
+
+    A     ( 82.5) → Frankfurt
+
+    B+    ( 77.5) → Vienna
+
+    B     ( 72.5) → Munich
+
+    B-    ( 67.5) → Hong Kong
+
+    C+    ( 62.5) → Lisbon
+
+    C     ( 57.5) → Berlin
+
+    C-    ( 52.5) → Kuwait City
+
+    D+    ( 47.5) → London
+
+    D     ( 42.5) → Sofia
+
+    D-    ( 37.5) → New York
+
+    E+    ( 32.5) → Moscow
+
+    E     ( 27.5) → Mexico City
+
+    E-    ( 22.5) → Rio de Janeiro
+
+    F+    ( 17.5) → Antananarivo
+
+    F     ( 12.5) → Johannesburg
+
+    F-    (  7.5) → Baghdad
+
+    BOT   (  2.5) → Sanaa'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_abs__Global_Peace_Index\
+    \ (alias: Urban_safety_and_social_cohesion)\nCity-level definition: 城市层面的安全与社会凝聚:\
+    \ (1) 凶杀/暴力犯罪率 (2) 夜间/弱势群体感知安全 (3) 帮派/有组织犯罪 (4) 族群/教派紧张 (5) 抗议暴力 (6) 恐怖袭击暴露 (7)\
+    \ 社会信任与凝聚力.\n\n# 20 Anchor Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5)\
+    \ → Tokyo\nS     ( 92.5) → Singapore\nA+    ( 87.5) → Hong Kong\nA     ( 82.5)\
+    \ → Vienna\nB+    ( 77.5) → Zurich\nB     ( 72.5) → Helsinki\nB-    ( 67.5) →\
+    \ Oslo\nC+    ( 62.5) → Copenhagen\nC     ( 57.5) → Seoul\nC-    ( 52.5) → Madrid\n\
+    D+    ( 47.5) → Berlin\nD     ( 42.5) → London\nD-    ( 37.5) → Shanghai\nE+ \
+    \   ( 32.5) → New York\nE     ( 27.5) → Bangkok\nE-    ( 22.5) → Istanbul\nF+\
+    \    ( 17.5) → Mexico City\nF     ( 12.5) → Mumbai\nF-    (  7.5) → Cairo\nBOT\
+    \   (  2.5) → Mogadishu\n↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分\
+    \ tier)\n<target_cities_inserted_at_runtime>\n\n# 推理规则\n1. WEAKEST SUB-DIM RULE\
+    \ — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE PRIMACY — 用城市自身证据,NOT 国家均值\n\
+    3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\n# 输出格式 (JSON)\n{{\n  \"\
+    ind__cap_abs__Global_Peace_Index\": {{\n    \"target_assignments\": {{\n     \
+    \ \"<target_city_1>\": {{\n        \"tier\": \"<S+/S/A+/.../BOT>\",\n        \"\
+    evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例: HK 在 Building 高于 SZ 因 X, 但低于 Tokyo\
+    \ 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级 GIRI raw\
+    \ (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n- ❌ Evidence 不要空话, 必须含 1 个对照城市名\n\
+    \n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM 中跟你排名不一致 model 的 evidence, 决定是否调整.\n"
+  city_def: '城市层面的安全与社会凝聚: (1) 凶杀/暴力犯罪率 (2) 夜间/弱势群体感知安全 (3) 帮派/有组织犯罪 (4) 族群/教派紧张 (5)
+    抗议暴力 (6) 恐怖袭击暴露 (7) 社会信任与凝聚力.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_abs__Housing_deprivation
+  alias_name: Housing_habitability
+  anchor_tier_map: 'S+    ( 97.5) → Vienna
+
+    S     ( 92.5) → Copenhagen
+
+    A+    ( 87.5) → Zurich
+
+    A     ( 82.5) → Munich
+
+    B+    ( 77.5) → Antwerp
+
+    B     ( 72.5) → Sydney
+
+    B-    ( 67.5) → Toronto
+
+    C+    ( 62.5) → Paris
+
+    C     ( 57.5) → Warsaw
+
+    C-    ( 52.5) → Belgrade
+
+    D+    ( 47.5) → Bucharest
+
+    D     ( 42.5) → Mumbai
+
+    D-    ( 37.5) → Manila
+
+    E+    ( 32.5) → Tashkent
+
+    E     ( 27.5) → Algiers
+
+    E-    ( 22.5) → Asmara
+
+    F+    ( 17.5) → Ouagadougou
+
+    F     ( 12.5) → Khartoum
+
+    F-    (  7.5) → Mogadishu
+
+    BOT   (  2.5) → Sanaa'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_abs__Housing_deprivation\
+    \ (alias: Housing_habitability)\nCity-level definition: 城市住房作为防护性居住环境的服务质量与可居住性:\
+    \ (1) 入户水电卫生可靠 (2) 结构安全/抗灾 (3) 无过度拥挤/足够人均面积 (4) 可负担/租金占比合理/产权稳定 (5) 不在 slum/危险地段.\
+    \ 综合多维, 非单一'数量充足'.\n\n# 20 Anchor Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+\
+    \    ( 97.5) → Vienna\nS     ( 92.5) → Helsinki\nA+    ( 87.5) → Singapore\nA\
+    \     ( 82.5) → Tokyo\nB+    ( 77.5) → Copenhagen\nB     ( 72.5) → Stockholm\n\
+    B-    ( 67.5) → Oslo\nC+    ( 62.5) → Berlin\nC     ( 57.5) → Vancouver\nC-  \
+    \  ( 52.5) → Shanghai\nD+    ( 47.5) → Toronto\nD     ( 42.5) → Seoul\nD-    (\
+    \ 37.5) → Madrid\nE+    ( 32.5) → London\nE     ( 27.5) → New York\nE-    ( 22.5)\
+    \ → Hong Kong\nF+    ( 17.5) → Buenos Aires\nF     ( 12.5) → Mexico City\nF- \
+    \   (  7.5) → Mumbai\nBOT   (  2.5) → Lagos\n↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\
+    \n# 目标城市 (你的任务 — 给这些分 tier)\n<target_cities_inserted_at_runtime>\n\n# 推理规则\n1.\
+    \ WEAKEST SUB-DIM RULE — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE PRIMACY\
+    \ — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\n\
+    # 输出格式 (JSON)\n{{\n  \"ind__cap_abs__Housing_deprivation\": {{\n    \"target_assignments\"\
+    : {{\n      \"<target_city_1>\": {{\n        \"tier\": \"<S+/S/A+/.../BOT>\",\n\
+    \        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例: HK 在 Building 高于 SZ 因\
+    \ X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级\
+    \ GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n- ❌ Evidence 不要空话, 必须含\
+    \ 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM 中跟你排名不一致 model 的 evidence,\
+    \ 决定是否调整.\n"
+  city_def: '城市住房作为防护性居住环境的服务质量与可居住性: (1) 入户水电卫生可靠 (2) 结构安全/抗灾 (3) 无过度拥挤/足够人均面积 (4)
+    可负担/租金占比合理/产权稳定 (5) 不在 slum/危险地段. 综合多维, 非单一''数量充足''.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_abs__Infrastructure_quality
+  alias_name: Infrastructure_quality
+  anchor_tier_map: 'S+    ( 97.5) → Reykjavik
+
+    S     ( 92.5) → Rotterdam
+
+    A+    ( 87.5) → Tokyo
+
+    A     ( 82.5) → Hong Kong
+
+    B+    ( 77.5) → Hamburg
+
+    B     ( 72.5) → Dubai
+
+    B-    ( 67.5) → Frankfurt
+
+    C+    ( 62.5) → Zurich
+
+    C     ( 57.5) → Amsterdam
+
+    C-    ( 52.5) → Vienna
+
+    D+    ( 47.5) → Bucharest
+
+    D     ( 42.5) → Beijing
+
+    D-    ( 37.5) → Warsaw
+
+    E+    ( 32.5) → Istanbul
+
+    E     ( 27.5) → Bangkok
+
+    E-    ( 22.5) → Sao Paulo
+
+    F+    ( 17.5) → Ouagadougou
+
+    F     ( 12.5) → Khartoum
+
+    F-    (  7.5) → Damascus
+
+    BOT   (  2.5) → Pyongyang'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_abs__Infrastructure_quality\
+    \ (alias: Infrastructure_quality)\nCity-level definition: 城市基础设施的质量与韧性: (1) 道路/桥梁/隧道结构完好\
+    \ (2) 电网可靠性与冗余度 (3) 供水/排水/污水系统完整 (4) 公共交通承载力与覆盖 (5) 关键基础设施互依存韧性 (6) 既有老化设施改造 (7)\
+    \ 灾后恢复能力. **按薄弱子维度评分** (e.g., 一个城市道路顶级但电网常停电 → 中等).\n\n# 20 Anchor Cities (已锁定\
+    \ — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Tokyo\nS     ( 92.5) → Singapore\n\
+    A+    ( 87.5) → Hong Kong\nA     ( 82.5) → Seoul\nB+    ( 77.5) → Zurich\nB  \
+    \   ( 72.5) → Helsinki\nB-    ( 67.5) → Shanghai\nC+    ( 62.5) → Berlin\nC  \
+    \   ( 57.5) → London\nC-    ( 52.5) → Vienna\nD+    ( 47.5) → New York\nD    \
+    \ ( 42.5) → Madrid\nD-    ( 37.5) → Sydney\nE+    ( 32.5) → Buenos Aires\nE  \
+    \   ( 27.5) → Beijing\nE-    ( 22.5) → Istanbul\nF+    ( 17.5) → Sao Paulo\nF\
+    \     ( 12.5) → Mumbai\nF-    (  7.5) → Cairo\nBOT   (  2.5) → Lagos\n↑ 这 20 城\
+    \ tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n<target_cities_inserted_at_runtime>\n\
+    \n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE\
+    \ PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\
+    \n# 输出格式 (JSON)\n{{\n  \"ind__cap_abs__Infrastructure_quality\": {{\n    \"target_assignments\"\
+    : {{\n      \"<target_city_1>\": {{\n        \"tier\": \"<S+/S/A+/.../BOT>\",\n\
+    \        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例: HK 在 Building 高于 SZ 因\
+    \ X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级\
+    \ GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n- ❌ Evidence 不要空话, 必须含\
+    \ 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM 中跟你排名不一致 model 的 evidence,\
+    \ 决定是否调整.\n"
+  city_def: '城市基础设施的质量与韧性: (1) 道路/桥梁/隧道结构完好 (2) 电网可靠性与冗余度 (3) 供水/排水/污水系统完整 (4) 公共交通承载力与覆盖
+    (5) 关键基础设施互依存韧性 (6) 既有老化设施改造 (7) 灾后恢复能力. **按薄弱子维度评分** (e.g., 一个城市道路顶级但电网常停电 →
+    中等).'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_resp__2G_3G_and_4G_network_coverage
+  alias_name: Urban_mobile_connectivity
+  anchor_tier_map: 'S+    ( 97.5) → Seoul
+
+    S     ( 92.5) → Shanghai
+
+    A+    ( 87.5) → Shenzhen
+
+    A     ( 82.5) → Dubai
+
+    B+    ( 77.5) → Frankfurt
+
+    B     ( 72.5) → Beijing
+
+    B-    ( 67.5) → Doha
+
+    C+    ( 62.5) → Prague
+
+    C     ( 57.5) → Helsinki
+
+    C-    ( 52.5) → Riyadh
+
+    D+    ( 47.5) → Copenhagen
+
+    D     ( 42.5) → Sydney
+
+    D-    ( 37.5) → New York
+
+    E+    ( 32.5) → London
+
+    E     ( 27.5) → Madrid
+
+    E-    ( 22.5) → Warsaw
+
+    F+    ( 17.5) → Moscow
+
+    F     ( 12.5) → Lagos
+
+    F-    (  7.5) → Karachi
+
+    BOT   (  2.5) → Kabul'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_resp__2G_3G_and_4G_network_coverage\
+    \ (alias: Urban_mobile_connectivity)\nCity-level definition: 城市移动语音/数据网络的可达/可靠/可负担/包容:\
+    \ (1) 4G/5G 人口覆盖 (2) 室内/非正规区服务 (3) 灾时备电与抗拥塞 (4) 紧急预警可达 (5) 价格可负担 (6) 数字鸿沟 (收入/年龄/移民/区域).\n\
+    \n# 20 Anchor Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Seoul\n\
+    S     ( 92.5) → Singapore\nA+    ( 87.5) → Tokyo\nA     ( 82.5) → Hong Kong\n\
+    B+    ( 77.5) → Shanghai\nB     ( 72.5) → Stockholm\nB-    ( 67.5) → Helsinki\n\
+    C+    ( 62.5) → Shenzhen\nC     ( 57.5) → London\nC-    ( 52.5) → Berlin\nD+ \
+    \   ( 47.5) → New York\nD     ( 42.5) → Madrid\nD-    ( 37.5) → Dubai\nE+    (\
+    \ 32.5) → Bangkok\nE     ( 27.5) → Buenos Aires\nE-    ( 22.5) → Cairo\nF+   \
+    \ ( 17.5) → Mexico City\nF     ( 12.5) → Mumbai\nF-    (  7.5) → Lagos\nBOT  \
+    \ (  2.5) → Niamey\n↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n\
+    <target_cities_inserted_at_runtime>\n\n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity\
+    \ 指标按薄弱子维度评分\n2. CITY EVIDENCE PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING\
+    \ — 找 2-3 anchor city 夹住目标城市的预期位置\n\n# 输出格式 (JSON)\n{{\n  \"ind__cap_resp__2G_3G_and_4G_network_coverage\"\
+    : {{\n    \"target_assignments\": {{\n      \"<target_city_1>\": {{\n        \"\
+    tier\": \"<S+/S/A+/.../BOT>\",\n        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名\
+    \ (例: HK 在 Building 高于 SZ 因 X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n\
+    \  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级 GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier\
+    \ label)\n- ❌ Evidence 不要空话, 必须含 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮):\
+    \ 你会看到其他 LLM 中跟你排名不一致 model 的 evidence, 决定是否调整.\n"
+  city_def: '城市移动语音/数据网络的可达/可靠/可负担/包容: (1) 4G/5G 人口覆盖 (2) 室内/非正规区服务 (3) 灾时备电与抗拥塞 (4)
+    紧急预警可达 (5) 价格可负担 (6) 数字鸿沟 (收入/年龄/移民/区域).'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_resp__Control_of_corruption
+  alias_name: Municipal_public_integrity
+  anchor_tier_map: 'S+    ( 97.5) → Singapore
+
+    S     ( 92.5) → Bern
+
+    A+    ( 87.5) → Helsinki
+
+    A     ( 82.5) → Copenhagen
+
+    B+    ( 77.5) → Stockholm
+
+    B     ( 72.5) → Auckland
+
+    B-    ( 67.5) → Hamburg
+
+    C+    ( 62.5) → Vienna
+
+    C     ( 57.5) → Riyadh
+
+    C-    ( 52.5) → Tallinn
+
+    D+    ( 47.5) → Bogota
+
+    D     ( 42.5) → Warsaw
+
+    D-    ( 37.5) → Rome
+
+    E+    ( 32.5) → Athens
+
+    E     ( 27.5) → Buenos Aires
+
+    E-    ( 22.5) → Jakarta
+
+    F+    ( 17.5) → Bangkok
+
+    F     ( 12.5) → Moscow
+
+    F-    (  7.5) → Lagos
+
+    BOT   (  2.5) → Sanaa'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_resp__Control_of_corruption\
+    \ (alias: Municipal_public_integrity)\nCity-level definition: 城市治理透明度与廉洁: (1)\
+    \ 市政采购透明 (2) 建筑/规划许可的腐败率(Ambraseys-Bilham 2011 corruption-quake mortality) (3)\
+    \ 土地用途规划被开发商俘获程度 (4) 审计独立性 (5) 财政公开数据 (6) 投诉/抗议渠道有效性.\n\n# 20 Anchor Cities (已锁定\
+    \ — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Helsinki\nS     ( 92.5) → Singapore\n\
+    A+    ( 87.5) → Copenhagen\nA     ( 82.5) → Oslo\nB+    ( 77.5) → Stockholm\n\
+    B     ( 72.5) → Zurich\nB-    ( 67.5) → Tokyo\nC+    ( 62.5) → Vienna\nC     (\
+    \ 57.5) → Hong Kong\nC-    ( 52.5) → Wellington\nD+    ( 47.5) → Toronto\nD  \
+    \   ( 42.5) → London\nD-    ( 37.5) → Berlin\nE+    ( 32.5) → Vancouver\nE   \
+    \  ( 27.5) → Madrid\nE-    ( 22.5) → Seoul\nF+    ( 17.5) → New York\nF     (\
+    \ 12.5) → Buenos Aires\nF-    (  7.5) → Cairo\nBOT   (  2.5) → Kinshasa\n↑ 这 20\
+    \ 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n<target_cities_inserted_at_runtime>\n\
+    \n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE\
+    \ PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\
+    \n# 输出格式 (JSON)\n{{\n  \"ind__cap_resp__Control_of_corruption\": {{\n    \"target_assignments\"\
+    : {{\n      \"<target_city_1>\": {{\n        \"tier\": \"<S+/S/A+/.../BOT>\",\n\
+    \        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例: HK 在 Building 高于 SZ 因\
+    \ X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级\
+    \ GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n- ❌ Evidence 不要空话, 必须含\
+    \ 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM 中跟你排名不一致 model 的 evidence,\
+    \ 决定是否调整.\n"
+  city_def: '城市治理透明度与廉洁: (1) 市政采购透明 (2) 建筑/规划许可的腐败率(Ambraseys-Bilham 2011 corruption-quake
+    mortality) (3) 土地用途规划被开发商俘获程度 (4) 审计独立性 (5) 财政公开数据 (6) 投诉/抗议渠道有效性.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_resp__Gross_tiol_Savings
+  alias_name: Local_financial_buffer_capacity
+  anchor_tier_map: 'S+    ( 97.5) → New York
+
+    S     ( 92.5) → London
+
+    A+    ( 87.5) → Hong Kong
+
+    A     ( 82.5) → Hamburg
+
+    B+    ( 77.5) → Zurich
+
+    B     ( 72.5) → Luxembourg
+
+    B-    ( 67.5) → Toronto
+
+    C+    ( 62.5) → Frankfurt
+
+    C     ( 57.5) → Dubai
+
+    C-    ( 52.5) → Sydney
+
+    D+    ( 47.5) → Bogota
+
+    D     ( 42.5) → Sofia
+
+    D-    ( 37.5) → Quito
+
+    E+    ( 32.5) → Mumbai
+
+    E     ( 27.5) → Johannesburg
+
+    E-    ( 22.5) → Madrid
+
+    F+    ( 17.5) → Bamako
+
+    F     ( 12.5) → Cairo
+
+    F-    (  7.5) → Tehran
+
+    BOT   (  2.5) → Caracas'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_resp__Gross_tiol_Savings\
+    \ (alias: Local_financial_buffer_capacity)\nCity-level definition: 家庭/企业/市政府吸收响应冲击的财政能力:\
+    \ (1) 市政府储备/应急金 (2) 家庭可支配储蓄 (3) 商业银行渗透深度 (4) 保险渗透率 (尤其灾害/财产) (5) 应急信贷可得性 (6) 移民侨汇\
+    \ (移民密集城市) (7) 社会保障覆盖. **数据 caveat: 该指标 Pearson(GIRI)=-0.26 区分度弱, 受 oil-rentier\
+    \ 国家(Qatar 等)干扰**.\n\n# 20 Anchor Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+\
+    \    ( 97.5) → Hong Kong\nS     ( 92.5) → Singapore\nA+    ( 87.5) → Zurich\n\
+    A     ( 82.5) → Tokyo\nB+    ( 77.5) → New York\nB     ( 72.5) → London\nB-  \
+    \  ( 67.5) → Seoul\nC+    ( 62.5) → Shanghai\nC     ( 57.5) → Frankfurt\nC-  \
+    \  ( 52.5) → Sydney\nD+    ( 47.5) → Toronto\nD     ( 42.5) → Dubai\nD-    ( 37.5)\
+    \ → Madrid\nE+    ( 32.5) → Buenos Aires\nE     ( 27.5) → Sao Paulo\nE-    ( 22.5)\
+    \ → Bangkok\nF+    ( 17.5) → Istanbul\nF     ( 12.5) → Mumbai\nF-    (  7.5) →\
+    \ Cairo\nBOT   (  2.5) → Lagos\n↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务\
+    \ — 给这些分 tier)\n<target_cities_inserted_at_runtime>\n\n# 推理规则\n1. WEAKEST SUB-DIM\
+    \ RULE — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE PRIMACY — 用城市自身证据,NOT\
+    \ 国家均值\n3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\n# 输出格式 (JSON)\n\
+    {{\n  \"ind__cap_resp__Gross_tiol_Savings\": {{\n    \"target_assignments\": {{\n\
+    \      \"<target_city_1>\": {{\n        \"tier\": \"<S+/S/A+/.../BOT>\",\n   \
+    \     \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例: HK 在 Building 高于 SZ 因 X,\
+    \ 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级\
+    \ GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n- ❌ Evidence 不要空话, 必须含\
+    \ 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM 中跟你排名不一致 model 的 evidence,\
+    \ 决定是否调整.\n"
+  city_def: '**市级**财政缓冲能力 (**只评 city 财政储备, 不评所在国主权财富**):
+
+    (1) **市政府**储备/应急金 (e.g. HK 财政储备 8000 亿港币 vs 内陆小城近 0)
+
+    (2) **该城**家庭可支配储蓄 (与所在国均值相关但 city 差异大)
+
+    (3) **该城**商业银行渗透深度
+
+    (4) **该城**保险渗透率 (尤其灾害/财产)
+
+    (5) **该城**应急信贷可得性
+
+    (6) **该城**移民侨汇 (移民密集城市)
+
+    (7) **该城**社会保障覆盖.
+
+
+    **重要**: 同国家内不同城市可有 3-5 tier 差异 (Shanghai vs 西部小城; NYC vs 美国 rural). 一线/金融中心高评,
+    内陆小城低评. **不**用国家 oil rentier 印象评 city.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_resp__Logistics_performance_index
+  alias_name: Logistics_performance_index
+  anchor_tier_map: 'S+    ( 97.5) → Singapore
+
+    S     ( 92.5) → Rotterdam
+
+    A+    ( 87.5) → Antwerp
+
+    A     ( 82.5) → Hamburg
+
+    B+    ( 77.5) → Dubai
+
+    B     ( 72.5) → Busan
+
+    B-    ( 67.5) → Yokohama
+
+    C+    ( 62.5) → Prague
+
+    C     ( 57.5) → Shanghai
+
+    C-    ( 52.5) → Los Angeles
+
+    D+    ( 47.5) → Hanoi
+
+    D     ( 42.5) → Sofia
+
+    D-    ( 37.5) → Colombo
+
+    E+    ( 32.5) → Ho Chi Minh City
+
+    E     ( 27.5) → Sao Paulo
+
+    E-    ( 22.5) → Moscow
+
+    F+    ( 17.5) → Bamako
+
+    F     ( 12.5) → Karachi
+
+    F-    (  7.5) → Caracas
+
+    BOT   (  2.5) → Kabul'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_resp__Logistics_performance_index\
+    \ (alias: Logistics_performance_index)\nCity-level definition: 城市物流与供应链能力: (1)\
+    \ 港口/机场/铁路货运吞吐 (2) 海关/检验流程效率 (3) 货代/仓储基础设施 (4) 跟踪追溯/数字化 (5) 准时性 (6) 灾时应急物流通道 (7)\
+    \ 中转/末端配送密度. 城市作为节点的物流枢纽地位 (HK/SGP/Rotterdam top-tier; 内陆中等城市靠区域物流网络).\n\n# 20\
+    \ Anchor Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Singapore\n\
+    S     ( 92.5) → Hong Kong\nA+    ( 87.5) → Shanghai\nA     ( 82.5) → Rotterdam\n\
+    B+    ( 77.5) → Dubai\nB     ( 72.5) → Tokyo\nB-    ( 67.5) → Antwerp\nC+    (\
+    \ 62.5) → Hamburg\nC     ( 57.5) → Shenzhen\nC-    ( 52.5) → Los Angeles\nD+ \
+    \   ( 47.5) → Frankfurt\nD     ( 42.5) → London\nD-    ( 37.5) → Seoul\nE+   \
+    \ ( 32.5) → New York\nE     ( 27.5) → Istanbul\nE-    ( 22.5) → Sao Paulo\nF+\
+    \    ( 17.5) → Bangkok\nF     ( 12.5) → Mumbai\nF-    (  7.5) → Cairo\nBOT   (\
+    \  2.5) → Lagos\n↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n\
+    <target_cities_inserted_at_runtime>\n\n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity\
+    \ 指标按薄弱子维度评分\n2. CITY EVIDENCE PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING\
+    \ — 找 2-3 anchor city 夹住目标城市的预期位置\n\n# 输出格式 (JSON)\n{{\n  \"ind__cap_resp__Logistics_performance_index\"\
+    : {{\n    \"target_assignments\": {{\n      \"<target_city_1>\": {{\n        \"\
+    tier\": \"<S+/S/A+/.../BOT>\",\n        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名\
+    \ (例: HK 在 Building 高于 SZ 因 X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n\
+    \  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级 GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier\
+    \ label)\n- ❌ Evidence 不要空话, 必须含 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮):\
+    \ 你会看到其他 LLM 中跟你排名不一致 model 的 evidence, 决定是否调整.\n"
+  city_def: '**市级**物流与供应链能力 (**只评 city 节点物流, 完全不评 country-level World Bank LPI**):
+
+    (1) **该城**港口/机场/铁路货运吞吐 (Shanghai/Singapore 港 vs 内陆小城 0 港)
+
+    (2) **该城**海关/检验流程效率
+
+    (3) **该城**货代/仓储基础设施
+
+    (4) **该城**跟踪追溯/数字化
+
+    (5) **该城**准时性
+
+    (6) **该城**灾时应急物流通道
+
+    (7) **该城**中转/末端配送密度.
+
+
+    **核心**: city 物流枢纽地位 (HK/SGP/Rotterdam top; 内陆中等城市靠区域物流网络, 不靠 country LPI). 同国家内可有极大差异.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_resp__Macroeconomic_stability
+  alias_name: Local_economic_stability
+  anchor_tier_map: 'S+    ( 97.5) → Zurich
+
+    S     ( 92.5) → Luxembourg
+
+    A+    ( 87.5) → Oslo
+
+    A     ( 82.5) → Copenhagen
+
+    B+    ( 77.5) → Helsinki
+
+    B     ( 72.5) → Vienna
+
+    B-    ( 67.5) → Lisbon
+
+    C+    ( 62.5) → Toronto
+
+    C     ( 57.5) → Munich
+
+    C-    ( 52.5) → Sydney
+
+    D+    ( 47.5) → Paris
+
+    D     ( 42.5) → Madrid
+
+    D-    ( 37.5) → Shanghai
+
+    E+    ( 32.5) → Warsaw
+
+    E     ( 27.5) → Buenos Aires
+
+    E-    ( 22.5) → Sao Paulo
+
+    F+    ( 17.5) → Mexico City
+
+    F     ( 12.5) → Cairo
+
+    F-    (  7.5) → Tehran
+
+    BOT   (  2.5) → Caracas'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_resp__Macroeconomic_stability\
+    \ (alias: Local_economic_stability)\nCity-level definition: 城市经济抗冲击稳定性: (1) 就业波动率\
+    \ (2) 通胀/生活成本压力 (3) 单一产业依赖 (Detroit-style 风险) (4) 财政紧张程度 (5) 房地价不稳定 (6) 外贸/旅游冲击暴露\
+    \ (7) 灾后基本市场连续性.\n\n# 20 Anchor Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+  \
+    \  ( 97.5) → Singapore\nS     ( 92.5) → Tokyo\nA+    ( 87.5) → Zurich\nA     (\
+    \ 82.5) → Helsinki\nB+    ( 77.5) → Oslo\nB     ( 72.5) → Stockholm\nB-    ( 67.5)\
+    \ → Copenhagen\nC+    ( 62.5) → Vienna\nC     ( 57.5) → Seoul\nC-    ( 52.5) →\
+    \ Shanghai\nD+    ( 47.5) → Berlin\nD     ( 42.5) → Hong Kong\nD-    ( 37.5) →\
+    \ London\nE+    ( 32.5) → New York\nE     ( 27.5) → Madrid\nE-    ( 22.5) → Buenos\
+    \ Aires\nF+    ( 17.5) → Sao Paulo\nF     ( 12.5) → Istanbul\nF-    (  7.5) →\
+    \ Tehran\nBOT   (  2.5) → Caracas\n↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市\
+    \ (你的任务 — 给这些分 tier)\n<target_cities_inserted_at_runtime>\n\n# 推理规则\n1. WEAKEST\
+    \ SUB-DIM RULE — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE PRIMACY — 用城市自身证据,NOT\
+    \ 国家均值\n3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\n# 输出格式 (JSON)\n\
+    {{\n  \"ind__cap_resp__Macroeconomic_stability\": {{\n    \"target_assignments\"\
+    : {{\n      \"<target_city_1>\": {{\n        \"tier\": \"<S+/S/A+/.../BOT>\",\n\
+    \        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例: HK 在 Building 高于 SZ 因\
+    \ X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级\
+    \ GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n- ❌ Evidence 不要空话, 必须含\
+    \ 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM 中跟你排名不一致 model 的 evidence,\
+    \ 决定是否调整.\n"
+  city_def: '城市经济抗冲击稳定性: (1) 就业波动率 (2) 通胀/生活成本压力 (3) 单一产业依赖 (Detroit-style 风险) (4)
+    财政紧张程度 (5) 房地价不稳定 (6) 外贸/旅游冲击暴露 (7) 灾后基本市场连续性.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_resp__Political_stability
+  alias_name: Local_governance_stability
+  anchor_tier_map: 'S+    ( 97.5) → Singapore
+
+    S     ( 92.5) → Helsinki
+
+    A+    ( 87.5) → Copenhagen
+
+    A     ( 82.5) → Oslo
+
+    B+    ( 77.5) → Zurich
+
+    B     ( 72.5) → Vienna
+
+    B-    ( 67.5) → Stockholm
+
+    C+    ( 62.5) → Ottawa
+
+    C     ( 57.5) → Wellington
+
+    C-    ( 52.5) → Kuwait City
+
+    D+    ( 47.5) → Bucharest
+
+    D     ( 42.5) → Kiev
+
+    D-    ( 37.5) → Rome
+
+    E+    ( 32.5) → Athens
+
+    E     ( 27.5) → Algiers
+
+    E-    ( 22.5) → Moscow
+
+    F+    ( 17.5) → Ouagadougou
+
+    F     ( 12.5) → Tehran
+
+    F-    (  7.5) → Damascus
+
+    BOT   (  2.5) → Sanaa'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_resp__Political_stability\
+    \ (alias: Local_governance_stability)\nCity-level definition: 城市治理的连续性与稳定: (1)\
+    \ 领导层换届可预测 (2) 重大动乱/暴力中断风险 (3) 制度连续性 (4) 跨级政府协调 (5) 政府合法性 (6) 危机中维持基本服务能力.\n\n\
+    # 20 Anchor Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Singapore\n\
+    S     ( 92.5) → Tokyo\nA+    ( 87.5) → Helsinki\nA     ( 82.5) → Zurich\nB+  \
+    \  ( 77.5) → Vienna\nB     ( 72.5) → Shanghai\nB-    ( 67.5) → Stockholm\nC+ \
+    \   ( 62.5) → Copenhagen\nC     ( 57.5) → Hong Kong\nC-    ( 52.5) → Berlin\n\
+    D+    ( 47.5) → Shenzhen\nD     ( 42.5) → Seoul\nD-    ( 37.5) → London\nE+  \
+    \  ( 32.5) → Madrid\nE     ( 27.5) → New York\nE-    ( 22.5) → Sao Paulo\nF+ \
+    \   ( 17.5) → Mexico City\nF     ( 12.5) → Tehran\nF-    (  7.5) → Lagos\nBOT\
+    \   (  2.5) → Mogadishu\n↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分\
+    \ tier)\n<target_cities_inserted_at_runtime>\n\n# 推理规则\n1. WEAKEST SUB-DIM RULE\
+    \ — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE PRIMACY — 用城市自身证据,NOT 国家均值\n\
+    3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\n# 输出格式 (JSON)\n{{\n  \"\
+    ind__cap_resp__Political_stability\": {{\n    \"target_assignments\": {{\n   \
+    \   \"<target_city_1>\": {{\n        \"tier\": \"<S+/S/A+/.../BOT>\",\n      \
+    \  \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例: HK 在 Building 高于 SZ 因 X, 但低于\
+    \ Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级\
+    \ GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n- ❌ Evidence 不要空话, 必须含\
+    \ 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM 中跟你排名不一致 model 的 evidence,\
+    \ 决定是否调整.\n"
+  city_def: '**市级**治理的连续性与稳定 (**只评 city 层面, 不继承国家级政体印象**): (1) **市级**领导层 (市长/书记) 换届可预测
+    (2) **城内**动乱/暴力/抗议中断风险 (3) **市政部门**制度连续性 (4) **市级各部门间**协调 (**不**评市-省-中央关系) (5)
+    **市政府**合法性与市民认可 (6) 危机中**市政**基本服务维持能力. **重要**: 同国家内不同城市可有显著差异 — Shenzhen 深圳 vs
+    Urumqi 乌鲁木齐 (同中国制度下治理稳定性差异), Pleasanton vs Oakland (同加州但 governance 差异), 评 city
+    实际治理能力不评所在国整体政体.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_rec__Access_to_quality_education
+  alias_name: Access_to_quality_education
+  anchor_tier_map: 'S+    ( 97.5) → Cambridge (UK)
+
+    S     ( 92.5) → Boston
+
+    A+    ( 87.5) → Oxford
+
+    A     ( 82.5) → London
+
+    B+    ( 77.5) → Zurich
+
+    B     ( 72.5) → Brussels
+
+    B-    ( 67.5) → Lisbon
+
+    C+    ( 62.5) → Edinburgh
+
+    C     ( 57.5) → Munich
+
+    C-    ( 52.5) → Kyoto
+
+    D+    ( 47.5) → Bogota
+
+    D     ( 42.5) → Kiev
+
+    D-    ( 37.5) → Taipei
+
+    E+    ( 32.5) → Tel Aviv
+
+    E     ( 27.5) → São Paulo
+
+    E-    ( 22.5) → Buenos Aires
+
+    F+    ( 17.5) → Bamako
+
+    F     ( 12.5) → Khartoum
+
+    F-    (  7.5) → Damascus
+
+    BOT   (  2.5) → Pyongyang'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_rec__Access_to_quality_education\
+    \ (alias: Access_to_quality_education)\nCity-level definition: 城市教育资源可达与质量: (1)\
+    \ 学校密度与覆盖 (2) PISA/标准化考试表现 (3) 师生比 (4) 优质中小学/大学比例 (5) 移民/低收入儿童入学率 (6) 早期教育/学前覆盖\
+    \ (7) 继续教育/职业培训. 注意 intra-city 差距 — 北京海淀 ≠ 北京远郊;按城市平均稍偏向 worst-served district.\n\
+    \n# 20 Anchor Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Helsinki\n\
+    S     ( 92.5) → Singapore\nA+    ( 87.5) → Tokyo\nA     ( 82.5) → Zurich\nB+ \
+    \   ( 77.5) → Oslo\nB     ( 72.5) → Stockholm\nB-    ( 67.5) → Copenhagen\nC+\
+    \    ( 62.5) → Vienna\nC     ( 57.5) → Hong Kong\nC-    ( 52.5) → Seoul\nD+  \
+    \  ( 47.5) → Shanghai\nD     ( 42.5) → Toronto\nD-    ( 37.5) → London\nE+   \
+    \ ( 32.5) → Berlin\nE     ( 27.5) → New York\nE-    ( 22.5) → Madrid\nF+    (\
+    \ 17.5) → Buenos Aires\nF     ( 12.5) → Mumbai\nF-    (  7.5) → Cairo\nBOT   (\
+    \  2.5) → Lagos\n↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n\
+    <target_cities_inserted_at_runtime>\n\n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity\
+    \ 指标按薄弱子维度评分\n2. CITY EVIDENCE PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING\
+    \ — 找 2-3 anchor city 夹住目标城市的预期位置\n\n# 输出格式 (JSON)\n{{\n  \"ind__cap_rec__Access_to_quality_education\"\
+    : {{\n    \"target_assignments\": {{\n      \"<target_city_1>\": {{\n        \"\
+    tier\": \"<S+/S/A+/.../BOT>\",\n        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名\
+    \ (例: HK 在 Building 高于 SZ 因 X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n\
+    \  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级 GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier\
+    \ label)\n- ❌ Evidence 不要空话, 必须含 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮):\
+    \ 你会看到其他 LLM 中跟你排名不一致 model 的 evidence, 决定是否调整.\n"
+  city_def: '**市级**优质教育可达性 (V27.3.20: 大学导向 70% + 中小学 30%, **完全不评所在国教育均值**):
+
+
+    **主导维度 (70% 权重)**:
+
+    (1) **该城**顶级研究型大学密度 (参考 QS / THE / ARWU **该城**上榜数量)
+
+    (2) **该城**研究产出 (论文 / 专利, **该城内**研究中心 — **不**评国家级研究中心)
+
+    (3) **该城**大学生占人口比例 + 博士生比例
+
+    (4) **该城**国际化 (国际学生占比 / 英语授课)
+
+    (5) **该城**研究经费投入 (占**当地** GDP)
+
+
+    **辅助维度 (30% 权重)**:
+
+    (6) **该城**中小学教育质量 (城内贫富分化, 移民/外来子女入学率)
+
+    (7) **该城**终身学习体系
+
+
+    **重要**: 同国家内可有极大差异 — Mumbai IIT Bombay 全球顶级 vs 印度小城 0 大学; Pleasanton 80k 郊区 vs
+    SF 高校群. 按 city 实际教育资源评, **不**继承国家均值.'
+  audit_status: V27.3.21 档位匹配格式 (2026-05-17 用户拍板)
+- real_name: ind__cap_rec__Economic_complexity_index
+  alias_name: Economic_complexity_index
+  anchor_tier_map: 'S+    ( 97.5) → Geneva
+
+    S     ( 92.5) → Zurich
+
+    A+    ( 87.5) → Stuttgart
+
+    A     ( 82.5) → Seoul
+
+    B+    ( 77.5) → Helsinki
+
+    B     ( 72.5) → Brussels
+
+    B-    ( 67.5) → Vienna
+
+    C+    ( 62.5) → Milan
+
+    C     ( 57.5) → Paris
+
+    C-    ( 52.5) → Prague
+
+    D+    ( 47.5) → Hanoi
+
+    D     ( 42.5) → Kiev
+
+    D-    ( 37.5) → Moscow
+
+    E+    ( 32.5) → Istanbul
+
+    E     ( 27.5) → Buenos Aires
+
+    E-    ( 22.5) → Asmara
+
+    F+    ( 17.5) → Riyadh
+
+    F     ( 12.5) → Bujumbura
+
+    F-    (  7.5) → Khartoum
+
+    BOT   (  2.5) → Mogadishu'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_rec__Economic_complexity_index\
+    \ (alias: Economic_complexity_index)\nCity-level definition: 城市经济结构的复杂度与多样性: (1)\
+    \ 产业部门数量与高附加值占比 (2) 出口产品复杂度(ECI) (3) 产业集群与创新生态 (4) 知识密集型服务业占比 (5) 抗单一产业冲击能力 (6)\
+    \ 非正规经济补充韧性 (7) 国际产业链节点地位. 单一资源城市(底特律/中东石油城)低评分.\n\n# 20 Anchor Cities (已锁定 —\
+    \ 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Tokyo\nS     ( 92.5) → Zurich\nA+\
+    \    ( 87.5) → Singapore\nA     ( 82.5) → Seoul\nB+    ( 77.5) → Stockholm\nB\
+    \     ( 72.5) → Helsinki\nB-    ( 67.5) → Vienna\nC+    ( 62.5) → Berlin\nC  \
+    \   ( 57.5) → Shanghai\nC-    ( 52.5) → Hong Kong\nD+    ( 47.5) → Shenzhen\n\
+    D     ( 42.5) → London\nD-    ( 37.5) → New York\nE+    ( 32.5) → Tel Aviv\nE\
+    \     ( 27.5) → Madrid\nE-    ( 22.5) → Buenos Aires\nF+    ( 17.5) → Istanbul\n\
+    F     ( 12.5) → Mumbai\nF-    (  7.5) → Cairo\nBOT   (  2.5) → Lagos\n↑ 这 20 城\
+    \ tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n<target_cities_inserted_at_runtime>\n\
+    \n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE\
+    \ PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\
+    \n# 输出格式 (JSON)\n{{\n  \"ind__cap_rec__Economic_complexity_index\": {{\n    \"\
+    target_assignments\": {{\n      \"<target_city_1>\": {{\n        \"tier\": \"\
+    <S+/S/A+/.../BOT>\",\n        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例: HK\
+    \ 在 Building 高于 SZ 因 X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n\
+    }}\n\n# 关键禁止\n- ❌ 不要参考国家级 GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n\
+    - ❌ Evidence 不要空话, 必须含 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM\
+    \ 中跟你排名不一致 model 的 evidence, 决定是否调整.\n"
+  city_def: '城市经济结构的复杂度与多样性: (1) 产业部门数量与高附加值占比 (2) 出口产品复杂度(ECI) (3) 产业集群与创新生态 (4)
+    知识密集型服务业占比 (5) 抗单一产业冲击能力 (6) 非正规经济补充韧性 (7) 国际产业链节点地位. 单一资源城市(底特律/中东石油城)低评分.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_rec__Government_Effectiveness_Index
+  alias_name: Government_Effectiveness_Index
+  anchor_tier_map: 'S+    ( 97.5) → Helsinki
+
+    S     ( 92.5) → Copenhagen
+
+    A+    ( 87.5) → Oslo
+
+    A     ( 82.5) → Zurich
+
+    B+    ( 77.5) → Vienna
+
+    B     ( 72.5) → Berlin
+
+    B-    ( 67.5) → Tel Aviv
+
+    C+    ( 62.5) → Athens
+
+    C     ( 57.5) → Tallinn
+
+    C-    ( 52.5) → Lisbon
+
+    D+    ( 47.5) → Rome
+
+    D     ( 42.5) → Warsaw
+
+    D-    ( 37.5) → Casablanca
+
+    E+    ( 32.5) → Johannesburg
+
+    E     ( 27.5) → Jakarta
+
+    E-    ( 22.5) → Asmara
+
+    F+    ( 17.5) → Moscow
+
+    F     ( 12.5) → Cairo
+
+    F-    (  7.5) → Caracas
+
+    BOT   (  2.5) → Mogadishu'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_rec__Government_Effectiveness_Index\
+    \ (alias: Government_Effectiveness_Index)\nCity-level definition: 城市市政与都市圈治理能力(intra-city\
+    \ 视角): (1) 规划/审批/服务交付能力 (2) 基础设施维护效能 (3) 应急管理与协调 (4) 数据驱动决策 (5) 公平实施恢复 (6) 跨级政府协调(市-省-中央)\
+    \ (7) 透明度与问责机制. 国家级 score 仅供参考,城市级看 municipal capacity.\n\n# 20 Anchor Cities\
+    \ (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Singapore\nS     ( 92.5) →\
+    \ Helsinki\nA+    ( 87.5) → Zurich\nA     ( 82.5) → Oslo\nB+    ( 77.5) → Copenhagen\n\
+    B     ( 72.5) → Tokyo\nB-    ( 67.5) → Stockholm\nC+    ( 62.5) → Vienna\nC  \
+    \   ( 57.5) → Hong Kong\nC-    ( 52.5) → Berlin\nD+    ( 47.5) → Wellington\n\
+    D     ( 42.5) → London\nD-    ( 37.5) → Madrid\nE+    ( 32.5) → Toronto\nE   \
+    \  ( 27.5) → New York\nE-    ( 22.5) → Buenos Aires\nF+    ( 17.5) → Mexico City\n\
+    F     ( 12.5) → Mumbai\nF-    (  7.5) → Cairo\nBOT   (  2.5) → Mogadishu\n↑ 这\
+    \ 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n<target_cities_inserted_at_runtime>\n\
+    \n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE\
+    \ PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\
+    \n# 输出格式 (JSON)\n{{\n  \"ind__cap_rec__Government_Effectiveness_Index\": {{\n\
+    \    \"target_assignments\": {{\n      \"<target_city_1>\": {{\n        \"tier\"\
+    : \"<S+/S/A+/.../BOT>\",\n        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例:\
+    \ HK 在 Building 高于 SZ 因 X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n\
+    }}\n\n# 关键禁止\n- ❌ 不要参考国家级 GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n\
+    - ❌ Evidence 不要空话, 必须含 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM\
+    \ 中跟你排名不一致 model 的 evidence, 决定是否调整.\n"
+  city_def: '**市级 / 都市圈**治理能力 (intra-city 视角, **完全不评国家级 WGI Government_Effectiveness**):
+    (1) **市政**规划/审批/服务交付能力 (2) **市级**基础设施维护效能 (3) **市级**应急管理与协调 (4) 数据驱动决策 (5) 公平实施恢复
+    (6) **市政部门内部**协调 (**不**评市-省-中央关系) (7) **市级**透明度与问责机制. **重要**: 同国家内大都市 (上海/深圳)
+    与中小城 (徐州/邯郸) 实际市政效能可有 3-5 tier 差异, 评 city 实际市政能力.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_rec__Human_Development_Index
+  alias_name: Human_Development_Index
+  anchor_tier_map: "S+    ( 97.5) → Oslo\nS     ( 92.5) → Helsinki, Berlin, Stockholm\n\
+    A+    ( 87.5) → Tokyo, London, New York, Vienna\nA     ( 82.5) → Seoul, Madrid\n\
+    A-    ( 80.0) → \nB+    ( 77.5) → Buenos Aires, Istanbul\nB     ( 72.5) → Kuala\
+    \ Lumpur, Beijing, Shanghai\nB-    ( 67.5) → Mexico City, Bangkok\nC+    ( 62.5)\
+    \ → São Paulo\nC     ( 57.5) → Cairo, Jakarta\nC-    ( 52.5) → \nD+    ( 47.5)\
+    \ → Mumbai, Delhi\nD     ( 42.5) → \nD-    ( 37.5) → \nE+    ( 32.5) → \nE   \
+    \  ( 27.5) → Karachi, Lagos\nE-    ( 22.5) → Kabul\nF+    ( 17.5) → Sanaa\nF \
+    \    ( 12.5) → \nF-    (  7.5) → \nBOT   (  2.5) → Niamey"
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_rec__Human_Development_Index\
+    \ (alias: Human_Development_Index)\nCity-level definition: 城市人口的健康/教育/收入综合发展(intra-city\
+    \ distribution-aware): (1) 平均预期寿命 (2) 就学年限 (3) 人均可支配收入 (4) 移民/非正规居民 access (5)\
+    \ 医疗可达性 (6) 收入安全网 (7) 弱势社区脆弱性. 城市内贫民窟/CBD 分布差距是关键 — 按 worst-served 群体的脆弱性视角调整,而非简单按城市均值.\n\
+    \n# 20 Anchor Cities (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Tokyo\n\
+    S     ( 92.5) → Zurich\nA+    ( 87.5) → Helsinki\nA     ( 82.5) → Oslo\nB+   \
+    \ ( 77.5) → Singapore\nB     ( 72.5) → Stockholm\nB-    ( 67.5) → Copenhagen\n\
+    C+    ( 62.5) → Vienna\nC     ( 57.5) → Hong Kong\nC-    ( 52.5) → Wellington\n\
+    D+    ( 47.5) → Toronto\nD     ( 42.5) → London\nD-    ( 37.5) → Madrid\nE+  \
+    \  ( 32.5) → Berlin\nE     ( 27.5) → New York\nE-    ( 22.5) → Buenos Aires\n\
+    F+    ( 17.5) → Shanghai\nF     ( 12.5) → Cairo\nF-    (  7.5) → Mumbai\nBOT \
+    \  (  2.5) → Niamey\n↑ 这 20 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分\
+    \ tier)\n<target_cities_inserted_at_runtime>\n\n# 推理规则\n1. WEAKEST SUB-DIM RULE\
+    \ — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE PRIMACY — 用城市自身证据,NOT 国家均值\n\
+    3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\n# 输出格式 (JSON)\n{{\n  \"\
+    ind__cap_rec__Human_Development_Index\": {{\n    \"target_assignments\": {{\n\
+    \      \"<target_city_1>\": {{\n        \"tier\": \"<S+/S/A+/.../BOT>\",\n   \
+    \     \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例: HK 在 Building 高于 SZ 因 X,\
+    \ 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级\
+    \ GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n- ❌ Evidence 不要空话, 必须含\
+    \ 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM 中跟你排名不一致 model 的 evidence,\
+    \ 决定是否调整.\n"
+  city_def: '城市人口的健康/教育/收入综合发展(intra-city distribution-aware): (1) 平均预期寿命 (2) 就学年限
+    (3) 人均可支配收入 (4) 移民/非正规居民 access (5) 医疗可达性 (6) 收入安全网 (7) 弱势社区脆弱性. 城市内贫民窟/CBD 分布差距是关键
+    — 按 worst-served 群体的脆弱性视角调整,而非简单按城市均值.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_rec__Research_Development
+  alias_name: Research_Development
+  anchor_tier_map: 'S+    ( 97.5) → Boston
+
+    S     ( 92.5) → Seoul
+
+    A+    ( 87.5) → Tokyo
+
+    A     ( 82.5) → San Diego
+
+    B+    ( 77.5) → Beijing
+
+    B     ( 72.5) → Munich
+
+    B-    ( 67.5) → Shanghai
+
+    C+    ( 62.5) → Zurich
+
+    C     ( 57.5) → Eindhoven
+
+    C-    ( 52.5) → Hsinchu
+
+    D+    ( 47.5) → Tel Aviv
+
+    D     ( 42.5) → Bengaluru
+
+    D-    ( 37.5) → Moscow
+
+    E+    ( 32.5) → Tashkent
+
+    E     ( 27.5) → Istanbul
+
+    E-    ( 22.5) → Mumbai
+
+    F+    ( 17.5) → Bujumbura
+
+    F     ( 12.5) → Antananarivo
+
+    F-    (  7.5) → Tehran
+
+    BOT   (  2.5) → Kabul'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_rec__Research_Development\
+    \ (alias: Research_Development)\nCity-level definition: 城市研发能力与创新生态: (1) R&D 占\
+    \ GDP 比 (2) 研究机构/大学集中度 (3) 专利产出/人均 (4) 高科技就业份额 (5) 风险资本/创新融资 (6) 产学研合作密度 (7) 灾害科技应用\
+    \ (e.g., 早期预警系统/抗震研究). 国际创新枢纽城市(Boston/Tokyo/Shenzhen)高评.\n\n# 20 Anchor Cities\
+    \ (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Tokyo\nS     ( 92.5) → Seoul\n\
+    A+    ( 87.5) → Shanghai\nA     ( 82.5) → Zurich\nB+    ( 77.5) → Helsinki\nB\
+    \     ( 72.5) → Stockholm\nB-    ( 67.5) → Singapore\nC+    ( 62.5) → Tel Aviv\n\
+    C     ( 57.5) → Boston-class\nC-    ( 52.5) → Shenzhen\nD+    ( 47.5) → Berlin\n\
+    D     ( 42.5) → London\nD-    ( 37.5) → Hong Kong\nE+    ( 32.5) → Beijing\nE\
+    \     ( 27.5) → Vienna\nE-    ( 22.5) → Madrid\nF+    ( 17.5) → New York\nF  \
+    \   ( 12.5) → Istanbul\nF-    (  7.5) → Mumbai\nBOT   (  2.5) → Lagos\n↑ 这 20\
+    \ 城 tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n<target_cities_inserted_at_runtime>\n\
+    \n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE\
+    \ PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\
+    \n# 输出格式 (JSON)\n{{\n  \"ind__cap_rec__Research_Development\": {{\n    \"target_assignments\"\
+    : {{\n      \"<target_city_1>\": {{\n        \"tier\": \"<S+/S/A+/.../BOT>\",\n\
+    \        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例: HK 在 Building 高于 SZ 因\
+    \ X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n}}\n\n# 关键禁止\n- ❌ 不要参考国家级\
+    \ GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n- ❌ Evidence 不要空话, 必须含\
+    \ 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM 中跟你排名不一致 model 的 evidence,\
+    \ 决定是否调整.\n"
+  city_def: '**市级**研发能力与创新生态 (**只评 city 实际 R&D 集聚, 不评所在国 R&D/GDP**): (1) **市级** R&D
+    投入占**当地** GDP (e.g. Shenzhen 4.8% vs 中国全国 2.4%) (2) 研究机构/大学**在该城**集中度 (3) **该城**专利产出/人均
+    (4) **该城**高科技就业份额 (5) **本地**风险资本/创新融资 (6) **本地**产学研合作密度 (7) **本地**灾害科技应用. 国际创新枢纽
+    (Boston/Tokyo/Shenzhen/Bangalore) 高评, 同国家内可有 5+ tier 差异.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+- real_name: ind__cap_rec__Technology_achievement_index
+  alias_name: Technology_achievement_index
+  anchor_tier_map: 'S+    ( 97.5) → San Francisco
+
+    S     ( 92.5) → Tokyo
+
+    A+    ( 87.5) → Shenzhen
+
+    A     ( 82.5) → Boston
+
+    B+    ( 77.5) → Seoul
+
+    B     ( 72.5) → Brussels
+
+    B-    ( 67.5) → Taipei
+
+    C+    ( 62.5) → Tel Aviv
+
+    C     ( 57.5) → Munich
+
+    C-    ( 52.5) → Belgrade
+
+    D+    ( 47.5) → Hanoi
+
+    D     ( 42.5) → Bangalore
+
+    D-    ( 37.5) → Helsinki
+
+    E+    ( 32.5) → Toronto
+
+    E     ( 27.5) → Moscow
+
+    E-    ( 22.5) → Madrid
+
+    F+    ( 17.5) → Mexico City
+
+    F     ( 12.5) → Cairo
+
+    F-    (  7.5) → Caracas
+
+    BOT   (  2.5) → Mogadishu'
+  full_prompt_template: "V27.3.19 议会 — Per-Indicator Per-Batch Prompt Template (Generic)\n\
+    \n# Task\n你是城市韧性专家. 你将看到 1 个 indicator + 20 anchor cities (已锁定 tier) + N 目标城市.\n\
+    请把 N 个目标城市每个分到 1 个 tier (S+ → BOT).\n\n# Indicator\nind__cap_rec__Technology_achievement_index\
+    \ (alias: Technology_achievement_index)\nCity-level definition: 城市技术成就与数字基础设施:\
+    \ (1) ICT 渗透率与可负担 (2) 高科技产品出口/制造 (3) 数字政府/智慧城市部署 (4) 5G/光纤覆盖 (5) AI/区块链/IoT 应用\
+    \ (6) 数字技能普及 (7) 关键技术自主能力. 数字鸿沟(年龄/收入/区域)影响整体韧性 — 按薄弱群体调整.\n\n# 20 Anchor Cities\
+    \ (已锁定 — 仅作 calibration, NOT 评估对象)\nS+    ( 97.5) → Shenzhen\nS     ( 92.5) →\
+    \ Singapore\nA+    ( 87.5) → Seoul\nA     ( 82.5) → Shanghai\nB+    ( 77.5) →\
+    \ Tokyo\nB     ( 72.5) → Helsinki\nB-    ( 67.5) → Stockholm\nC+    ( 62.5) →\
+    \ Hong Kong\nC     ( 57.5) → Tel Aviv\nC-    ( 52.5) → Zurich\nD+    ( 47.5) →\
+    \ Berlin\nD     ( 42.5) → Dubai\nD-    ( 37.5) → London\nE+    ( 32.5) → Vienna\n\
+    E     ( 27.5) → New York\nE-    ( 22.5) → Madrid\nF+    ( 17.5) → Istanbul\nF\
+    \     ( 12.5) → Cairo\nF-    (  7.5) → Mumbai\nBOT   (  2.5) → Lagos\n↑ 这 20 城\
+    \ tier 已锁,你 NOT 重评 anchor.\n\n# 目标城市 (你的任务 — 给这些分 tier)\n<target_cities_inserted_at_runtime>\n\
+    \n# 推理规则\n1. WEAKEST SUB-DIM RULE — habitability/equity 指标按薄弱子维度评分\n2. CITY EVIDENCE\
+    \ PRIMACY — 用城市自身证据,NOT 国家均值\n3. ANCHOR BRACKETING — 找 2-3 anchor city 夹住目标城市的预期位置\n\
+    \n# 输出格式 (JSON)\n{{\n  \"ind__cap_rec__Technology_achievement_index\": {{\n  \
+    \  \"target_assignments\": {{\n      \"<target_city_1>\": {{\n        \"tier\"\
+    : \"<S+/S/A+/.../BOT>\",\n        \"evidence\": \"100-150 字证据 + 必须含 1 个对照城市名 (例:\
+    \ HK 在 Building 高于 SZ 因 X, 但低于 Tokyo 因 Y)\"\n      }},\n      ...\n    }}\n  }}\n\
+    }}\n\n# 关键禁止\n- ❌ 不要参考国家级 GIRI raw (不给你看)\n- ❌ 不要给 0-1 score (只输出 tier label)\n\
+    - ❌ Evidence 不要空话, 必须含 1 个对照城市名\n\n# 议会规则\nR1 (本次): 你独立评. R2 (下一轮): 你会看到其他 LLM\
+    \ 中跟你排名不一致 model 的 evidence, 决定是否调整.\n"
+  city_def: '**市级**技术成就与数字基础设施 (**只评 city 实际科技集聚, 不评所在国高科技出口**):
+
+    (1) **该城** ICT 渗透率与可负担
+
+    (2) **该城**高科技产业**集聚** (Shenzhen 华强北/电子产业, Bangalore IT, Boston 生物科技 — **不**评 country-level
+    高科技出口)
+
+    (3) **该城**数字政府/智慧城市部署
+
+    (4) **该城** 5G/光纤覆盖
+
+    (5) **该城** AI/区块链/IoT 应用
+
+    (6) **该城**数字技能普及
+
+    (7) **该城**关键技术自主能力.
+
+
+    同国家内可有显著差异 — Shenzhen vs 中国小县城, SF vs 美国 rural; 按 city 实际技术能力评.'
+  audit_status: DRAFT — pending Codex+Gemini audit
+models:
+- vendor: deepseek-v4-flash
+  model: 议会成员
+  role: DeepSeek
+- vendor: gpt-5-nano
+  model: 议会成员
+  role: OpenAI
+- vendor: gemini-2.5-flash-lite
+  model: 议会成员
+  role: Google
+- vendor: llama-4-scout-17b-16e-instruct
+  model: 议会成员
+  role: Meta
+- vendor: doubao-seed-2-0-mini-260215
+  model: 议会成员
+  role: 字节
+- vendor: glm-4-flash
+  model: 议会成员
+  role: 智谱
+- vendor: qwen-flash
+  model: 议会成员
+  role: 阿里
+- vendor: grok-4-fast-non-reasoning
+  model: 议会成员
+  role: xAI
+- vendor: gemini-2.5-flash-lite
+  model: Consul 裁判
+  role: Google
+cities:
+- Hong Kong
+- Shenzhen
+- Guangzhou
+- Macau
+- Beijing
+- Shanghai
+- Chongqing
+- Tokyo
+- Osaka
+- Seoul
+- Singapore
+- Jakarta
+- Bangkok
+- Manila
+- Kuala Lumpur
+- Ho Chi Minh City
+- Mumbai
+- Delhi
+- Kolkata
+- Dhaka
+- Karachi
+- London
+- Paris
+- Berlin
+- Madrid
+- Rome
+- Amsterdam
+- Stockholm
+- New York
+- Los Angeles
+- Chicago
+- Toronto
+- Sydney
+- Melbourne
+- Auckland
+- Istanbul
+- Dubai
+- Tehran
+- Cairo
+- Lagos
+- Nairobi
+- Johannesburg
+- Kinshasa
+- Mexico City
+- Sao Paulo
+- Buenos Aires
+- Lima
+- Male
+- Kabul
+- Niamey
+n_cities: 50
+indicators_limit: null
+n_indicators: 18

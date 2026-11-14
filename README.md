@@ -1,8 +1,8 @@
 # Global City Infrastructure Resilience Index (GCIRI) for 5,862 cities
 
 This repository contains the code and derived data behind the manuscript
-*Global city infrastructure resilience, weaknesses and development by an LLM agent council*
-(Zhang, Jiang, Guo, Chen and Yan; submitted). The study assesses urban
+*Global urban infrastructure resilience deficits and scale-reversed capacity bottlenecks*
+(Zhang, Jiang, Guo, Chen and Yan; manuscript in preparation). The study assesses urban
 infrastructure resilience for 5,862 cities with at least 100,000 residents in
 161 countries. A multi-agent council of eight large language models rates 18
 city indicators, and the Global City Infrastructure Resilience Index (GCIRI)
@@ -18,7 +18,7 @@ benchmark is released separately at
 | Path | Contents |
 |---|---|
 | `_pipelines/01_baseline_gciri/` | Assessment pipeline: metadata (step 1), council rounds R1, R2 and Consul (steps 3-5), absorptive factor (6), physical-risk downscaling (7), capacities (8) and GCIRI (9) |
-| `_pipelines/.../outputs/v28_full5862_viirsfill_tierfix_20261021/` | Results of the full run: council indicator ratings (`step_05_consul.csv`), intermediate tables and the city results (`analysis/full_gciri_with_meta.csv`) |
+| `_pipelines/.../outputs/v29_full5862_cardona_detaut_20261112/` | Results of the full run: council indicator ratings (`step_05_consul.csv`), intermediate tables and the city results (`analysis/full_gciri_with_meta.csv`) |
 | `_code/llm/` | Prompt builders, indicator definitions, rating scale and the gateway client used by the council |
 | `_code/giri/` | Physical-risk downscaling and the GIRI performance geometry |
 | `_code/plotting_v28_full5862/` | Analyses and figure code for the main, Extended Data and Supplementary figures |
@@ -36,7 +36,7 @@ pip install -r requirements.txt
 # GCIRI from the released council ratings (exactly reproduces analysis/full_gciri_with_meta.csv)
 cd _pipelines/01_baseline_gciri
 mkdir -p outputs/rerun
-cp outputs/v28_full5862_viirsfill_tierfix_20261021/step_01_meta.yml outputs/v28_full5862_viirsfill_tierfix_20261021/step_05_consul.csv outputs/rerun/
+cp outputs/v29_full5862_cardona_detaut_20261112/step_01_meta.yml outputs/v29_full5862_cardona_detaut_20261112/step_05_consul.csv outputs/rerun/
 for step in step_06_compute_f step_07_compute_r_ph_city step_08_compute_capacities step_09_compute_gciri; do
   python3 $step.py --out outputs/rerun
 done
@@ -105,3 +105,39 @@ night-time light composites of the Earth Observation Group.
 Code is released under the MIT License (`LICENSE`). Derived data are released
 under CC BY 4.0 (`DATA_LICENSE.md`); upstream datasets remain under their own
 terms. Please cite the article (see `CITATION.cff`) when using this material.
+
+
+## v29 offline validation release
+
+The active canonical run is v29_full5862_cardona_detaut_20261112. It contains
+5,862 cities in161 countries, an H-only local hazard adjustment, pure capacity
+ratings and the Cardona/GIRI theoretical normalization. Older v28 folders are
+historical and must not be mixed with the v29 analysis or mode table.
+
+Run `python3 _code/plotting_v28_full5862/external_validation_v29.py` from the
+repository root. Dependencies are pandas, numpy, scipy, PyYAML and pyarrow.
+This deterministic offline script uses the vendored `_data/external_validation_v29`
+inputs. The primary workspace can refresh these from its read-only sibling;
+standalone releases use the vendored copies. No network or model calls occur.
+
+Results and per-source matches are in
+`_paper/gciri_full5862_spine_20260704/external_validation_v29_20261114/`.
+The suite distinguishes within-country activity/GDP proxies, national WBES
+outages and WDI grid losses, city composite benchmarks, and an observational
+50-city cross-run comparison. Correlation is not city-level recovery truth.
+EIU data are manually transcribed secondary-source values with unverified edition
+provenance. Historical retrieval caches do not by themselves attest prompt injection.
+P values are scipy descriptive approximations, not exact permutation tests.
+
+Compact `step_03_r1_ratings.csv.gz` and `step_04_r2_ratings.csv.gz` retain all structured
+ratings and evidence labels, omitting free-text reasoning. `step_05_consul.csv`
+contains screening rationales and structured aggregation fields. Full unredacted
+multi-turn transcripts remain archived for reasonable verification requests.
+The mode table is in `result4_mode_validation_20261112_211732`, and the restorative
+ablation export is in `result4_restorative_boundary_20261112_211732` beneath the
+paper directory. Table S1 retains the historical FEMA n=184 entries and adds
+explicitly tagged validation scopes. Figure1 is aligned to the current workflow.
+This update is committed locally; it has not been pushed or submitted.
+
+For offline v29 replay, steps7 and9 require `--model-version cardona_v29`; the
+legacy default remains available for frozen v28 reproduction. Do not rerun the paid council.

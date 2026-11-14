@@ -1,7 +1,11 @@
-"""r_ph_downscale.py — R_Ph 国家级 → 城市级 HEV 下推 (V28 真实现, 接真源 master_v27_6)
+"""r_ph_downscale.py — versioned comparative city risk adaptation
 
-公式: R_Ph_city = R_Ph_national × H_ratio^ALPHA_H × E_ratio^ALPHA_E × V_ratio^ALPHA_V → soft cap
-ALPHA: 0.8 / 0.3 / 0.3 (本研究经验设置，非GIRI官方权重；单一真源见 _config.py)
+Active Paper 2 cardona_v29: risk_mode=cardona_hazard uses soft_cap(R_n*H^0.8),
+with alpha_H=0.8 and alpha_E=alpha_V=0 against fixed national hazard denominators.
+This is a comparative risk baseline, not city probabilistic loss.
+
+Explicit legacy_hev formula: R_Ph_city = R_Ph_national × H_ratio^ALPHA_H × E_ratio^ALPHA_E × V_ratio^ALPHA_V → soft cap
+Legacy-only ALPHA: 0.8 / 0.3 / 0.3 (本研究经验设置，非GIRI官方权重；单一真源见 _config.py)
 
 数据接口 — active master 列名 (v28_ucdb 5862 行 / v5_8 6275 城, 经 master_io 选表):
   R_Ph_national : R_Ph__RAW_nat                          (国家级, 同国同值)
@@ -22,11 +26,15 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from _config import ALPHA_H, ALPHA_E, ALPHA_V, E_RATIO_BOUNDS, R_PH_SOFT_CAP_THRESHOLD
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[2]))
+from _code.giri._config import ALPHA_H, ALPHA_E, ALPHA_V, E_RATIO_BOUNDS, R_PH_SOFT_CAP_THRESHOLD
 
 # 8 灾害 (master haz_*__HAZ 列): 地震/洪水/热带气旋/干旱/地震滑坡/降雨滑坡/海啸/风暴潮
 HAZARDS = ["EQ", "FL", "TC", "DR", "LS_EQ", "LS_RAIN", "TS", "SS"]
 DOWNSCALE_METHODS = ("analytic", "trapezoidal")
+RISK_MODES = ('legacy_hev','cardona_hazard','national_only')
 
 
 # ══════════════════════════════════════════════════════════════════════
@@ -111,11 +119,20 @@ def compute_r_ph_city(
     alpha_v: float = ALPHA_V,
     *,
     method: str = "analytic",
+    risk_mode: str = 'legacy_hev',
 ) -> float:
     """单城 HEV 组装: R_Ph_city = R_Ph_national × H^aH × E^aE × V^aV → soft cap [0,1].
 
     三个 ratio >1 = 城市比国家均值暴露/脆弱更高 → 物理风险放大.
     """
+    if risk_mode not in RISK_MODES:
+        raise ValueError(f'Unknown risk mode: {risk_mode}')
+    if risk_mode=='national_only':
+        return float(r_ph_national)
+    if risk_mode=='cardona_hazard':
+        if not np.isfinite(r_ph_national) or not 0<=r_ph_national<=1 or not np.isfinite(h_ratio) or h_ratio<0:
+            raise ValueError('National risk and hazard ratio must be finite and nonnegative')
+        return apply_r_ph_soft_cap(float(r_ph_national*h_ratio**alpha_h))
     if method not in DOWNSCALE_METHODS:
         raise ValueError(f"Unknown downscaling method: {method}")
     if method == "trapezoidal":
@@ -139,6 +156,8 @@ def downscale_r_ph_for_master(
     council_v_ratio: Optional[dict] = None,
     *,
     method: str = "analytic",
+    risk_mode: str = 'legacy_hev',
+    national_denominators: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """6275 城批量下推: master 真源 → 新增 H_ratio/E_ratio/V_ratio/R_Ph_city 列.
 
@@ -157,6 +176,20 @@ def downscale_r_ph_for_master(
     if method not in DOWNSCALE_METHODS:
         raise ValueError(f"Unknown downscaling method: {method}")
     out = df.copy()
+    if risk_mode not in RISK_MODES:
+        raise ValueError(f'Unknown risk mode: {risk_mode}')
+    if risk_mode=='cardona_hazard':
+        if national_denominators is None:
+            from pathlib import Path
+            national_denominators=pd.read_csv(Path(__file__).resolve().parents[2]/'_data/giri_v2/national_hazard_popweighted_20261112.csv')
+        if national_denominators.iso3.duplicated().any():
+            raise ValueError('Duplicate country denominator')
+        den=national_denominators.set_index('iso3')
+        if not set(out.iso3_for_nat)<=set(den.index):
+            raise ValueError('Missing population-weighted national denominator')
+        for hz in HAZARDS:
+            col=f'haz_{hz}_nat_avg__HAZ'
+            out[col]=out.iso3_for_nat.map(den[col])
     cvr = council_v_ratio or {}
     out["H_ratio"] = out.apply(compute_h_ratio, axis=1)
     out["E_ratio"] = out.apply(compute_e_ratio, axis=1)
@@ -170,8 +203,11 @@ def downscale_r_ph_for_master(
         out["V_ratio"] = out["ucdb_id"].map(v_by_ucdb).fillna(out["city"].map(cvr)).fillna(1.0)
     else:
         out["V_ratio"] = out["city"].map(cvr).fillna(1.0)
+    if risk_mode!='legacy_hev':
+        out['E_ratio']=1.0
+        out['V_ratio']=1.0
     out["R_Ph_city"] = [
-        compute_r_ph_city(rn, h, e, v, method=method)
+        compute_r_ph_city(rn, h, e, v, method=method, risk_mode=risk_mode)
         for rn, h, e, v in zip(
             out["R_Ph__RAW_nat"], out["H_ratio"], out["E_ratio"], out["V_ratio"]
         )

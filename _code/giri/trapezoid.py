@@ -35,17 +35,39 @@ def _load_v2_coef():
 
 def _ap_ratio(cap_abs: float, cap_resp: float, cap_rest: float) -> float:
     """梯形面积/周长. cap_abs=0 → 0."""
-    y = cap_abs
-    angle_rad = np.radians(10 + 70 * (cap_rest / 100))
-    t_rec = y / np.tan(angle_rad) if np.tan(angle_rad) > 0 else 0.0
-    t_resp = cap_resp
+    # Preserve the original scalar path: legacy scans 21 points per score.
+    # Broadcasting scalar inputs on every point causes a large replay slowdown.
+    if all(np.isscalar(v) for v in (cap_abs,cap_resp,cap_rest)):
+        y=cap_abs
+        angle_rad=np.radians(10+70*(cap_rest/100))
+        t_rec=y/np.tan(angle_rad) if np.tan(angle_rad)>0 else 0.0
+        area=.5*(2*cap_resp+t_rec)*y
+        perim=2*cap_resp+t_rec+y+np.sqrt(y*y+t_rec*t_rec)
+        return area/perim if perim>0 else 0.0
+    y, t_resp, rest = np.broadcast_arrays(np.asarray(cap_abs,float), np.asarray(cap_resp,float), np.asarray(cap_rest,float))
+    angle_rad = np.radians(10 + 70 * (rest / 100))
+    t_rec = y / np.tan(angle_rad)
     area = 0.5 * (2 * t_resp + t_rec) * y
     side = np.sqrt(y * y + t_rec * t_rec)
     perim = 2 * t_resp + t_rec + y + side
-    return area / perim if perim > 0 else 0.0
+    return np.divide(area,perim,out=np.zeros_like(area),where=perim>0)
 
 
-def compute_trapezoid_giri(F_city: float, cap_resp: float, cap_rest: float, R_Ph: float) -> float:
+def compute_theoretical_giri(F_city, cap_resp, cap_rest, R_Ph):
+    """Parameter-free A/P scaling, range [0,100], exact upper A/P bound=250/9.
+
+    Inherited geometry is not globally monotone in restoration. Component
+    weaknesses are reported on unmixed indicators, not on score derivatives.
+    """
+    risk=np.asarray(R_Ph,float)
+    if not np.isfinite(risk).all() or ((risk<0)|(risk>1)).any():
+        raise ValueError('R_Ph must be finite in [0,1]')
+    ap=_ap_ratio(50*risk*(1+np.asarray(F_city)),cap_resp,cap_rest)
+    return np.clip(100*(1-ap/(250/9)),0,100)
+
+
+def compute_trapezoid_giri(F_city: float, cap_resp: float, cap_rest: float, R_Ph: float,
+                          *, normalization: str = 'legacy_v28') -> float:
     """V2 GIRI: 扫 21 点 PC=-A/P → 国家端点 [RR_ymin, 99.8] 归一化 → 真实 R_Ph 处 piecewise-linear 插值.
 
     POLARITY (2026-06-03 统一, 项目 polarity-and-gates rule):
@@ -63,12 +85,17 @@ def compute_trapezoid_giri(F_city: float, cap_resp: float, cap_rest: float, R_Ph
     Returns:
         GCIRI (0-100, 高=韧性好)
     """
+    if normalization=='theoretical':
+        return float(compute_theoretical_giri(F_city,cap_resp,cap_rest,R_Ph))
+    if normalization!='legacy_v28':
+        raise ValueError(f'Unknown normalization: {normalization}')
     v2 = _load_v2_coef()
     _V2_FEATS = v2["rr_ymin_regression"]["features"]
     _V2_COEFS = [v2["rr_ymin_regression"]["coefficients"][k] for k in _V2_FEATS]
     _V2_INTERCEPT = v2["rr_ymin_regression"]["intercept"]
     _V2_RR_YMAX = v2["rr_ymax_global"]
     _V2_NPOINTS = v2["n_curve_points"]
+    assert _V2_NPOINTS == len(_V2_R_GRID), f"n_curve_points={_V2_NPOINTS} != len(_V2_R_GRID)={len(_V2_R_GRID)}"
 
     raw = np.empty(_V2_NPOINTS)
     for j, r in enumerate(_V2_R_GRID):
@@ -85,13 +112,13 @@ def compute_trapezoid_giri(F_city: float, cap_resp: float, cap_rest: float, R_Ph
     else:
         rr_curve = np.full(_V2_NPOINTS, _V2_RR_YMAX)
 
-    giri = float(np.interp(min(R_Ph, 1.0), _V2_R_GRID, rr_curve))
+    giri = float(np.interp(float(np.clip(R_Ph, 0.0, 1.0)), _V2_R_GRID, rr_curve))
     return float(np.clip(giri, 0, 100))
 
 
 def compute_three_capabilities(F_city, cap_resp_mean, cap_rest_mean, r_ph_city):
     """V27.5: F (议会 ABS 真值) + R_Ph_city → cap_abs (Moncho EQ1) + cap_resp/rest (议会真值 × 100)."""
-    R_Ph = min(r_ph_city, 1.0)
+    R_Ph = float(np.clip(r_ph_city, 0.0, 1.0))
     cap_abs = R_Ph * 100 * (1 + F_city) / 2
     return {"F_city": F_city, "R_Ph_city": float(R_Ph),
             "cap_abs": float(cap_abs), "cap_resp": cap_resp_mean * 100,

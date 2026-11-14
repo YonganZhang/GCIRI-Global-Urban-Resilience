@@ -60,7 +60,14 @@ BASE_PARAMETERS = {
     "high_threshold": 70.0,
     "weakness_margin": 8.0,
     "balance_spread": 20.0,
+    "min_cap_floor": 0.0,
 }
+CARDONA_PARAMETERS = {**BASE_PARAMETERS, "balance_spread": 10.0, "min_cap_floor": 60.0}
+
+def compute_mode_parameters(city: pd.DataFrame) -> dict:
+    """Select the approved pure-capacity rule only for v29 city tables."""
+    return dict(CARDONA_PARAMETERS if "absorptive_indicator_strength" in city else BASE_PARAMETERS)
+
 SENSITIVITY_VALUES = {
     "low_threshold": (38.0, 40.0, 42.0),
     "high_threshold": (68.0, 70.0, 72.0),
@@ -125,8 +132,12 @@ def compute_development_modes(
     low_threshold: float = 40.0,
     high_threshold: float = 70.0,
     weakness_margin: float = 8.0,
-    balance_spread: float = 20.0,
+    balance_spread: float | None = None,
+    min_cap_floor: float | None = None,
 ) -> pd.DataFrame:
+    parameters = compute_mode_parameters(city)
+    balance_spread = parameters["balance_spread"] if balance_spread is None else balance_spread
+    min_cap_floor = parameters["min_cap_floor"] if min_cap_floor is None else min_cap_floor
     if low_threshold >= high_threshold:
         raise ValueError("low_threshold must be lower than high_threshold")
     required = {
@@ -159,8 +170,9 @@ def compute_development_modes(
     transition = ~(high | low)
 
     modes = np.empty(len(result), dtype=object)
-    modes[high & (capacity_spread < balance_spread)] = MODE_ORDER[0]
-    modes[high & (capacity_spread >= balance_spread)] = MODE_ORDER[1]
+    balanced = (capacity_spread < balance_spread) & (strengths.min(axis=1) >= min_cap_floor)
+    modes[high & balanced] = MODE_ORDER[0]
+    modes[high & ~balanced] = MODE_ORDER[1]
     modes[transition & mixed] = MODE_ORDER[2]
     modes[transition & ~mixed] = MODE_ORDER[3]
     modes[low & mixed] = MODE_ORDER[4]
@@ -183,13 +195,13 @@ def classify_capacities(city: pd.DataFrame) -> pd.DataFrame:
     """Direction-corrected strengths from cap_abs, cap_resp and cap_rest, the weakest
     capacity and the six weakness patterns at the base thresholds."""
     city = city.copy()
-    city["absorptive_strength"] = 100.0 - city["cap_abs"]
+    city["absorptive_strength"] = (100.0 * city["f_city"] if "absorptive_indicator_strength" in city else 100.0 - city["cap_abs"])
     city["response_strength"] = 100.0 - city["cap_resp"]
     city["restorative_strength"] = city["cap_rest"]
     city["weakest_dimension"] = city[
         ["absorptive_strength", "response_strength", "restorative_strength"]
     ].idxmin(axis=1).str.removesuffix("_strength")
-    return compute_development_modes(city, **BASE_PARAMETERS)
+    return compute_development_modes(city)
 
 
 def load_mode_city_data() -> pd.DataFrame:
@@ -371,23 +383,27 @@ def compute_country_mode_portfolios(city: pd.DataFrame) -> pd.DataFrame:
 def compute_sensitivity_grid(
     city: pd.DataFrame,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    baseline = compute_development_modes(city, **BASE_PARAMETERS)
+    parameters = compute_mode_parameters(city)
+    baseline = compute_development_modes(city, **parameters)
+    pure = "absorptive_indicator_strength" in city
+    high_settings = [(58.0, 8.0), (60.0, 10.0), (62.0, 12.0)] if pure else [(0.0, value) for value in SENSITIVITY_VALUES["balance_spread"]]
     baseline_labels = baseline["mode_code"].to_numpy()
     configurations = itertools.product(
         SENSITIVITY_VALUES["low_threshold"],
         SENSITIVITY_VALUES["high_threshold"],
         SENSITIVITY_VALUES["weakness_margin"],
-        SENSITIVITY_VALUES["balance_spread"],
+        high_settings,
     )
     grid_records: list[dict[str, object]] = []
     assignments: list[np.ndarray] = []
-    for index, (low, high, margin, spread) in enumerate(configurations, start=1):
+    for index, (low, high, margin, (floor, spread)) in enumerate(configurations, start=1):
         classified = compute_development_modes(
             city,
             low_threshold=low,
             high_threshold=high,
             weakness_margin=margin,
             balance_spread=spread,
+            min_cap_floor=floor,
         )
         labels = classified["mode_code"].to_numpy()
         assignments.append(labels)
@@ -398,6 +414,7 @@ def compute_sensitivity_grid(
                 "high_threshold": high,
                 "weakness_margin": margin,
                 "balance_spread": spread,
+                "min_cap_floor": floor,
                 "adjusted_rand_vs_baseline": adjusted_rand_score(
                     baseline_labels, labels
                 ),
@@ -405,10 +422,11 @@ def compute_sensitivity_grid(
                     np.mean(labels == baseline_labels)
                 ),
                 "is_baseline": bool(
-                    low == BASE_PARAMETERS["low_threshold"]
-                    and high == BASE_PARAMETERS["high_threshold"]
-                    and margin == BASE_PARAMETERS["weakness_margin"]
-                    and spread == BASE_PARAMETERS["balance_spread"]
+                    low == parameters["low_threshold"]
+                    and high == parameters["high_threshold"]
+                    and margin == parameters["weakness_margin"]
+                    and spread == parameters["balance_spread"]
+                    and floor == parameters["min_cap_floor"]
                 ),
             }
         )
@@ -652,12 +670,12 @@ def save_mode_analysis(
         "unique_city_keys": int(city["city"].nunique()),
         "classification": {
             "type": "transparent decision-oriented typology",
-            "base_parameters": BASE_PARAMETERS,
+            "base_parameters": compute_mode_parameters(city),
             "mode_order": MODE_ORDER,
             "mode_codes": MODE_CODES,
         },
         "robustness": {
-            "focused_parameter_grid": SENSITIVITY_VALUES,
+            "focused_parameter_grid": {**SENSITIVITY_VALUES, "balance_spread": [8,10,12], "min_cap_floor": [58,60,62], "coupled_high_capacity_settings": [(58,8),(60,10),(62,12)]} if "absorptive_indicator_strength" in city else SENSITIVITY_VALUES,
             "grid_size": len(sensitivity),
             "alternative_cluster_counts": [4, 5, 6, 7, 8],
             "bootstrap_repeats": bootstrap_repeats,

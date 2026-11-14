@@ -175,7 +175,7 @@ def _prepare_data() -> tuple[pd.DataFrame, pd.DataFrame]:
     df["north_south_proxy"] = pd.Series(np.nan, index=df.index, dtype="object")
     df.loc[df["income_group"].eq("High income"), "north_south_proxy"] = "North proxy"
     df.loc[df["income_group"].notna() & ~df["income_group"].eq("High income"), "north_south_proxy"] = "South proxy"
-    df["absorptive_strength"] = 100.0 - df["cap_abs"]
+    df["absorptive_strength"] = (100.0 * df["f_city"] if "absorptive_indicator_strength" in df else 100.0 - df["cap_abs"])
     df["response_strength"] = 100.0 - df["cap_resp"]
     df["restorative_strength"] = df["cap_rest"]
     strength_cols = ["absorptive_strength", "response_strength", "restorative_strength"]

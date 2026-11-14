@@ -5,7 +5,7 @@ V27.3.19 公式 (GIRI 官方梯形 Moncho's Equation):
 - cap_resp = (1 - mean(6 个 RESP resilience)) × 100   # 翻成 deficit polarity
 - cap_rest = mean(6 个 REC resilience) × 100          # 保留 resilience polarity
 
-5/23 POLARITY FIX (门 3, 见 .claude/rules/polarity-and-gates.md):
+5/23 POLARITY FIX (门 2/3, 见 _wiki-methodology/_wiki/_methods/_方向规范-双逆转门.md):
   议会 tier_to_score 输出 resilience polarity (S+=0.975 高, BOT=0.025 低).
   官方 Cardona 2023 梯形要: F deficit + cap_resp deficit + cap_rest resilience.
   本 step 进梯形前翻转 F + cap_resp, cap_rest 不翻.
@@ -29,6 +29,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "_code" / "llm"))
 
 from tier_to_score import compute_resilience_from_tier  # noqa: E402
+from step_06_compute_f import ABS_6
 
 RESP_6 = {
     "Urban_mobile_connectivity",
@@ -48,26 +49,36 @@ REC_6 = {
 }
 
 
-def compute_capacities_for_all(consul_csv: Path, f_csv: Path, r_ph_csv: Path, out_dir: Path) -> dict:
+def compute_capacities_for_all(consul_csv: Path, f_csv: Path, r_ph_csv: Path, out_dir: Path,
+                               *, min_indicators: int = 6) -> dict:
     """读 3 个 csv, 算 50 城三能力."""
+    if not 1 <= min_indicators <= 6:
+        raise ValueError('min_indicators must be between 1 and 6; default requires complete 6/6')
     # 1. 读 consul.csv 抽 resilience by city × category
     resp_by_city = {}
     rec_by_city = {}
+    abs_by_city = {}
+    seen=set()
     with consul_csv.open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
             ind = row["indicator"]
             tier = row["tier"]
             city = row["city"]
+            if (city,ind) in seen:
+                raise ValueError(f'Duplicate capacity indicator: {city}/{ind}')
+            seen.add((city,ind))
             if not tier:
                 continue
             try:
                 res = compute_resilience_from_tier(tier)
-            except ValueError:
-                continue
+            except ValueError as exc:
+                raise ValueError(f'Unknown tier {tier!r} for {city}/{ind}') from exc
             if ind in RESP_6:
                 resp_by_city.setdefault(city, []).append(res)
             elif ind in REC_6:
                 rec_by_city.setdefault(city, []).append(res)
+            elif ind in ABS_6:
+                abs_by_city.setdefault(city, []).append(res)
 
     # 2. 读 F factor
     f_factors = {}
@@ -103,8 +114,10 @@ def compute_capacities_for_all(consul_csv: Path, f_csv: Path, r_ph_csv: Path, ou
         R = r_ph.get(city)
         resp_vals = resp_by_city.get(city, [])
         rec_vals = rec_by_city.get(city, [])
-        cap_resp_mean_council = sum(resp_vals) / len(resp_vals) if len(resp_vals) >= 5 else None  # resilience 0-1
-        cap_rest_mean = sum(rec_vals) / len(rec_vals) if len(rec_vals) >= 5 else None              # resilience 0-1
+        if len(resp_vals) < min_indicators or len(rec_vals) < min_indicators or len(abs_by_city.get(city,[])) < min_indicators:
+            raise ValueError(f'{city}: incomplete capacities, absorption={len(abs_by_city.get(city,[]))}/6, response={len(resp_vals)}/6, restoration={len(rec_vals)}/6; required={min_indicators}')
+        cap_resp_mean_council = sum(resp_vals) / len(resp_vals)
+        cap_rest_mean = sum(rec_vals) / len(rec_vals)
 
         # POLARITY FIX 5/23 (门 3): F + cap_resp 议会 resilience → 官方公式 deficit
         F_deficit = (1 - F_council) if F_council is not None else None
@@ -149,13 +162,14 @@ def compute_capacities_for_all(consul_csv: Path, f_csv: Path, r_ph_csv: Path, ou
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="outputs/v01")
+    p.add_argument('--min-indicators',type=int,default=6,help='default 6/6; explicit 5 reproduces legacy partial-capacity policy')
     args = p.parse_args()
     out = Path(args.out)
     compute_capacities_for_all(
         out / "step_05_consul.csv",
         out / "step_06_f.csv",
         out / "step_07_r_ph_city.csv",
-        out,
+        out, min_indicators=args.min_indicators,
     )
 
 

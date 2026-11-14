@@ -1,0 +1,76 @@
+Reference variable,n,Spearman’s ρ,Relation to GCIRI,scope,Pearson r,Pearson p,Spearman p
+Official national GIRI,"5,862",0.89,National input to GCIRI,,,,
+City population,"5,862",0.10,City characteristic,,,,
+VIIRS night-time lights,"5,862",0.63,Night-time activity reference,,,,
+Population × night-time lights,"5,862",0.53,Density-activity reference,,,,
+FEMA NRI community resilience,184,-0.20,US county index,,,,
+FEMA NRI social vulnerability,184,-0.26,US county index,,,,
+FEMA NRI expected annual loss,184,0.22,US county index,,,,
+FEMA NRI risk index,184,0.15,US county index,,,,
+VIIRS NTL proxy log_ntl vs gciri,5819,0.2284816972924118,city-within-country,city-within-country,0.2242822552042538,2.979675992900808e-67,8.604616866004325e-70
+VIIRS NTL proxy log_ntl vs absorptive_strength,5819,0.2908352458557625,city-within-country,city-within-country,0.308801109467267,8.74241737387991e-129,8.335882760643212e-114
+VIIRS NTL proxy log_ntl vs response_strength,5819,0.3767035173874305,city-within-country,city-within-country,0.4013174186882774,3.922312397865782e-224,1.3488226972120723e-195
+VIIRS NTL proxy log_ntl vs restorative_strength,5819,0.3982521501285933,city-within-country,city-within-country,0.411629793196207,7.882719941068437e-237,1.912686161065901e-220
+VIIRS NTL proxy log_ntl vs r_ph_city,5819,-0.0597673274274671,city-within-country,city-within-country,-0.0418865206803213,0.0013938615518127,5.059808689468346e-06
+GDP coordinate match gdp_sum_2020_ppp vs gciri,199,0.5932324372487473,city-proxy,city-proxy,0.2487318473857241,0.0003963103477142,2.6430608583676422e-20
+GDP coordinate match gdp_sum_2020_ppp vs gciri,120,0.153882481218513,city-within-country,city-within-country,0.2019327156451955,0.0269842403519089,0.0933344990152634
+GDP coordinate match gdp_sum_2020_ppp vs absorptive_strength,199,0.7087181959862733,city-proxy,city-proxy,0.3024131441505234,1.4165973397580724e-05,1.1335741799439826e-31
+GDP coordinate match gdp_sum_2020_ppp vs absorptive_strength,120,0.3084076451112856,city-within-country,city-within-country,0.3501923501499228,8.821260462735236e-05,0.0006102724941831
+GDP coordinate match gdp_sum_2020_ppp vs response_strength,199,0.7361955314063453,city-proxy,city-proxy,0.3006058285842324,1.602871836710112e-05,3.03455031252084e-35
+GDP coordinate match gdp_sum_2020_ppp vs response_strength,120,0.4388521186892939,city-within-country,city-within-country,0.4012679905343292,5.571039240410998e-06,5.336136132681302e-07
+GDP coordinate match gdp_sum_2020_ppp vs restorative_strength,199,0.7662684444699333,city-proxy,city-proxy,0.3392562224276997,9.496032246113436e-07,1.0519581951181368e-39
+GDP coordinate match gdp_sum_2020_ppp vs restorative_strength,120,0.4916746823797838,city-within-country,city-within-country,0.4252077579547165,1.2922110075617638e-06,1.1798722865814205e-08
+GDP coordinate match gdp_avg_2020_ppp vs gciri,199,0.573479849018568,city-proxy,city-proxy,0.3960552187784024,7.022614793136778e-09,8.534236245388057e-19
+GDP coordinate match gdp_avg_2020_ppp vs gciri,120,0.0322904928997168,city-within-country,city-within-country,0.1263367138319566,0.1691377342646799,0.7262534875728688
+GDP coordinate match gdp_avg_2020_ppp vs absorptive_strength,199,0.6865891941484015,city-proxy,city-proxy,0.4537333979176133,1.692053801145658e-11,4.392258704983522e-29
+GDP coordinate match gdp_avg_2020_ppp vs absorptive_strength,120,0.3129601078169503,city-within-country,city-within-country,0.3690256176541465,3.360890067196155e-05,0.0005009029784518
+GDP coordinate match gdp_avg_2020_ppp vs response_strength,199,0.692231227880507,city-proxy,city-proxy,0.4653939905495624,4.331217375155262e-12,1.011493597390514e-29
+GDP coordinate match gdp_avg_2020_ppp vs response_strength,120,0.3776208964128825,city-within-country,city-within-country,0.4454685613523821,3.426457279375192e-07,2.1200690709766712e-05
+GDP coordinate match gdp_avg_2020_ppp vs restorative_strength,199,0.6968633954519948,city-proxy,city-proxy,0.4741065255318417,1.5120854382798256e-12,2.9534155659142573e-30
+GDP coordinate match gdp_avg_2020_ppp vs restorative_strength,120,0.3950072401829745,city-within-country,city-within-country,0.4756374391177568,4.0203094843152e-08,8.016269532519295e-06
+wb_td_loss_pct_eg wb_td_loss_pct_eg vs gciri,141,-0.5631277023845198,national-WDI,national-WDI,-0.4790640019311988,1.8623909886826827e-09,3.6299236396155933e-13
+wb_td_loss_pct_eg wb_td_loss_pct_eg vs absorptive_strength,141,-0.6802660222328659,national-WDI,national-WDI,-0.593232441162012,9.096933338906167e-15,1.7380479196223506e-20
+wb_td_loss_pct_eg wb_td_loss_pct_eg vs response_strength,141,-0.6708306666196854,national-WDI,national-WDI,-0.5805094511364711,4.5244659471312015e-14,8.990872790714419e-20
+wb_td_loss_pct_eg wb_td_loss_pct_eg vs restorative_strength,141,-0.6610107271665793,national-WDI,national-WDI,-0.568637192849228,1.9009576346710265e-13,4.67054548067607e-19
+wb_firms_pct_with_outages_ic_frm wb_firms_pct_with_outages_ic_frm vs gciri,139,-0.665968095089146,national-WBES,national-WBES,-0.6445438713694969,1.114804016054348e-17,3.707995229713124e-19
+wb_firms_pct_with_outages_ic_frm wb_firms_pct_with_outages_ic_frm vs absorptive_strength,139,-0.699071338164941,national-WBES,national-WBES,-0.6990702796695571,1.070017813866971e-21,1.069804109666648e-21
+wb_firms_pct_with_outages_ic_frm wb_firms_pct_with_outages_ic_frm vs response_strength,139,-0.6790160832160318,national-WBES,national-WBES,-0.6850500881671329,1.3999729792397382e-20,4.052186961882528e-20
+wb_firms_pct_with_outages_ic_frm wb_firms_pct_with_outages_ic_frm vs restorative_strength,139,-0.686762210431748,national-WBES,national-WBES,-0.6806117763965976,3.066905707275219e-20,1.0306624448003443e-20
+wb_outages_per_month_ic_elc wb_outages_per_month_ic_elc vs gciri,113,-0.7127443628317139,national-WBES,national-WBES,-0.3840198215735418,2.681345863768917e-05,8.42482668721266e-19
+wb_outages_per_month_ic_elc wb_outages_per_month_ic_elc vs absorptive_strength,113,-0.7847280966320606,national-WBES,national-WBES,-0.4564446586958252,3.751442223665092e-07,8.399671256933559e-25
+wb_outages_per_month_ic_elc wb_outages_per_month_ic_elc vs response_strength,113,-0.7603697721888286,national-WBES,national-WBES,-0.4453821642857674,7.689623180768554e-07,1.5491372354627308e-22
+wb_outages_per_month_ic_elc wb_outages_per_month_ic_elc vs restorative_strength,113,-0.7720041788809554,national-WBES,national-WBES,-0.4456367187670053,7.565806103321735e-07,1.3894665471203498e-23
+wb_value_lost_pct_sales_ic_elc wb_value_lost_pct_sales_ic_elc vs gciri,139,-0.5464239206916309,national-WBES,national-WBES,-0.3123301735900082,0.0001817263503806,3.4493832979639053e-12
+wb_value_lost_pct_sales_ic_elc wb_value_lost_pct_sales_ic_elc vs absorptive_strength,139,-0.5787455242233834,national-WBES,national-WBES,-0.3695304898362198,7.574771565020675e-06,8.511015333341627e-14
+wb_value_lost_pct_sales_ic_elc wb_value_lost_pct_sales_ic_elc vs response_strength,139,-0.5724028472571022,national-WBES,national-WBES,-0.3613879982836346,1.2374701788930303e-05,1.8171780466954825e-13
+wb_value_lost_pct_sales_ic_elc wb_value_lost_pct_sales_ic_elc vs restorative_strength,139,-0.5801151567556735,national-WBES,national-WBES,-0.3560826336056097,1.6917417680883506e-05,7.209612680595753e-14
+POC500 inherited outages wb_outages_per_month_ic_elc vs gciri,126,-0.6558252204154185,city-matched-national-WBES,city-matched-national-WBES,-0.3604504798924692,3.383717880204181e-05,7.803870587822004e-17
+POC500 inherited outages wb_outages_per_month_ic_elc vs absorptive_strength,126,-0.7100817679532322,city-matched-national-WBES,city-matched-national-WBES,-0.3426998599103451,8.562304542413733e-05,1.2818812474970743e-20
+POC500 inherited outages wb_outages_per_month_ic_elc vs response_strength,126,-0.6730451680067769,city-matched-national-WBES,city-matched-national-WBES,-0.3193916285690628,0.0002669850342766,5.9973212787435334e-18
+POC500 inherited outages wb_outages_per_month_ic_elc vs restorative_strength,126,-0.6294059140377947,city-matched-national-WBES,city-matched-national-WBES,-0.2991740988562249,0.0006664024607858,2.9365570829195244e-15
+eiu_safe_cities_2024.csv raw_score vs gciri,57,0.7643417401162156,city-benchmark,city-benchmark,0.8503930648857678,5.730944847784358e-17,4.571158413578678e-12
+eiu_safe_cities_2024.csv raw_score vs absorptive_strength,57,0.9003193883471716,city-benchmark,city-benchmark,0.9249846104922688,8.928081961060966e-25,1.5964317982617238e-21
+eiu_safe_cities_2024.csv raw_score vs response_strength,57,0.8844601635089355,city-benchmark,city-benchmark,0.8779297483726941,3.1048390189721167e-19,7.477813583892336e-20
+eiu_safe_cities_2024.csv raw_score vs restorative_strength,57,0.9071678833356815,city-benchmark,city-benchmark,0.9120405181333036,5.986682852631928e-23,2.470983825503588e-22
+eiu_safe_cities_2024.csv infra_security vs gciri,57,0.7143852606928495,city-benchmark,city-benchmark,0.826763473640254,2.3323373736154813e-15,4.3728557591556003e-10
+eiu_safe_cities_2024.csv infra_security vs absorptive_strength,57,0.8684185300312872,city-benchmark,city-benchmark,0.9029969894066296,7.825838111779843e-22,2.1478295082110133e-18
+eiu_safe_cities_2024.csv infra_security vs response_strength,57,0.8153953537071251,city-benchmark,city-benchmark,0.8374379248373499,4.704579073089719e-16,1.1429708662403891e-14
+eiu_safe_cities_2024.csv infra_security vs restorative_strength,57,0.847535395601719,city-benchmark,city-benchmark,0.870345371174807,1.4696249348993029e-18,9.271208818507568e-17
+eiu_safe_cities_2024.csv health_security vs gciri,57,0.7687620554512177,city-benchmark,city-benchmark,0.848054447403887,8.501769893208547e-17,2.893340844391384e-12
+eiu_safe_cities_2024.csv health_security vs absorptive_strength,57,0.913756798885782,city-benchmark,city-benchmark,0.9276129430033528,3.466661783478854e-25,3.562704075268267e-23
+eiu_safe_cities_2024.csv health_security vs response_strength,57,0.8562698679567492,city-benchmark,city-benchmark,0.8505606863725412,5.56977688974755e-17,2.0636624359564225e-17
+eiu_safe_cities_2024.csv health_security vs restorative_strength,57,0.8635457497345517,city-benchmark,city-benchmark,0.8879775958317763,3.350881945723013e-20,5.463029261319683e-18
+numbeo_qol_2024.csv qol_index vs gciri,175,0.6833060249569557,city-benchmark,city-benchmark,0.6945784704562882,1.5689174605148144e-26,2.0574721183915992e-25
+numbeo_qol_2024.csv qol_index vs absorptive_strength,175,0.7317946169434593,city-benchmark,city-benchmark,0.7577021716964474,6.838643077443335e-34,1.2827697259219245e-30
+numbeo_qol_2024.csv qol_index vs response_strength,175,0.6950216338484437,city-benchmark,city-benchmark,0.6957399026412687,1.1953708480822227e-26,1.4145045886217103e-26
+numbeo_qol_2024.csv qol_index vs restorative_strength,175,0.666718378072988,city-benchmark,city-benchmark,0.6747914806937989,1.3329371822634704e-24,7.405666355481825e-24
+numbeo_qol_2024.csv pollution vs gciri,175,-0.6746078928943086,city-benchmark,city-benchmark,-0.6900820474769953,4.441875603034435e-26,1.386781222198228e-24
+numbeo_qol_2024.csv pollution vs absorptive_strength,175,-0.7247374340786893,city-benchmark,city-benchmark,-0.7271903989943815,4.46936123021593e-30,8.601236418836895e-30
+numbeo_qol_2024.csv pollution vs response_strength,175,-0.5901486639911031,city-benchmark,city-benchmark,-0.6035371207750999,9.576566155649136e-19,8.381927062053428e-18
+numbeo_qol_2024.csv pollution vs restorative_strength,175,-0.5715741583343353,city-benchmark,city-benchmark,-0.5936922492935206,4.766877068805961e-18,1.4469532016728443e-16
+numbeo_qol_2024.csv purchasing_power vs gciri,175,0.5800841252554833,city-benchmark,city-benchmark,0.5999482105055265,1.7301487194807017e-18,4.0124600631348225e-17
+numbeo_qol_2024.csv purchasing_power vs absorptive_strength,175,0.5853792318741824,city-benchmark,city-benchmark,0.6000952582211346,1.68896949625222e-18,1.772346694989858e-17
+numbeo_qol_2024.csv purchasing_power vs response_strength,175,0.7182299814155608,city-benchmark,city-benchmark,0.694702623132962,1.5240623071637382e-26,4.7223387668116146e-29
+numbeo_qol_2024.csv purchasing_power vs restorative_strength,175,0.722660704387601,city-benchmark,city-benchmark,0.7147975256978454,1.137451846413052e-28,1.488943255479716e-29
+cell-level mean_score_off vs mean_score_retrieval,900,0.9680257375404884,50-city-retrieval-cross-run,50-city-retrieval-cross-run,0.9651584121439868,0.0,0.0
+city-mean mean_score_off vs mean_score_retrieval,50,0.9982713085234092,50-city-retrieval-cross-run,50-city-retrieval-cross-run,0.9983196453802616,4.845520467220072e-61,9.56545440454437e-61

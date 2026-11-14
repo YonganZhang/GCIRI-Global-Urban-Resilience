@@ -4,7 +4,9 @@
 从 _pipelines/00_data_prep/_config.py 收拢到此 (GIRI 算法扣子库的真源).
 σ² 数据驱动估计 (compute_sigma2_nat_ab 等) 取代硬编码, floor 只作下限保护.
 """
-# ── R_Ph 城市下推 HEV 弹性参数 (单一真源，本研究经验设置) ──────────────
+# Paper 2 active cardona_v29: H-only risk_mode=cardona_hazard, alpha_H=0.8, alpha_E=alpha_V=0.
+# The constants below preserve the explicit legacy_hev compatibility route.
+# ── Legacy HEV 弹性参数 (本研究经验设置) ──────────────
 # R_Ph_city = R_Ph_national × H_ratio^ALPHA_H × E_ratio^ALPHA_E × V_ratio^ALPHA_V
 # GIRI提供风险构成思路，不提供这三个固定值；来源核对见技术报告9.4及附录D.5。
 ALPHA_H = 0.8    # 灾害弹性 (有效灾害比值的算术平均)

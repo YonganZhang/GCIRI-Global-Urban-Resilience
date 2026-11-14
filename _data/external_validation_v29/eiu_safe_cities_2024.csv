@@ -1,0 +1,121 @@
+source,city_name_external,iso3,rank,raw_score,mapped_indicator,N_total_cities,digital_security,health_security,infra_security,personal_security,city_name_our
+EIU_PersonalSecurity,Tokyo,JPN,1,92.0,cap_abs:Global_Peace_Index (Personal Security pillar),60,94.4,87.5,94.3,91.7,Tokyo
+EIU_PersonalSecurity,Singapore,SGP,2,91.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,93.1,80.9,96.9,95.3,Singapore
+EIU_PersonalSecurity,Osaka,JPN,3,90.9,cap_abs:Global_Peace_Index (Personal Security pillar),60,89.4,88.5,94.5,91.1,Osaka
+EIU_PersonalSecurity,Amsterdam,NLD,4,88.0,cap_abs:Global_Peace_Index (Personal Security pillar),60,89.0,81.6,92.0,89.4,Amsterdam
+EIU_PersonalSecurity,Sydney,AUS,5,87.9,cap_abs:Global_Peace_Index (Personal Security pillar),60,89.4,79.8,93.5,89.1,Sydney
+EIU_PersonalSecurity,Toronto,CAN,6,87.8,cap_abs:Global_Peace_Index (Personal Security pillar),60,90.6,77.4,92.5,90.8,Toronto
+EIU_PersonalSecurity,Washington D.C.,,7,87.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,92.2,81.1,93.1,84.0,
+EIU_PersonalSecurity,Copenhagen,,8,87.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,87.3,79.8,89.0,93.6,
+EIU_PersonalSecurity,Seoul,KOR,9,87.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,84.7,85.2,92.4,87.5,Seoul
+EIU_PersonalSecurity,Melbourne,AUS,10,87.3,cap_abs:Global_Peace_Index (Personal Security pillar),60,89.4,79.3,93.5,86.8,Melbourne
+EIU_PersonalSecurity,Chicago,USA,11,86.7,cap_abs:Global_Peace_Index (Personal Security pillar),60,92.9,77.1,93.0,83.8,Chicago
+EIU_PersonalSecurity,Stockholm,SWE,12,86.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,85.5,81.6,87.5,91.3,Stockholm
+EIU_PersonalSecurity,San Francisco,,13,85.9,cap_abs:Global_Peace_Index (Personal Security pillar),60,91.4,77.2,91.7,83.3,
+EIU_PersonalSecurity,London,GBR,14,85.7,cap_abs:Global_Peace_Index (Personal Security pillar),60,90.2,78.0,90.4,84.3,London
+EIU_PersonalSecurity,New York,USA,15,85.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,91.1,76.1,92.5,82.2,New York
+EIU_PersonalSecurity,Frankfurt,,16,85.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,78.9,81.2,93.7,87.7,
+EIU_PersonalSecurity,Los Angeles,USA,17,85.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,91.4,75.8,92.2,81.3,Los Angeles
+EIU_PersonalSecurity,Wellington,,18,84.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,80.2,72.9,93.2,91.5,
+EIU_PersonalSecurity,Zurich,,19,84.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,80.8,80.8,88.5,87.8,
+EIU_PersonalSecurity,Hong Kong,CHN,20,83.7,cap_abs:Global_Peace_Index (Personal Security pillar),60,78.8,73.2,91.1,91.9,Hong Kong
+EIU_PersonalSecurity,Dallas,,21,83.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,91.3,75.9,81.9,83.3,
+EIU_PersonalSecurity,Taipei,,22,82.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,77.0,80.2,87.1,85.8,
+EIU_PersonalSecurity,Paris,FRA,23,82.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,80.0,78.7,85.9,85.2,Paris
+EIU_PersonalSecurity,Brussels,,24,82.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,74.0,79.3,88.9,86.3,
+EIU_PersonalSecurity,Madrid,ESP,25,81.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,69.2,76.1,94.2,86.2,Madrid
+EIU_PersonalSecurity,Barcelona,,26,81.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,69.2,75.2,94.4,86.0,
+EIU_PersonalSecurity,Abu Dhabi,,27,79.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,74.1,71.8,83.2,88.9,
+EIU_PersonalSecurity,Dubai,ARE,28,79.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,74.1,70.5,83.2,88.6,Dubai
+EIU_PersonalSecurity,Milan,,29,78.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,72.5,74.9,82.8,82.4,
+EIU_PersonalSecurity,Rome,ITA,30,76.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,67.5,75.1,83.1,79.8,Rome
+EIU_PersonalSecurity,Beijing,CHN,31,70.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,58.1,68.0,72.1,83.9,Beijing
+EIU_PersonalSecurity,Shanghai,CHN,32,70.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,57.4,67.5,72.0,84.0,Shanghai
+EIU_PersonalSecurity,Santiago,,33,69.8,cap_abs:Global_Peace_Index (Personal Security pillar),60,64.6,64.4,71.0,79.4,
+EIU_PersonalSecurity,Buenos Aires,ARG,34,69.7,cap_abs:Global_Peace_Index (Personal Security pillar),60,65.0,69.8,71.2,72.9,Buenos Aires
+EIU_PersonalSecurity,Kuala Lumpur,MYS,35,66.3,cap_abs:Global_Peace_Index (Personal Security pillar),60,54.4,64.4,64.7,81.8,Kuala Lumpur
+EIU_PersonalSecurity,Istanbul,TUR,36,66.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,61.9,61.7,75.8,65.2,Istanbul
+EIU_PersonalSecurity,Moscow,,37,65.8,cap_abs:Global_Peace_Index (Personal Security pillar),60,42.8,71.5,73.6,75.3,
+EIU_PersonalSecurity,Kuwait City,,38,64.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,56.4,64.8,56.4,80.4,
+EIU_PersonalSecurity,Riyadh,,39,62.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,56.5,62.9,54.8,75.9,
+EIU_PersonalSecurity,Mexico City,MEX,40,61.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,58.4,64.1,61.5,62.3,Mexico City
+EIU_PersonalSecurity,Rio de Janeiro,,41,60.9,cap_abs:Global_Peace_Index (Personal Security pillar),60,52.7,64.7,57.7,68.4,
+EIU_PersonalSecurity,Sao Paulo,BRA,42,59.7,cap_abs:Global_Peace_Index (Personal Security pillar),60,49.4,64.7,57.2,67.5,Sao Paulo
+EIU_PersonalSecurity,Manila,PHL,43,59.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,52.1,56.6,53.6,74.7,Manila
+EIU_PersonalSecurity,Johannesburg,ZAF,44,58.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,60.2,53.2,57.8,63.2,Johannesburg
+EIU_PersonalSecurity,Lima,PER,45,58.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,49.8,60.7,53.0,69.3,Lima
+EIU_PersonalSecurity,Mumbai,IND,46,58.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,51.0,55.8,50.0,76.2,Mumbai
+EIU_PersonalSecurity,Bangkok,THA,47,57.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,56.2,59.9,52.5,61.8,Bangkok
+EIU_PersonalSecurity,Ho Chi Minh City,VNM,48,57.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,40.2,56.3,55.4,78.7,Ho Chi Minh City
+EIU_PersonalSecurity,Baku,,49,56.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,51.7,64.0,46.3,63.7,
+EIU_PersonalSecurity,Quito,,50,55.3,cap_abs:Global_Peace_Index (Personal Security pillar),60,54.5,59.4,49.9,57.5,
+EIU_PersonalSecurity,Bogota,,51,55.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,54.7,59.1,53.9,52.8,
+EIU_PersonalSecurity,New Delhi,IND,52,55.0,cap_abs:Global_Peace_Index (Personal Security pillar),60,51.0,54.6,40.7,73.6,Delhi
+EIU_PersonalSecurity,Jakarta,IDN,53,54.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,42.3,51.7,52.3,71.7,Jakarta
+EIU_PersonalSecurity,Casablanca,,54,53.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,44.9,50.0,49.6,69.5,
+EIU_PersonalSecurity,Cairo,EGY,55,48.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,40.7,46.1,48.2,59.3,Cairo
+EIU_PersonalSecurity,Dhaka,BGD,56,44.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,41.9,45.1,34.2,57.4,Dhaka
+EIU_PersonalSecurity,Karachi,PAK,57,43.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,43.1,39.0,46.1,45.9,Karachi
+EIU_PersonalSecurity,Yangon,,58,41.9,cap_abs:Global_Peace_Index (Personal Security pillar),60,27.8,42.3,45.3,52.3,
+EIU_PersonalSecurity,Caracas,,59,40.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,42.9,48.1,27.3,42.1,
+EIU_PersonalSecurity,Lagos,NGA,60,38.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,42.2,34.1,37.4,38.7,Lagos
+EIU_SafeCities_Infra,Tokyo,JPN,1,92.0,cap_abs:Global_Peace_Index (Personal Security pillar),60,94.4,87.5,94.3,91.7,Tokyo
+EIU_SafeCities_Infra,Singapore,SGP,2,91.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,93.1,80.9,96.9,95.3,Singapore
+EIU_SafeCities_Infra,Osaka,JPN,3,90.9,cap_abs:Global_Peace_Index (Personal Security pillar),60,89.4,88.5,94.5,91.1,Osaka
+EIU_SafeCities_Infra,Amsterdam,NLD,4,88.0,cap_abs:Global_Peace_Index (Personal Security pillar),60,89.0,81.6,92.0,89.4,Amsterdam
+EIU_SafeCities_Infra,Sydney,AUS,5,87.9,cap_abs:Global_Peace_Index (Personal Security pillar),60,89.4,79.8,93.5,89.1,Sydney
+EIU_SafeCities_Infra,Toronto,CAN,6,87.8,cap_abs:Global_Peace_Index (Personal Security pillar),60,90.6,77.4,92.5,90.8,Toronto
+EIU_SafeCities_Infra,Washington D.C.,,7,87.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,92.2,81.1,93.1,84.0,
+EIU_SafeCities_Infra,Copenhagen,,8,87.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,87.3,79.8,89.0,93.6,
+EIU_SafeCities_Infra,Seoul,KOR,9,87.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,84.7,85.2,92.4,87.5,Seoul
+EIU_SafeCities_Infra,Melbourne,AUS,10,87.3,cap_abs:Global_Peace_Index (Personal Security pillar),60,89.4,79.3,93.5,86.8,Melbourne
+EIU_SafeCities_Infra,Chicago,USA,11,86.7,cap_abs:Global_Peace_Index (Personal Security pillar),60,92.9,77.1,93.0,83.8,Chicago
+EIU_SafeCities_Infra,Stockholm,SWE,12,86.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,85.5,81.6,87.5,91.3,Stockholm
+EIU_SafeCities_Infra,San Francisco,,13,85.9,cap_abs:Global_Peace_Index (Personal Security pillar),60,91.4,77.2,91.7,83.3,
+EIU_SafeCities_Infra,London,GBR,14,85.7,cap_abs:Global_Peace_Index (Personal Security pillar),60,90.2,78.0,90.4,84.3,London
+EIU_SafeCities_Infra,New York,USA,15,85.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,91.1,76.1,92.5,82.2,New York
+EIU_SafeCities_Infra,Frankfurt,,16,85.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,78.9,81.2,93.7,87.7,
+EIU_SafeCities_Infra,Los Angeles,USA,17,85.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,91.4,75.8,92.2,81.3,Los Angeles
+EIU_SafeCities_Infra,Wellington,,18,84.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,80.2,72.9,93.2,91.5,
+EIU_SafeCities_Infra,Zurich,,19,84.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,80.8,80.8,88.5,87.8,
+EIU_SafeCities_Infra,Hong Kong,CHN,20,83.7,cap_abs:Global_Peace_Index (Personal Security pillar),60,78.8,73.2,91.1,91.9,Hong Kong
+EIU_SafeCities_Infra,Dallas,,21,83.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,91.3,75.9,81.9,83.3,
+EIU_SafeCities_Infra,Taipei,,22,82.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,77.0,80.2,87.1,85.8,
+EIU_SafeCities_Infra,Paris,FRA,23,82.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,80.0,78.7,85.9,85.2,Paris
+EIU_SafeCities_Infra,Brussels,,24,82.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,74.0,79.3,88.9,86.3,
+EIU_SafeCities_Infra,Madrid,ESP,25,81.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,69.2,76.1,94.2,86.2,Madrid
+EIU_SafeCities_Infra,Barcelona,,26,81.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,69.2,75.2,94.4,86.0,
+EIU_SafeCities_Infra,Abu Dhabi,,27,79.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,74.1,71.8,83.2,88.9,
+EIU_SafeCities_Infra,Dubai,ARE,28,79.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,74.1,70.5,83.2,88.6,Dubai
+EIU_SafeCities_Infra,Milan,,29,78.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,72.5,74.9,82.8,82.4,
+EIU_SafeCities_Infra,Rome,ITA,30,76.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,67.5,75.1,83.1,79.8,Rome
+EIU_SafeCities_Infra,Beijing,CHN,31,70.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,58.1,68.0,72.1,83.9,Beijing
+EIU_SafeCities_Infra,Shanghai,CHN,32,70.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,57.4,67.5,72.0,84.0,Shanghai
+EIU_SafeCities_Infra,Santiago,,33,69.8,cap_abs:Global_Peace_Index (Personal Security pillar),60,64.6,64.4,71.0,79.4,
+EIU_SafeCities_Infra,Buenos Aires,ARG,34,69.7,cap_abs:Global_Peace_Index (Personal Security pillar),60,65.0,69.8,71.2,72.9,Buenos Aires
+EIU_SafeCities_Infra,Kuala Lumpur,MYS,35,66.3,cap_abs:Global_Peace_Index (Personal Security pillar),60,54.4,64.4,64.7,81.8,Kuala Lumpur
+EIU_SafeCities_Infra,Istanbul,TUR,36,66.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,61.9,61.7,75.8,65.2,Istanbul
+EIU_SafeCities_Infra,Moscow,,37,65.8,cap_abs:Global_Peace_Index (Personal Security pillar),60,42.8,71.5,73.6,75.3,
+EIU_SafeCities_Infra,Kuwait City,,38,64.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,56.4,64.8,56.4,80.4,
+EIU_SafeCities_Infra,Riyadh,,39,62.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,56.5,62.9,54.8,75.9,
+EIU_SafeCities_Infra,Mexico City,MEX,40,61.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,58.4,64.1,61.5,62.3,Mexico City
+EIU_SafeCities_Infra,Rio de Janeiro,,41,60.9,cap_abs:Global_Peace_Index (Personal Security pillar),60,52.7,64.7,57.7,68.4,
+EIU_SafeCities_Infra,Sao Paulo,BRA,42,59.7,cap_abs:Global_Peace_Index (Personal Security pillar),60,49.4,64.7,57.2,67.5,Sao Paulo
+EIU_SafeCities_Infra,Manila,PHL,43,59.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,52.1,56.6,53.6,74.7,Manila
+EIU_SafeCities_Infra,Johannesburg,ZAF,44,58.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,60.2,53.2,57.8,63.2,Johannesburg
+EIU_SafeCities_Infra,Lima,PER,45,58.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,49.8,60.7,53.0,69.3,Lima
+EIU_SafeCities_Infra,Mumbai,IND,46,58.2,cap_abs:Global_Peace_Index (Personal Security pillar),60,51.0,55.8,50.0,76.2,Mumbai
+EIU_SafeCities_Infra,Bangkok,THA,47,57.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,56.2,59.9,52.5,61.8,Bangkok
+EIU_SafeCities_Infra,Ho Chi Minh City,VNM,48,57.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,40.2,56.3,55.4,78.7,Ho Chi Minh City
+EIU_SafeCities_Infra,Baku,,49,56.4,cap_abs:Global_Peace_Index (Personal Security pillar),60,51.7,64.0,46.3,63.7,
+EIU_SafeCities_Infra,Quito,,50,55.3,cap_abs:Global_Peace_Index (Personal Security pillar),60,54.5,59.4,49.9,57.5,
+EIU_SafeCities_Infra,Bogota,,51,55.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,54.7,59.1,53.9,52.8,
+EIU_SafeCities_Infra,New Delhi,IND,52,55.0,cap_abs:Global_Peace_Index (Personal Security pillar),60,51.0,54.6,40.7,73.6,Delhi
+EIU_SafeCities_Infra,Jakarta,IDN,53,54.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,42.3,51.7,52.3,71.7,Jakarta
+EIU_SafeCities_Infra,Casablanca,,54,53.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,44.9,50.0,49.6,69.5,
+EIU_SafeCities_Infra,Cairo,EGY,55,48.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,40.7,46.1,48.2,59.3,Cairo
+EIU_SafeCities_Infra,Dhaka,BGD,56,44.6,cap_abs:Global_Peace_Index (Personal Security pillar),60,41.9,45.1,34.2,57.4,Dhaka
+EIU_SafeCities_Infra,Karachi,PAK,57,43.5,cap_abs:Global_Peace_Index (Personal Security pillar),60,43.1,39.0,46.1,45.9,Karachi
+EIU_SafeCities_Infra,Yangon,,58,41.9,cap_abs:Global_Peace_Index (Personal Security pillar),60,27.8,42.3,45.3,52.3,
+EIU_SafeCities_Infra,Caracas,,59,40.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,42.9,48.1,27.3,42.1,
+EIU_SafeCities_Infra,Lagos,NGA,60,38.1,cap_abs:Global_Peace_Index (Personal Security pillar),60,42.2,34.1,37.4,38.7,Lagos

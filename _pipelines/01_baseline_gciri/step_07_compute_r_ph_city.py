@@ -1,11 +1,15 @@
-"""step_07_compute_r_ph_city.py — R_Ph 国家级 → 城市级 HEV 下推 (V28 真算, 接真源 master_v27_6)
+"""step_07_compute_r_ph_city.py — versioned comparative city risk baseline
 
-R_Ph_city = R_Ph_national × H_ratio^aH × E_ratio^aE × V_ratio^aV → soft cap (aH/aE/aV=0.8/0.3/0.3)
+Active Paper 2 --model-version cardona_v29: soft_cap(R_n*H^0.8),
+alpha_H=0.8, alpha_E=alpha_V=0; fixed population-weighted national denominators.
+The default legacy_v28 CLI compatibility route retains explicit legacy_hev below.
+
+Legacy-only R_Ph_city = R_Ph_national × H_ratio^aH × E_ratio^aE × V_ratio^aV → soft cap (aH/aE/aV=0.8/0.3/0.3)
 真算引擎: _code/giri/r_ph_downscale.downscale_r_ph_for_master (接 master_v27_6 真源).
 
 V28 (2026-05-28): 从"查 5/13 死 CSV (giri_7273_final.csv)"升级到"真源 master_v27_6 真算".
   旧版 read giri_7273_final.csv (7273 城旧表 + 老列名 R_Ph_city/R_Ph_national) 不真算 → 废弃.
-  新版 load master_v27_6 (6275 城真源) → 真算 H_ratio (8 灾害几何平均) + E_ratio + 国家级锚.
+  新版 load master_v28_ucdb (5862 城真源) → 真算 H_ratio (8 灾害算术平均) + E_ratio + 国家级锚.
   V_ratio (议会 6 ABS deficit 脆弱性微调) 已接入: b50/custom 可按 city 名, full 模式按 ucdb_id.
 
 benchmark 缺城 fallback 随 active master 不同 (见 _MISSING_FALLBACK_BY_MASTER):
@@ -161,6 +165,7 @@ def compute_r_ph_city_for_all(
     city_records: list[dict] | None = None,
     *,
     downscale_method: str = "analytic",
+    model_version: str = 'legacy_v28',
 ) -> dict:
     """主入口: active master 真算全量城市 → 抽 step_01 目标城市.
 
@@ -175,16 +180,21 @@ def compute_r_ph_city_for_all(
     consul_csv = out_dir / 'step_05_consul.csv'
     city_records = city_records or [extract_city_record(c) for c in cities]
     records_by_key = {r.get("city_key"): r for r in city_records if r.get("city_key")}
-    v_dict = build_council_v_ratio(consul_csv, master, city_records)
+    if model_version not in ('legacy_v28','cardona_v29'):
+        raise ValueError(f'Unknown model version: {model_version}')
+    v_dict = build_council_v_ratio(consul_csv, master, city_records) if model_version=='legacy_v28' else {}
     print(f"[step_07] 议会 V_ratio 接入 {len(v_dict)} 城 (from {consul_csv.name})")
     if v_dict:
         sample_v = list(v_dict.items())[:5]
         print(f"  sample V: {sample_v}")
-    full = downscale_r_ph_for_master(master, council_v_ratio=v_dict, method=downscale_method)
+    full = downscale_r_ph_for_master(master, council_v_ratio=v_dict, method=downscale_method,
+                                     risk_mode='cardona_hazard' if model_version=='cardona_v29' else 'legacy_hev')
     full_path = out_dir / "step_07_r_ph_city_full_6275.parquet"
     full.to_parquet(full_path)
     (out_dir / 'step_07_method.json').write_text(json.dumps({
         'method': downscale_method,
+        'model_version': model_version,
+        'interpretation': 'comparative hazard-adjusted risk baseline, not a city probabilistic loss model' if model_version=='cardona_v29' else 'legacy HEV adaptation',
         'engine': '_code/giri/r_ph_downscale.py',
         'output': full_path.name,
         'rows': len(full),
@@ -271,11 +281,12 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="outputs/v01")
     p.add_argument("--downscale-method", choices=DOWNSCALE_METHODS, default="analytic")
+    p.add_argument('--model-version',choices=['legacy_v28','cardona_v29'],default='legacy_v28')
     args = p.parse_args()
     import yaml
     meta = yaml.safe_load((Path(args.out) / "step_01_meta.yml").read_text())
     compute_r_ph_city_for_all(meta["cities"], Path(args.out), meta.get("city_records"),
-                             downscale_method=args.downscale_method)
+                             downscale_method=args.downscale_method, model_version=args.model_version)
 
 
 if __name__ == "__main__":
