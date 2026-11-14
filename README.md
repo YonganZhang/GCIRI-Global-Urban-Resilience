@@ -138,3 +138,24 @@ legacy default remains available for frozen v28 reproduction. Do not rerun the p
 Architecture is Extended Data Fig. 1. Empirical source images fig2_fpv_v2.png
 through fig5_fpv_v2.png are now main Figs. 1–4; image bytes and panel letters
 are unchanged. Existing hazard-development panels are Extended Data Fig. 2.
+
+
+## Main Figure 5 validation composite
+
+`_figures/gciri_fpv_candidates_20261113/fig6_validation_fpv_v2.png` and the
+matching vector PDF are main Fig. 5. The six-panel composite distinguishes
+national input anchoring, within-country activity and GDP proxies, city and
+county-linked benchmarks, national survey outcomes, deliberation convergence,
+and single-model/repeat-run robustness. Panel c uses Spearman consistently;
+panel b reports Pearson on country-demeaned residuals. The 50-city inset is a
+historical cross-run comparison, not a retrieval-only experiment. Its 1.21-point
+summary is mean absolute difference. Moonshot repeat-run results are unavailable.
+
+Run `OPENBLAS_NUM_THREADS=1 python3 _figures/gciri_fpv_candidates_20261113/source/render_fig6.py`
+from the repository root. Source tables are `source_data/fig6_*_v2.csv` in the
+same figure directory. Compressed numeric R1/R2 releases support the spread
+calculation. The extracted FEMA county-linked source points retain the canonical
+city keys and complete 184-city metric subset. Times New Roman fonts and the
+geospatial dependencies listed for the plotting suite must be installed.
+The bilingual sources now include main Figs. 1–5 and architecture Extended Data
+Fig. 1, with original image filenames retained for stable provenance.

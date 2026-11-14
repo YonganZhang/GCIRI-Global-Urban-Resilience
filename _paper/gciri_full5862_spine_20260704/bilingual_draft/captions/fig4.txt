@@ -1,0 +1,3 @@
+最弱能力随区域与规模改变。a展示城市最低能力、六个放大图与35座超大城市。b比较区域占比。c为固定宽度竖向百分比堆叠柱。d为人口加权剖面与300次重采样中的24条曲线。e展示正吸收差距最大的14城，范围8.8至23.3分。35座超大城市中30座正差距、三座零差距、两座负差距，确定性标签为33座吸收最弱、两座响应最弱。
+
+Weakest capacities differ across regions and scales. a, City minima, six zooms, and 35 megacities. b, Regional bottleneck shares. c, Vertical 100-percent stacked bars of fixed width. d, Population-weighted profiles with 24 of 300 bootstrap curves. e, The 14 largest positive absorptive gaps, ranging from 8.8 to 23.3 points. Among 35 megacities, 30 gaps are positive, three zero, and two negative. Deterministic labels assign 33 to absorption, two to response, and none to restoration. Gaps subtract absorption from the lower of response and restoration. Profiles describe cross-sectional differences.

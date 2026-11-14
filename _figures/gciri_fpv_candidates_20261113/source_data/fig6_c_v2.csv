@@ -1,0 +1,53 @@
+benchmark,scope,variable,spearman_rho,n
+EIU total,eiu_safe_cities_2024.csv,absorptive_strength,0.9003193883471716,57
+EIU total,eiu_safe_cities_2024.csv,response_strength,0.8844601635089355,57
+EIU total,eiu_safe_cities_2024.csv,restorative_strength,0.9071678833356815,57
+EIU total,eiu_safe_cities_2024.csv,gciri,0.7643417401162156,57
+EIU infrastructure,eiu_safe_cities_2024.csv,absorptive_strength,0.8684185300312872,57
+EIU infrastructure,eiu_safe_cities_2024.csv,response_strength,0.8153953537071251,57
+EIU infrastructure,eiu_safe_cities_2024.csv,restorative_strength,0.847535395601719,57
+EIU infrastructure,eiu_safe_cities_2024.csv,gciri,0.7143852606928495,57
+Numbeo quality of life,numbeo_qol_2024.csv,absorptive_strength,0.7317946169434593,175
+Numbeo quality of life,numbeo_qol_2024.csv,response_strength,0.6950216338484437,175
+Numbeo quality of life,numbeo_qol_2024.csv,restorative_strength,0.666718378072988,175
+Numbeo quality of life,numbeo_qol_2024.csv,gciri,0.6833060249569557,175
+City PPP-GDP total,GDP coordinate match,absorptive_strength,0.7087181959862733,199
+City PPP-GDP total,GDP coordinate match,response_strength,0.7361955314063453,199
+City PPP-GDP total,GDP coordinate match,restorative_strength,0.7662684444699333,199
+City PPP-GDP total,GDP coordinate match,gciri,0.5932324372487473,199
+VIIRS within-country,VIIRS NTL proxy,absorptive_strength,0.2908352458557625,5819
+VIIRS within-country,VIIRS NTL proxy,response_strength,0.3767035173874305,5819
+VIIRS within-country,VIIRS NTL proxy,restorative_strength,0.3982521501285933,5819
+VIIRS within-country,VIIRS NTL proxy,gciri,0.2284816972924118,5819
+FEMA annual loss,US county-linked city,absorptive_strength,0.20401721240592027,184
+FEMA annual loss,US county-linked city,response_strength,0.22840543346624972,184
+FEMA annual loss,US county-linked city,restorative_strength,0.16236163474623982,184
+FEMA annual loss,US county-linked city,gciri,0.22157150223397956,184
+FEMA community,US county-linked city,absorptive_strength,-0.006925646237533253,184
+FEMA community,US county-linked city,response_strength,-0.03063616293981014,184
+FEMA community,US county-linked city,restorative_strength,0.1294313865872206,184
+FEMA community,US county-linked city,gciri,-0.20179913440764147,184
+FEMA vulnerability,US county-linked city,absorptive_strength,-0.3537392293945198,184
+FEMA vulnerability,US county-linked city,response_strength,-0.17547199066534708,184
+FEMA vulnerability,US county-linked city,restorative_strength,-0.1917686417109945,184
+FEMA vulnerability,US county-linked city,gciri,-0.26259585827466736,184
+WBES sales loss,wb_value_lost_pct_sales_ic_elc,absorptive_strength,-0.5787455242233834,139
+WBES sales loss,wb_value_lost_pct_sales_ic_elc,response_strength,-0.5724028472571022,139
+WBES sales loss,wb_value_lost_pct_sales_ic_elc,restorative_strength,-0.5801151567556735,139
+WBES sales loss,wb_value_lost_pct_sales_ic_elc,gciri,-0.5464239206916309,139
+WDI grid losses,wb_td_loss_pct_eg,absorptive_strength,-0.6802660222328659,141
+WDI grid losses,wb_td_loss_pct_eg,response_strength,-0.6708306666196854,141
+WDI grid losses,wb_td_loss_pct_eg,restorative_strength,-0.6610107271665793,141
+WDI grid losses,wb_td_loss_pct_eg,gciri,-0.5631277023845198,141
+WBES firms affected,wb_firms_pct_with_outages_ic_frm,absorptive_strength,-0.699071338164941,139
+WBES firms affected,wb_firms_pct_with_outages_ic_frm,response_strength,-0.6790160832160318,139
+WBES firms affected,wb_firms_pct_with_outages_ic_frm,restorative_strength,-0.686762210431748,139
+WBES firms affected,wb_firms_pct_with_outages_ic_frm,gciri,-0.665968095089146,139
+WBES monthly outages,wb_outages_per_month_ic_elc,absorptive_strength,-0.7847280966320606,113
+WBES monthly outages,wb_outages_per_month_ic_elc,response_strength,-0.7603697721888286,113
+WBES monthly outages,wb_outages_per_month_ic_elc,restorative_strength,-0.7720041788809554,113
+WBES monthly outages,wb_outages_per_month_ic_elc,gciri,-0.7127443628317139,113
+Numbeo pollution,numbeo_qol_2024.csv,absorptive_strength,-0.7247374340786893,175
+Numbeo pollution,numbeo_qol_2024.csv,response_strength,-0.5901486639911031,175
+Numbeo pollution,numbeo_qol_2024.csv,restorative_strength,-0.5715741583343353,175
+Numbeo pollution,numbeo_qol_2024.csv,gciri,-0.6746078928943086,175

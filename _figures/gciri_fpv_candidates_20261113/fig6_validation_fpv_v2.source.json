@@ -1,0 +1,59 @@
+{
+  "candidate_id": "fig6_validation_fpv_v2",
+  "revision": 4,
+  "status": "candidate_not_promoted",
+  "rows": 5862,
+  "truth_source": "_pipelines/01_baseline_gciri/outputs/v29_full5862_cardona_detaut_20261112/analysis/full_gciri_with_meta.csv",
+  "truth_sha256": "f449f7f39904e1288a0fb2dbac3eb1b65fcc3dccd52ae68f358e08d7a2810d5a",
+  "script": "source/render_fig6.py",
+  "dpi": 300,
+  "palette": {
+    "blue": "#5882A6",
+    "teal": "#598C78",
+    "rose": "#C4646C",
+    "blush": "#E3B4B6",
+    "ice": "#A4BED1",
+    "plum": "#746296",
+    "ink": "#000000",
+    "slate": "#000000",
+    "land": "#F2F5F8",
+    "ocean": "#FFFFFF",
+    "north": "#4C7A99",
+    "south": "#B8525A"
+  },
+  "palette_interpolation": "Linear RGB with neutral pearl midpoint",
+  "caption": "Multi-source empirical validation and council robustness. a National input anchoring. b Standardized country-demeaned activity gradients and GDP correlations. c Spearman matrix including county-linked FEMA and national WBES/WDI outcomes. d National outage and city infrastructure gradients. e Independent and cross-checked model spread with a separate historical50city comparison. f Official-reference agreement and repeat-run differences; Moonshot repeat result unavailable.",
+  "formal_assets_modified": false,
+  "map_audits": [],
+  "geometry_audit": {
+    "panel_layout": "2 columns by3 rows; retrieval comparison disjoint from KDE",
+    "uncertainty": "b uses one standard error of bin mean for GCIRI; d uses OLS95percent mean-fit intervals",
+    "p_value_and_scope_caveats": "National anchor uses inherited national input. Demeaning removes additive country effects only. EIU secondary-source edition and Numbeo perception caveats retained in validation ledger. Retrieval is observational cross-run. MAE is mean absolute difference, not median."
+  },
+  "layout_units": "millimetres",
+  "panel_count": 6,
+  "inset_reports": [],
+  "ramp": "rose_slate",
+  "semantic_colormaps": {
+    "score_0_to_100": [
+      "#A43A48",
+      "#B8525A",
+      "#D67E7D",
+      "#E8B8AE",
+      "#F6EFEA",
+      "#B8CFE0",
+      "#6A90B0",
+      "#4C7A99"
+    ],
+    "deficit_share_0_to_100": [
+      "#4C7A99",
+      "#6A90B0",
+      "#B8CFE0",
+      "#F6EFEA",
+      "#E8B8AE",
+      "#D67E7D",
+      "#B8525A",
+      "#A43A48"
+    ]
+  }
+}
