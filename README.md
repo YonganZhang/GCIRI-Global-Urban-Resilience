@@ -159,3 +159,5 @@ city keys and complete 184-city metric subset. Times New Roman fonts and the
 geospatial dependencies listed for the plotting suite must be installed.
 The bilingual sources now include main Figs. 1–5 and architecture Extended Data
 Fig. 1, with original image filenames retained for stable provenance.
+
+The additive six-image HTML entrypoint is `source/build_v29_html_6fig.py` in the figure directory; it calls `embed_html_png_6fig.py`. The original five-image scripts retain their frozen bytes. The HTML builder requires the shared bilingual builder at its declared local path.
