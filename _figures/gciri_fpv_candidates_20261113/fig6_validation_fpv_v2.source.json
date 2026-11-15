@@ -103,15 +103,19 @@
     "heatmap_text_exception": "Leader explicitly requests contrast-white numeric heatmap labels including the VIIRS NTL row, with bold labels in corrgram tiles. Axis and body text remain black regular Times New Roman.",
     "density_fill": "Positive-density48th\u2013100thpercentile cores only",
     "map_land_wash": "Dark country tones encode mean observed log1p VIIRS intensity across161 assessed countries; glow halos use actual observed city intensity; cores encode standardized country-demeaned logged VIIRS intensity. This is a city-aggregate visualization, not a NASA Black Marble raster.",
+    "longitude_labels_exterior": true,
+    "longitude_label_black_no_bbox": true,
+    "longitude_to_d_tag_min_clearance_mm": 4.016545736650412,
+    "leader_route_fallbacks": [],
     "all6_panel_tags_present_unique_bold": true,
     "panel_tag_bbox_overlap_pairs": [],
-    "a_to_map_latitude_labels_min_clearance_mm": 5.502529077833146,
+    "a_to_map_latitude_labels_min_clearance_mm": 5.5679955603656595,
     "map_latitude_label_count": 6,
     "decile_matrix_exported_not_drawn": true,
     "gdp_card_retained_not_drawn": true,
     "panel_a_width_mm": 29.999999999999996,
     "panel_b_map_width_mm": 125.0,
-    "panel_b_map_height_mm": 54.22790852669909,
+    "panel_b_map_height_mm": 54.22790852669912,
     "density_panel_right_mm": 44.0,
     "upper_xlabel_vs_lower_axes_occlusion": false,
     "corrgram_accent_to_tick_label_min_clearance_px": 4.187992125984266,
@@ -179,12 +183,12 @@
       "Tokyo (JPN)"
     ],
     "map_callout_font_pt": 6.5,
-    "canvas_height_mm": 192,
-    "map_actual_bottom_mm": 122.93604573665044,
-    "map_actual_top_mm": 177.16395426334952,
-    "colorbar_bottom_mm": 182.3,
-    "colorbar_title_y_mm": 186,
-    "colorbar_to_map_gap_mm": 5.1360457366504875,
+    "canvas_height_mm": 193,
+    "map_actual_bottom_mm": 124.63604573665043,
+    "map_actual_top_mm": 178.86395426334954,
+    "colorbar_bottom_mm": 183.3,
+    "colorbar_title_y_mm": 187,
+    "colorbar_to_map_gap_mm": 4.43604573665047,
     "column_alignment": {
       "left_tags_mm": [
         2.5,
@@ -224,21 +228,427 @@
     },
     "highlighted_target_badge_occlusions": [],
     "all_text_bbox_overlap_pairs": [],
-    "callout_count": 38,
-    "leader_route_fallbacks": [
+    "callout_positions": [
       {
-        "label": "Llama-4\n0.698 \u00b7 +2.7",
-        "hidden_intersections": 1
+        "label": "IND",
+        "target": [
+          28.9,
+          34.101958753432356
+        ],
+        "position_axes": [
+          0.3661538461538462,
+          0.13192307692307692
+        ]
       },
       {
-        "label": "Qwen-FL\n0.688 \u00b7 -4.3",
-        "hidden_intersections": 1
+        "label": "AFG",
+        "target": [
+          2.5,
+          16.023595586413528
+        ],
+        "position_axes": [
+          0.09846153846153846,
+          0.5334615384615385
+        ]
+      },
+      {
+        "label": "BRA",
+        "target": [
+          75.8,
+          80.35973707651627
+        ],
+        "position_axes": [
+          0.6003846153846155,
+          0.8680769230769232
+        ]
+      },
+      {
+        "label": "CHN",
+        "target": [
+          65.2,
+          65.08292916939867
+        ],
+        "position_axes": [
+          0.7342307692307692,
+          0.5334615384615385
+        ]
+      },
+      {
+        "label": "JPN",
+        "target": [
+          80.3,
+          74.88282690145213
+        ],
+        "position_axes": [
+          0.9015384615384616,
+          0.6673076923076924
+        ]
+      },
+      {
+        "label": "NGA",
+        "target": [
+          18.6,
+          23.74764655072457
+        ],
+        "position_axes": [
+          0.5334615384615385,
+          0.23230769230769233
+        ]
+      },
+      {
+        "label": "PAK",
+        "target": [
+          19.0,
+          27.253971351074416
+        ],
+        "position_axes": [
+          0.2657692307692308,
+          0.5669230769230771
+        ]
+      },
+      {
+        "label": "USA",
+        "target": [
+          79.6,
+          80.0948387288134
+        ],
+        "position_axes": [
+          0.4665384615384616,
+          0.7676923076923079
+        ]
+      },
+      {
+        "label": "Lagos (NGA)",
+        "target": [
+          312022.8376098476,
+          702708.3763421488
+        ],
+        "position_axes": [
+          0.4665384615384616,
+          0.2992307692307693
+        ]
+      },
+      {
+        "label": "Mumbai (IND)",
+        "target": [
+          6773513.932030062,
+          2046523.7251763865
+        ],
+        "position_axes": [
+          0.7007692307692308,
+          0.39961538461538465
+        ]
+      },
+      {
+        "label": "Shanghai (CHN)",
+        "target": [
+          10970170.101010295,
+          3338233.208052808
+        ],
+        "position_axes": [
+          0.9015384615384616,
+          0.8680769230769232
+        ]
+      },
+      {
+        "label": "Singapore (SGP)",
+        "target": [
+          9809665.384241689,
+          144557.6197061292
+        ],
+        "position_axes": [
+          0.8011538461538463,
+          0.2992307692307693
+        ]
+      },
+      {
+        "label": "S\u00e3o Paulo (BRA)",
+        "target": [
+          -4296549.497338929,
+          -2521573.105998969
+        ],
+        "position_axes": [
+          0.43307692307692314,
+          0.09846153846153846
+        ]
+      },
+      {
+        "label": "Tokyo (JPN)",
+        "target": [
+          12404059.962941557,
+          3814319.643392267
+        ],
+        "position_axes": [
+          0.9015384615384616,
+          0.5669230769230771
+        ]
+      },
+      {
+        "label": "AFG",
+        "target": [
+          2.5257286443082556,
+          23.0475
+        ],
+        "position_axes": [
+          0.633846153846154,
+          0.39961538461538465
+        ]
+      },
+      {
+        "label": "CAF",
+        "target": [
+          3.4011973816621555,
+          6.48
+        ],
+        "position_axes": [
+          0.8346153846153848,
+          0.3661538461538462
+        ]
+      },
+      {
+        "label": "CHN",
+        "target": [
+          0.09531017980432487,
+          61.0428679245283
+        ],
+        "position_axes": [
+          0.23230769230769233,
+          0.7342307692307692
+        ]
+      },
+      {
+        "label": "IND",
+        "target": [
+          2.6946271807700692,
+          28.842339121552605
+        ],
+        "position_axes": [
+          0.8011538461538463,
+          0.5
+        ]
+      },
+      {
+        "label": "NGA",
+        "target": [
+          3.520460802488973,
+          23.213991031390137
+        ],
+        "position_axes": [
+          0.23230769230769233,
+          0.09846153846153846
+        ]
+      },
+      {
+        "label": "Tokyo",
+        "target": [
+          94.3,
+          81.03
+        ],
+        "position_axes": [
+          0.9015384615384616,
+          0.5669230769230771
+        ]
+      },
+      {
+        "label": "Singapore",
+        "target": [
+          96.9,
+          97.23
+        ],
+        "position_axes": [
+          0.6673076923076924,
+          0.935
+        ]
+      },
+      {
+        "label": "London",
+        "target": [
+          90.4,
+          90.52
+        ],
+        "position_axes": [
+          0.633846153846154,
+          0.8346153846153848
+        ]
+      },
+      {
+        "label": "S\u00e3o Paulo",
+        "target": [
+          57.2,
+          83.15
+        ],
+        "position_axes": [
+          0.3661538461538462,
+          0.7007692307692308
+        ]
+      },
+      {
+        "label": "Mumbai",
+        "target": [
+          50.0,
+          42.8
+        ],
+        "position_axes": [
+          0.19884615384615387,
+          0.43307692307692314
+        ]
+      },
+      {
+        "label": "Lagos",
+        "target": [
+          37.4,
+          23.24
+        ],
+        "position_axes": [
+          0.09846153846153846,
+          0.2657692307692308
+        ]
+      },
+      {
+        "label": "Dhaka",
+        "target": [
+          12.877777777777778,
+          -0.5011111111111095
+        ],
+        "position_axes": [
+          0.13192307692307692,
+          0.39961538461538465
+        ]
+      },
+      {
+        "label": "Johannesburg",
+        "target": [
+          52.26888888888889,
+          -2.0138888888888857
+        ],
+        "position_axes": [
+          0.6003846153846155,
+          0.23230769230769233
+        ]
+      },
+      {
+        "label": "Shanghai",
+        "target": [
+          84.34833333333333,
+          0.035555555555561114
+        ],
+        "position_axes": [
+          0.8346153846153848,
+          0.6003846153846155
+        ]
+      },
+      {
+        "label": "Sydney",
+        "target": [
+          74.98777777777778,
+          -0.25444444444444514
+        ],
+        "position_axes": [
+          0.3661538461538462,
+          0.5
+        ]
+      },
+      {
+        "label": "GLM-4F\n0.627 \u00b7 +3.7",
+        "target": [
+          3.7,
+          0.627
+        ],
+        "position_axes": [
+          0.5364,
+          0.1906
+        ]
+      },
+      {
+        "label": "Doubao\n0.697 \u00b7 +9.8",
+        "target": [
+          9.8,
+          0.697
+        ],
+        "position_axes": [
+          0.8457999999999999,
+          0.7911999999999999
+        ]
       },
       {
         "label": "GPT-5n\n0.677 \u00b7 +10.7",
-        "hidden_intersections": 1
+        "target": [
+          10.7,
+          0.677
+        ],
+        "position_axes": [
+          0.8457999999999999,
+          0.37259999999999993
+        ]
+      },
+      {
+        "label": "Llama-4\n0.698 \u00b7 +2.7",
+        "target": [
+          2.7,
+          0.698
+        ],
+        "position_axes": [
+          0.4635999999999999,
+          0.5728
+        ]
+      },
+      {
+        "label": "Gem-FL\n0.694 \u00b7 -1.9",
+        "target": [
+          -1.9,
+          0.694
+        ],
+        "position_axes": [
+          0.13599999999999998,
+          0.7547999999999999
+        ]
+      },
+      {
+        "label": "Moonshot*\n0.646 \u00b7 +8.7",
+        "target": [
+          8.7,
+          0.646
+        ],
+        "position_axes": [
+          0.8275999999999999,
+          0.11779999999999999
+        ]
+      },
+      {
+        "label": "DS-V4\n0.706 \u00b7 +5.1",
+        "target": [
+          5.1,
+          0.706
+        ],
+        "position_axes": [
+          0.5546,
+          0.8639999999999999
+        ]
+      },
+      {
+        "label": "Council\n0.706 \u00b7 +0.0",
+        "target": [
+          0.0,
+          0.706
+        ],
+        "position_axes": [
+          0.26339999999999997,
+          0.8821999999999999
+        ]
+      },
+      {
+        "label": "Qwen-FL\n0.688 \u00b7 -4.3",
+        "target": [
+          -4.3,
+          0.688
+        ],
+        "position_axes": [
+          0.13599999999999998,
+          0.48179999999999995
+        ]
       }
     ],
+    "callout_count": 38,
     "leader_artist_zorder": 8,
     "pill_text_zorder": 13,
     "leader_visible_text_overpaint": false,
@@ -246,7 +656,7 @@
     "minimum_font_pt": 5.0,
     "canvas_mm": [
       183.0,
-      192.0
+      193.0
     ],
     "canonical_semantics_preserved": true,
     "crossrun_tier_colors": "Archived50-cityGCIRI tiers from v28_b50_7council_20260530/step_09_gciri.csv; not rating-mean thresholds"
