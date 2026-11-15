@@ -1,0 +1,193 @@
+{
+  "candidate_id": "fig6_validation_fpv_v2",
+  "revision": 4,
+  "status": "candidate_not_promoted",
+  "rows": 5862,
+  "truth_source": "_pipelines/01_baseline_gciri/outputs/v29_full5862_cardona_detaut_20261112/analysis/full_gciri_with_meta.csv",
+  "truth_sha256": "f449f7f39904e1288a0fb2dbac3eb1b65fcc3dccd52ae68f358e08d7a2810d5a",
+  "script": "source/render_fig6.py",
+  "dpi": 600,
+  "palette": {
+    "blue": "#5882A6",
+    "teal": "#598C78",
+    "rose": "#C4646C",
+    "blush": "#E3B4B6",
+    "ice": "#A4BED1",
+    "plum": "#746296",
+    "ink": "#000000",
+    "slate": "#000000",
+    "land": "#F2F5F8",
+    "ocean": "#FFFFFF",
+    "north": "#4C7A99",
+    "south": "#C4646C"
+  },
+  "palette_interpolation": "Linear RGB with neutral pearl midpoint",
+  "caption": "Canonical six-archetype validation. Density fans and domestic spreads; country-demeaned observed VIIRS intensity map; Spearman corrgram; joint-density regimes; split-violin convergence and50city archive differences; national-reference agreement,repeat differences andrelativeSouthern tilt. Residuals andcorridor are descriptive,not citytruth or causality.",
+  "formal_assets_modified": false,
+  "map_audits": [
+    {
+      "projection": "Robinson",
+      "extent_degrees": [
+        -180.0,
+        180.0,
+        -60.0,
+        85.0
+      ],
+      "longitude_labels": [
+        "120\u00b0W",
+        "60\u00b0W",
+        "0\u00b0",
+        "60\u00b0E",
+        "120\u00b0E"
+      ],
+      "latitude_labels": [
+        "60\u00b0S",
+        "30\u00b0S",
+        "0\u00b0",
+        "30\u00b0N",
+        "60\u00b0N",
+        "80\u00b0N"
+      ],
+      "no_data_removal": "View extent only; plot datasets unchanged."
+    }
+  ],
+  "geometry_audit": {
+    "panel_layout": "Six distinct archetypes; full-city density/spine,global observed nightlight map,corrgram,joint-density regime grids,splitviolins/BlandAltman,three-diagnostic scorecard",
+    "statistical_boundaries": {
+      "residual": {
+        "n": 5819,
+        "countries": 127,
+        "beta": 0.41162979319620696,
+        "pearson_r": 0.4116297931962071,
+        "mean_country_r": 0.46577012635114773,
+        "percentiles": {
+          "0.01": -2.2585375920816735,
+          "0.05": -1.406659853414053,
+          "0.25": -0.5604421370039769,
+          "0.5": -0.02921027356902758,
+          "0.75": 0.5168493971582937,
+          "0.95": 1.5833963748886588,
+          "0.99": 2.4177819588555516
+        },
+        "interpretation": "Descriptive OLS residual, not truth error or causal institutional effect. North/South are income-group proxies."
+      },
+      "bland_altman": {
+        "bias": -0.4362333333333341,
+        "sample_sd": 1.431158575720614,
+        "LoA_low": -3.2413041417457373,
+        "LoA_high": 2.3688374750790695,
+        "x_axis": "Archive mean, as requested; not pair mean.",
+        "five_point_zone": "Descriptive\u00b15point comparison corridor, not a validated statistical equivalence margin."
+      }
+    },
+    "latitude_profile_exported_not_drawn": true,
+    "map_callout_names": [
+      "Lagos",
+      "Mumbai",
+      "Shanghai",
+      "Singapore",
+      "S\u00e3o Paulo",
+      "Tokyo"
+    ],
+    "Singapore_callout": "Geographic locator only; SGP is excluded from the5819-city within-country sample.",
+    "country_stats": "Unweighted country-citymean correlations; plotted national centroids are population-weighted and explicitly labeled.",
+    "source_data": "Additive CSV tables retain prior canonical tables untouched.",
+    "c_min_white_text_contrast_ratio": 5.409699985082532,
+    "e_split_line_to_pill_clearance_px": [
+      23.029926965651043,
+      23.029926965651043,
+      23.029926965651043,
+      23.029926965651043
+    ],
+    "f_reference_or_spine_numeric_intersections": [],
+    "c_all52labels_inside_tiles": true,
+    "heatmap_text_exception": "Leader explicitly requests contrast-white numeric heatmap labels including the VIIRS NTL row, with bold labels in corrgram tiles. Axis and body text remain black regular Times New Roman.",
+    "density_fill": "Positive-density48th\u2013100thpercentile cores only",
+    "map_land_wash": "Dark country tones encode mean observed log1p VIIRS intensity across161 assessed countries; glow halos use actual observed city intensity; cores encode standardized country-demeaned logged VIIRS intensity. This is a city-aggregate visualization, not a NASA Black Marble raster.",
+    "all6_panel_tags_present_unique_bold": true,
+    "panel_tag_bbox_overlap_pairs": [],
+    "a_to_map_latitude_labels_min_clearance_mm": 5.641973531140256,
+    "map_latitude_label_count": 6,
+    "decile_matrix_exported_not_drawn": true,
+    "gdp_card_retained_not_drawn": true,
+    "panel_a_width_mm": 32.0,
+    "panel_b_map_width_mm": 122.0,
+    "panel_b_map_height_mm": 52.926438722058336,
+    "density_panel_right_mm": 46.0,
+    "upper_xlabel_vs_lower_axes_occlusion": false,
+    "corrgram_accent_to_tick_label_min_clearance_px": 4.187992125984266,
+    "column_alignment": {
+      "left_tags_mm": [
+        2.5,
+        2.5,
+        2.5
+      ],
+      "right_lower_tags_mm": [
+        91.0,
+        91.0
+      ],
+      "left_main_x_mm": [
+        14.0,
+        14.0
+      ],
+      "left_middle_right_mm": 87.0,
+      "left_bottom_right_mm": 87.0,
+      "right_scorecard_right_mm": 178.00000000000003,
+      "map_right_mm": 178.0,
+      "d_marginal_right_mm": 178.0
+    },
+    "nightlight_identity": {
+      "observed_intensity_halo_range": [
+        1.8,
+        9.0
+      ],
+      "intensity_core_palette": [
+        "#1B2B48",
+        "#3B5978",
+        "#8C5E2A",
+        "#E09426",
+        "#FFE169",
+        "#FFFDF2"
+      ],
+      "matrix_rows_exported_not_drawn": 6,
+      "NTL_row": "Mean standardized country-demeaned log1p VIIRS within each fixed decile.",
+      "interpretation": "Style only; no satellite raster added. Zero intensity means the country mean after logging and standardization; this is not a satellite raster."
+    },
+    "all_text_bbox_overlap_pairs": [],
+    "callout_count": 29,
+    "callout_placement": "deterministic nearest free grid position; pill rectangles avoid data marker extents and all earlier text",
+    "minimum_font_pt": 5.0,
+    "canvas_mm": [
+      183,
+      200
+    ],
+    "canonical_semantics_preserved": true,
+    "crossrun_tier_colors": "Archived50-cityGCIRI tiers from v28_b50_7council_20260530/step_09_gciri.csv; not rating-mean thresholds"
+  },
+  "layout_units": "millimetres",
+  "panel_count": 6,
+  "inset_reports": [],
+  "ramp": "rose_slate",
+  "semantic_colormaps": {
+    "score_0_to_100": [
+      "#C4646C",
+      "#D88A88",
+      "#EBC2B8",
+      "#F5F2EC",
+      "#B8D4C8",
+      "#689B88",
+      "#5882A6",
+      "#4C7A99"
+    ],
+    "deficit_share_0_to_100": [
+      "#4C7A99",
+      "#5882A6",
+      "#689B88",
+      "#B8D4C8",
+      "#F5F2EC",
+      "#EBC2B8",
+      "#D88A88",
+      "#C4646C"
+    ]
+  }
+}
