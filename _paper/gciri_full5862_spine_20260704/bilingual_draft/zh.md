@@ -409,4 +409,3 @@ GCIRI严格遵循已发表的GIRI性能梯形几何与Moncho总风险方程[Card
 
 <!-- id:ed-lit-p4 -->
 第三类文献探索利用大语言模型（LLM）与多智能体协作将非结构化文本转化为定量指标，已在建筑碳核算（Gu等，2025）[gu2025_ceca]与能源管理（Xiao等，2024）[xiao2024_building_llm_agents]中得到验证。然而，单一模型直接评估面临提示词敏感性（Mizrahi等，2024）[mizrahi2024_multiprompt]、幻觉（Ji等，2023、Farquhar等，2024）[ji2023_hallucination,farquhar2024_semantic_entropy]及针对低收入地区的地理偏差（Manvi等，2024）[manvi2024_geographic_bias]。借鉴德尔菲共识原则（Dalkey和Helmer，1963）[dalkey1963_delphi]，近期研究证实汇聚异构模型判断（Schoenegger等，2024）[schoenegger2024_silicon]与结构化交叉质询（Khan等，2024）[Khan2024Persuasive]能显著提升准确度与校准质量。本研究通过将锚定标尺的多智能体审议与比较性空间灾害基线及GIRI理论梯形几何相结合，在5,862座城市上弥合了全球覆盖度与城市级三维能力诊断之间的鸿沟。
-
