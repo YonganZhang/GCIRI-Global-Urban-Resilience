@@ -29,7 +29,13 @@ def segment_hits_box(p0,p1,box):
  if max(p0[0],p1[0])<box.x0 or min(p0[0],p1[0])>box.x1 or max(p0[1],p1[1])<box.y0 or min(p0[1],p1[1])>box.y1:return False
  return bool(box.contains(*p0) or box.contains(*p1) or MPath([p0,p1]).intersects_bbox(box,filled=False))
 
-def callouts(fig,ax,x,y,labels,radius,fontsize=5.3):
+def segments_cross(a,b,c,d):
+ # Strict interior segment intersection; a shared endpoint is not an X crossing.
+ def side(p,q,r):
+  u=np.asarray(q)-p;v=np.asarray(r)-p;return float(u[0]*v[1]-u[1]*v[0])
+ return side(a,b,c)*side(a,b,d)<-1e-7 and side(c,d,a)*side(c,d,b)<-1e-7
+
+def _place_callouts(fig,ax,x,y,labels,radius,fontsize=5.3):
  from matplotlib.collections import PathCollection
  from matplotlib.patches import ConnectionPatch
  shared.normalize_fonts(fig);fig.canvas.draw();ren=fig.canvas.get_renderer();points=ax.transData.transform(np.c_[x,y]);radii=np.asarray(radius)*fig.dpi/72
@@ -59,6 +65,7 @@ def callouts(fig,ax,x,y,labels,radius,fontsize=5.3):
    if not ax.bbox.contains(*bb.min) or not ax.bbox.contains(*bb.max):continue
    if any(bb.overlaps(o) for o in obstacles+points):continue
    pos=ax.transAxes.transform([fx,fy]);cross=sum(segment_hits_box(pos,target,o) for o in obstacles)+sum(segment_hits_box(p0,p1,bb) for p0,p1 in LEADER_SEGMENTS)
+   if not getattr(ax,'_phase',False):cross+=sum(segments_cross(pos,target,p0,p1) for p0,p1 in LEADER_SEGMENTS)
    if fallback is None or cross<fallback[0]:fallback=(cross,dist,fx,fy)
    if cross==0:chosen=(fx,fy);break
   if chosen is None:
@@ -71,6 +78,22 @@ def callouts(fig,ax,x,y,labels,radius,fontsize=5.3):
   ax.add_artist(line);ann._leader_artist=line;LEADER_SEGMENTS.append((ax.transAxes.transform(chosen),target));placed.append(ann)
  CALLOUTS.extend(placed)
  return placed
+
+def callouts(fig,ax,x,y,labels,radius,fontsize=5.3):
+ if getattr(ax,'_phase',False):return _place_callouts(fig,ax,x,y,labels,radius,fontsize)
+ initial=set(ax.get_children());counts=(len(CALLOUTS),len(LEADER_SEGMENTS),len(LEADER_ROUTE_FALLBACKS));labels=list(labels);rng=np.random.default_rng(37)
+ orders=[labels]+[[labels[i] for i in rng.permutation(len(labels))] for _ in range(40)]
+ for attempt,order in enumerate(orders):
+  if any(v[0]=='IND' for v in order):order=sorted(order,key=lambda v:v[0]!='IND')
+  try:
+   placed=_place_callouts(fig,ax,x,y,order,radius,fontsize)
+   accepted=len(LEADER_ROUTE_FALLBACKS)==counts[2]
+  except AssertionError:accepted=False
+  if accepted:
+   print('Direct callouts accepted',','.join(str(v[0]) for v in order),attempt,flush=True);return placed
+  for artist in set(ax.get_children())-initial:artist.remove()
+  del CALLOUTS[counts[0]:];del LEADER_SEGMENTS[counts[1]:];del LEADER_ROUTE_FALLBACKS[counts[2]:]
+ raise AssertionError('No all-direct arrangement for '+','.join(str(v[0]) for v in labels))
 
 def export_polished(fig,stem,c,caption):
  shared.normalize_fonts(fig);fig.canvas.draw();ren=fig.canvas.get_renderer()
