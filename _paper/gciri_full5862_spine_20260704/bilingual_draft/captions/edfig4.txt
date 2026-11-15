@@ -1,0 +1,3 @@
+聚类数量与规则模式的一致性。四至八类无监督聚类的轮廓系数、调整兰德指数及归一化互信息共同展示数据分离程度和与规则分类的对应关系。阴影标出六类方案，不能将聚类一致性解释为独立城市恢复观测的验证。
+
+Cluster-count diagnostics and correspondence with rule-defined modes. Silhouette scores describe separation for four to eight clusters, while adjusted Rand agreement and normalized mutual information compare unsupervised groups with rule-based classifications. Shading identifies the six-cluster configuration. These internal structure diagnostics characterize consistency rather than validation against independent observations of urban recovery.

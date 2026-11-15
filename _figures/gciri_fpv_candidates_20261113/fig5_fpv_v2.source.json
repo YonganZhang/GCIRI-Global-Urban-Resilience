@@ -159,6 +159,13 @@
         29,
         25
       ]
+    ],
+    "Japan_title_outside_inset": true,
+    "Japan_title_to_inset_top_clearance_mm": 0.638163423359993,
+    "Japan_title_to_marker_min_clearance_mm": 1.1853305090234614,
+    "Japan_title_position_axes": [
+      0.32,
+      1.1
     ]
   },
   "layout_units": "millimetres",

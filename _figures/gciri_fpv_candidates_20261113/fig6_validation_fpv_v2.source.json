@@ -134,7 +134,7 @@
         40
       ],
       "repeat_badges_right_mm": 178,
-      "canonical_numeric_metrics_all_labeled": true,
+      "canonical_numeric_metrics_in_prose_and_source": true,
       "halo_area_pt2_per_mae": 70,
       "Moonshot": "0GCIRIrows; no invented city scores; diagnostic position uses verified indicator-level tilt/rho; repeat and city distributions NA.",
       "paired_city_counts": {
@@ -151,7 +151,7 @@
       "cohort_definition": "North=High income; South=other three classified income groups;44unclassified cities excluded from cohort summaries.",
       "quantiles": "Equal-city medians and25th/75thpercentiles; no population weighting or uncertainty-inference interpretation.",
       "council_envelope": "Pooled city-score differences over8leave-one-member-out variants; descriptive IQR, not a fabricated\u00b10.30citywise range.",
-      "retention_banner": "99.6percent indicator-tier retention is a separate percentage annotation, not a South-tilt uncertainty band.",
+      "retention": "99.6percent indicator-tier retention documented in caption and manuscript, not a South-tilt uncertainty band.",
       "proximity_zones": "Qualitative axis-scaled reference ellipses, not an invented scientific performance metric or confidence region.",
       "arrows": "Conceptual links to council reference, not measured optimization trajectories or proof of accuracy.",
       "source_sha256": {
@@ -182,6 +182,7 @@
       "S\u00e3o Paulo (BRA)",
       "Tokyo (JPN)"
     ],
+    "map_callout_boxes_inside_projection": true,
     "map_callout_font_pt": 6.5,
     "canvas_height_mm": 193,
     "map_actual_bottom_mm": 124.63604573665043,
@@ -241,25 +242,14 @@
         ]
       },
       {
-        "label": "PAK",
+        "label": "BRA",
         "target": [
-          19.0,
-          27.253971351074416
+          75.8,
+          80.35973707651627
         ],
         "position_axes": [
-          0.1653846153846154,
-          0.5334615384615385
-        ]
-      },
-      {
-        "label": "AFG",
-        "target": [
-          2.5,
-          16.023595586413528
-        ],
-        "position_axes": [
-          0.09846153846153846,
-          0.6673076923076924
+          0.6003846153846155,
+          0.8680769230769232
         ]
       },
       {
@@ -280,30 +270,8 @@
           23.74764655072457
         ],
         "position_axes": [
-          0.2992307692307693,
-          0.6673076923076924
-        ]
-      },
-      {
-        "label": "JPN",
-        "target": [
-          80.3,
-          74.88282690145213
-        ],
-        "position_axes": [
-          0.9015384615384616,
-          0.6673076923076924
-        ]
-      },
-      {
-        "label": "BRA",
-        "target": [
-          75.8,
-          80.35973707651627
-        ],
-        "position_axes": [
-          0.6003846153846155,
-          0.8680769230769232
+          0.1653846153846154,
+          0.5334615384615385
         ]
       },
       {
@@ -313,8 +281,8 @@
           80.0948387288134
         ],
         "position_axes": [
-          0.4665384615384616,
-          0.7676923076923079
+          0.9015384615384616,
+          0.633846153846154
         ]
       },
       {
@@ -346,8 +314,8 @@
           3338233.208052808
         ],
         "position_axes": [
-          0.9015384615384616,
-          0.8680769230769232
+          0.8011538461538463,
+          0.2992307692307693
         ]
       },
       {
@@ -357,8 +325,8 @@
           144557.6197061292
         ],
         "position_axes": [
-          0.8011538461538463,
-          0.2992307692307693
+          0.4665384615384616,
+          0.935
         ]
       },
       {
@@ -549,109 +517,110 @@
         ]
       },
       {
-        "label": "GLM-4F\n0.627 \u00b7 +3.7",
+        "label": "Council",
         "target": [
-          3.7,
-          0.627
+          0.0,
+          0.706
         ],
         "position_axes": [
-          0.5364,
-          0.1906
+          0.31799999999999995,
+          0.8275999999999999
         ]
       },
       {
-        "label": "Doubao\n0.697 \u00b7 +9.8",
+        "label": "DS-V4",
         "target": [
-          9.8,
-          0.697
+          5.1,
+          0.706
         ],
         "position_axes": [
-          0.8457999999999999,
-          0.7911999999999999
+          0.6092,
+          0.6638
         ]
       },
       {
-        "label": "GPT-5n\n0.677 \u00b7 +10.7",
-        "target": [
-          10.7,
-          0.677
-        ],
-        "position_axes": [
-          0.8457999999999999,
-          0.37259999999999993
-        ]
-      },
-      {
-        "label": "Llama-4\n0.698 \u00b7 +2.7",
+        "label": "Llama-4",
         "target": [
           2.7,
           0.698
         ],
         "position_axes": [
           0.4635999999999999,
-          0.5728
+          0.591
         ]
       },
       {
-        "label": "Gem-FL\n0.694 \u00b7 -1.9",
+        "label": "Doubao",
+        "target": [
+          9.8,
+          0.697
+        ],
+        "position_axes": [
+          0.8821999999999999,
+          0.7547999999999999
+        ]
+      },
+      {
+        "label": "Gem-FL",
         "target": [
           -1.9,
           0.694
         ],
         "position_axes": [
-          0.13599999999999998,
-          0.7547999999999999
+          0.22699999999999998,
+          0.5728
         ]
       },
       {
-        "label": "Moonshot*\n0.646 \u00b7 +8.7",
-        "target": [
-          8.7,
-          0.646
-        ],
-        "position_axes": [
-          0.8275999999999999,
-          0.11779999999999999
-        ]
-      },
-      {
-        "label": "DS-V4\n0.706 \u00b7 +5.1",
-        "target": [
-          5.1,
-          0.706
-        ],
-        "position_axes": [
-          0.5546,
-          0.8639999999999999
-        ]
-      },
-      {
-        "label": "Council\n0.706 \u00b7 +0.0",
-        "target": [
-          0.0,
-          0.706
-        ],
-        "position_axes": [
-          0.26339999999999997,
-          0.8821999999999999
-        ]
-      },
-      {
-        "label": "Qwen-FL\n0.688 \u00b7 -4.3",
+        "label": "Qwen-FL",
         "target": [
           -4.3,
           0.688
         ],
         "position_axes": [
-          0.13599999999999998,
-          0.48179999999999995
+          0.11779999999999999,
+          0.49999999999999994
+        ]
+      },
+      {
+        "label": "GPT-5n",
+        "target": [
+          10.7,
+          0.677
+        ],
+        "position_axes": [
+          0.9003999999999999,
+          0.591
+        ]
+      },
+      {
+        "label": "Moonshot*",
+        "target": [
+          8.7,
+          0.646
+        ],
+        "position_axes": [
+          0.8093999999999999,
+          0.31799999999999995
+        ]
+      },
+      {
+        "label": "GLM-4F",
+        "target": [
+          3.7,
+          0.627
+        ],
+        "position_axes": [
+          0.5182,
+          0.1542
         ]
       }
     ],
-    "callout_count": 38,
+    "callout_count": 35,
     "leader_artist_zorder": 8,
     "pill_text_zorder": 13,
     "leader_visible_text_overpaint": false,
+    "callout_style": "Borderless soft backing; white text on dark map, black elsewhere.",
     "callout_placement": "deterministic nearest free grid position; pill rectangles avoid data marker extents and all earlier text",
     "minimum_font_pt": 5.0,
     "canvas_mm": [

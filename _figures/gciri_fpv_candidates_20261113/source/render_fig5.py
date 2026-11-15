@@ -1,5 +1,13 @@
 from common import *
 
+# Epoch38 permits figure styling only; historical source CSVs are immutable.
+def source(stem,frame):
+ path=OUT/'source_data'/f'{stem}_v2.csv'
+ assert path.is_file(),('Unapproved new source table',str(path))
+ assert path.read_bytes()==frame.to_csv(index=False).encode('utf-8'),('Frozen source data differ',str(path))
+ return path.name
+
+
 def xy(v):
  p=np.asarray(v,float);p=p/p.sum(axis=-1,keepdims=True);return np.column_stack([p[:,1]+.5*p[:,2],np.sqrt(3)/2*p[:,2]])
 
@@ -44,7 +52,7 @@ def render():
   v=points[c.mode_code.eq(code)];cov=np.cov(v.T);eig,vec=np.linalg.eigh(cov);angle=np.degrees(np.arctan2(vec[1,1],vec[0,1]));ell=Ellipse(centres[i],.2*np.sqrt(eig[1]),.2*np.sqrt(eig[0]),angle=angle,fc=light(MC[i],.83),ec=MC[i],alpha=.24,lw=.55,zorder=2);detail.add_patch(ell);ellipses.append(ell);ellipse_rows.append({'mode_code':code,'cov_xx':cov[0,0],'cov_xy':cov[0,1],'cov_yy':cov[1,1],'meaning':'0.1-standard-deviation descriptive city-composition spread,not confidence ellipse'})
   detail.scatter(*centres[i],marker='D',s=52,fc=MC[i],ec='white',lw=1,zorder=6)
   # Vertical order follows the actual centroid order; all pills occupy the clear left margin.
-  target=[(.83,.945),(.83,.695),(.17,.645),(.17,.20),(.83,.545),(.83,.345)][i];pill=detail.annotate(f'P{i+1} {profiles.iloc[i].gciri:.1f}',centres[i],xytext=target,textcoords='axes fraction',ha='center',va='center',fontsize=5.8,color=MC_EDGE[i],bbox={'boxstyle':'round,pad=.15','fc':'white','ec':MC[i],'lw':.4,'alpha':.97},arrowprops={'arrowstyle':'-','color':MC[i],'lw':.75},zorder=8);detail_pills.append(pill)
+  target=[(.83,.945),(.83,.695),(.17,.645),(.17,.20),(.83,.545),(.83,.345)][i];pill=detail.annotate(f'P{i+1} {profiles.iloc[i].gciri:.1f}',centres[i],xytext=target,textcoords='axes fraction',ha='center',va='center',fontsize=5.8,color=MC_EDGE[i],bbox={'boxstyle':'round,pad=.15','fc':'white','ec':'none','lw':0,'alpha':.97},arrowprops={'arrowstyle':'-','color':MC[i],'lw':.75},zorder=8);detail_pills.append(pill)
  for start,end,col in [('M5','M3',P['teal']),('M2','M1',P['north'])]:
   i=int(start[1])-1;j=int(end[1])-1;ar=detail.annotate('',centres[j],centres[i],arrowprops={'arrowstyle':'-|>','lw':1.5,'ls':'--','color':col,'connectionstyle':'arc3,rad=.4'},zorder=7);ar.arrow_patch.set_path_effects([pe.Stroke(linewidth=3,foreground='white'),pe.Normal()])
  # Barycentric-grid families in the Cartesian projection.
@@ -89,7 +97,7 @@ def render():
  mega_pills=[]
  for name,target in [('Manila',(.425,.60)),('São Paulo',(.525,.725)),('New Delhi',(.325,.85)),('Jakarta',(.80,.125))]:
   selected=mega.city_name.eq(name);q=mp[selected][0];value=c.loc[c.city.eq(mega.loc[selected,'city'].iloc[0]),'gciri'].iloc[0];assert ((q>=ml)&(q<=mh)).all()
-  pill=megaax.annotate(f'{name} ({value:.1f})',q,xytext=target,textcoords='axes fraction',ha='center',va='center',fontsize=5.2,color=MC_EDGE[int(mega.loc[selected,'mode_code'].iloc[0][1])-1],bbox={'boxstyle':'round,pad=.12','fc':'white','ec':P['north'],'lw':.35,'alpha':.97},arrowprops={'arrowstyle':'-','color':P['slate'],'lw':.55},zorder=8);mega_pills.append(pill)
+  pill=megaax.annotate(f'{name} ({value:.1f})',q,xytext=target,textcoords='axes fraction',ha='center',va='center',fontsize=5.2,color=MC_EDGE[int(mega.loc[selected,'mode_code'].iloc[0][1])-1],bbox={'boxstyle':'round,pad=.12','fc':'white','ec':'none','lw':0,'alpha':.97},arrowprops={'arrowstyle':'-','color':P['slate'],'lw':.55},zorder=8);mega_pills.append(pill)
  source('fig5_megacity_zoom',mega[['city','city_name','mode_code','pop_2025','weakest_dimension']+CAPS].assign(x=mp[:,0],y=mp[:,1],inside_main_crop=MPath(vertices).contains_points(mp),inside_tail_window=tail,share_abs=mega.absorptive_strength/mega[CAPS].sum(axis=1),share_resp=mega.response_strength/mega[CAPS].sum(axis=1),share_rest=mega.restorative_strength/mega[CAPS].sum(axis=1)))
  # Nine rows show global, income proxies and macro-regions without merging their denominators.
  groups=[('Global',c)]+[(name,c.loc[mask]) for name,mask,col in ns_masks(c)[1:]]+[(name,c[c.region_group.eq(r)]) for r,name in zip(REGIONS,RLABEL)]
@@ -153,5 +161,30 @@ def render():
  fig._geometry_audit={'megacity_label_audit':right_label_audit,'centroid_label_audit':label_audit,'connector_tick_intersections':connector_hits,'left_source_window':[low.tolist(),high.tolist()],'left_window_aspect':float((high-low)[0]/(high-low)[1]),'spread_sd':.1,'connector_destination_corners':{'centroid':[[1,1],[1,0]],'megacity':[[0,1],[0,0]]},'zoom_clearances_mm':zoomgaps,'min_required_mm':3.5,'megacity_count':35,'absorptive_weakest_megacities':33,'megacity_window':[ml.tolist(),mh.tolist()],'megacities_inside_main_crop':int(MPath(vertices).contains_points(mp).sum()),'tail_megacity_count':int(tail.sum()),'non_overlapping_zoom_boxes':True,'both_boxes_inside_triangle':True,'all_centroids_inside_left':True,'triangle_apex_mm':float(b.transData.transform(vertices[2])[0]*mm),'triangle_axis_midpoint_mm':float(b.transData.transform([.5,.3])[0]*mm),'zoom_boxes_mm':[[4,70.5,29,25],[53,70.5,29,25]]}
  source('fig5_country_portfolios',p);source('fig5_profiles',pd.DataFrame(rows));source('fig5_group_compositions',pd.DataFrame(comp));source('fig5_centroid_links',pd.DataFrame(vectors));source('fig5_city_composition',c[['city','mode_code']+CAPS].assign(x=points[:,0],y=points[:,1]));inside=MPath(vertices).contains_points(points);source('fig5_ternary_zoom_audit',pd.DataFrame({'city':c.city,'inside_zoom':inside}))
  add_zoom_system(fig,a,c,'mode')
+ for ax in fig.axes:
+  for txt in ax.texts:
+   if txt.get_text()=='Japan':
+    txt.set_position((.32,1.10));txt.set_ha('center');txt.set_va('bottom');txt.set_fontsize(5);txt.set_clip_on(False)
+ from matplotlib.collections import PathCollection
+ jp=[(ax,t)for ax in fig.axes for t in ax.texts if t.get_text()=='Japan'];assert len(jp)==1
+ jp_ax,jp_text=jp[0];marker_obstacles=[]
+ for jp_marker_ax in [jp_ax,a]:
+  for artist in jp_marker_ax.collections:
+   if not isinstance(artist,PathCollection):continue
+   offsets=artist.get_offset_transform().transform(artist.get_offsets());sizes=np.asarray(artist.get_sizes());sizes=np.repeat(sizes,len(offsets))if len(sizes)==1 else sizes
+   for point,size in zip(offsets,sizes):
+    if not jp_marker_ax.bbox.contains(*point):continue
+    if jp_marker_ax is a and jp_ax.bbox.contains(*point):continue # hidden beneath opaque inset
+    marker_obstacles.append((point,(np.sqrt(float(size))/2+.3)*fig.dpi/72))
+ candidates=[(.32,1.10)]+sorted([(float(x),float(y))for x in np.linspace(.1,.9,9)for y in np.linspace(.65,1.4,16)],key=lambda q:(q[0]-.32)**2+(q[1]-1.10)**2)
+ for jp_position in candidates:
+  jp_text.set_position(jp_position);fig.canvas.draw();jp_box=jp_text.get_bbox_patch().get_window_extent(fig.canvas.get_renderer());jp_dist=[]
+  if not fig.bbox.contains(*jp_box.min)or not fig.bbox.contains(*jp_box.max):continue
+  for point,radius in marker_obstacles:
+   dx=max(jp_box.x0-point[0]-radius,point[0]-radius-jp_box.x1,0);dy=max(jp_box.y0-point[1]-radius,point[1]-radius-jp_box.y1,0);jp_dist.append(float(np.hypot(dx,dy)*25.4/fig.dpi))
+  if jp_dist and min(jp_dist)>=1:break
+ else:raise AssertionError('No collision-free Japan title position')
+ jp_gap=(jp_box.y0-jp_ax.bbox.y1)*25.4/fig.dpi
+ fig._geometry_audit.update({'Japan_title_outside_inset':bool(jp_gap>=0),'Japan_title_to_inset_top_clearance_mm':float(jp_gap),'Japan_title_to_marker_min_clearance_mm':min(jp_dist),'Japan_title_position_axes':list(jp_position)})
  export(fig,'fig5_fpv_v2',c,'Rule-defined resilience patterns and differentiated priorities. Map cities use unchanged P1–P6 definitions; country colours require>=3 cities and a>=10-percentage-point dominant lead(118 of127 eligible countries); nine mixed countries are hatched. Six zooms resolve city/country differences. Ternary shares close three unmixed indicators; the equilateral sub-simplex starts at(A,R,T)=(.19,.19,.16),and the linked centroid detail shows its dense central region with0.1-standard-deviation descriptive covariance ellipses,not confidence ellipses. Points/contours outside the zoom triangle are clipped,with inclusion recorded in source data. Contours show density height,not credible regions. Diamonds close group-mean capacities; dashed P5→P3/P2→P1 centroid links are hypothetical planning illustrations,not observed,predicted,causal,optimal or absorption-only interventions. City-label retention91.54% across81 thresholds is separate from country dominance. A second disjoint inset resolves the upper-right megacity bottleneck tail within the main sub-simplex, with dark rings,local city density and exact A≤R,T boundaries. All35megacities remain mapped and exported;33areabsorptive-weakest under unchanged rules. Both source rectangles lie strictly inside the main triangle; subset inclusion is exported. These closed shares are relative capacities,not absolute deficits. Profile mini-bars show pure strengths,not additive GCIRI components.')
 if __name__=='__main__':render()

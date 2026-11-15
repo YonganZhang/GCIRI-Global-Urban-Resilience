@@ -1,0 +1,3 @@
+三类能力扰动的评分响应。各次仅调整一类能力，在允许范围内重新计算GCIRI，保留完整正负变化。小提琴和散点显示城市响应分布，黑点与线标记中位数和四分位区间。恢复扰动的负变化来自继承的GIRI小损失区间，不能解读为降低实际恢复能力的建议。
+
+Score responses to one-at-a-time capacity perturbations. GCIRI is recalculated after bounded changes in absorption, response or restoration, retaining both positive and negative changes. Violin distributions and sampled dots describe city responses, with black medians and interquartile segments. Negative restorative responses reflect the inherited small-loss geometry and do not imply that recovery capability should be reduced.

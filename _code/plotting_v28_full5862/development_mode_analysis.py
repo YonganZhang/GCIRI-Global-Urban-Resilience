@@ -788,6 +788,11 @@ def run_cli() -> None:
     print(output)
 
 
+def restyle_existing_validation():
+    from supplementary_figures_redesign import restyle_existing
+    return restyle_existing(Path(__file__).resolve().parents[2]/'_figures/gciri_full5862_mode_validation_v29_20261112_211912',cluster_only=True)
+
 if __name__ == "__main__":
-    run_cli()
+    import sys
+    restyle_existing_validation() if "--restyle-existing" in sys.argv else run_cli()
 

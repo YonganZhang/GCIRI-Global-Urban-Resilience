@@ -1,0 +1,37 @@
+{
+  "stem": "edfig_hazard_development_city_size",
+  "source_table": "_pipelines/01_baseline_gciri/outputs/v29_full5862_cardona_detaut_20261112/analysis/full_gciri_with_meta.csv",
+  "source_rows": 5862,
+  "panels": 4,
+  "canvas_size_inches": [
+    7.6,
+    5.0
+  ],
+  "source_data": [
+    "edfig_hazard_quartiles_by_income.csv",
+    "edfig_hazard_deciles_by_income.csv",
+    "edfig_weakest_capacity_by_city_size.csv",
+    "edfig_gciri_by_income_and_city_size.csv"
+  ],
+  "formats": [
+    "png",
+    "pdf"
+  ],
+  "figure_status": "formal_candidate",
+  "epoch38_palette": {
+    "coral": "#C4646C",
+    "sage": "#598C78",
+    "purple": "#7C6896",
+    "slate": "#4C7A99",
+    "amber": "#C8883E"
+  },
+  "font": "Times New Roman",
+  "dpi": 300,
+  "read_only_source_sha256": {
+    "_figures/gciri_full5862_extended_hazard_development_20261112_210044/source_data/edfig_weakest_capacity_by_city_size.csv": "091db7c150de656f2fdad069ba5c571a323e7768eca3cf3929d9f30bd4931915",
+    "_figures/gciri_full5862_extended_hazard_development_20261112_210044/source_data/edfig_hazard_deciles_by_income.csv": "d759dedc5f780814344f14fcf2bc73d577de2cd2f45bdc097a4237bb4391534e",
+    "_figures/gciri_full5862_extended_hazard_development_20261112_210044/source_data/edfig_gciri_by_income_and_city_size.csv": "4d7e97a83ff9339f55a64c0abae4066178df91fd24d951cd1f478866cf5079f1",
+    "_figures/gciri_full5862_extended_hazard_development_20261112_210044/source_data/edfig_hazard_quartiles_by_income.csv": "b33cfbfb0c94f414ebddd63ae2626ef1f75ada543d1a47e05b3e99004580e338"
+  },
+  "country_label_geometry": {}
+}

@@ -9,9 +9,9 @@
   {
     "figure": 2,
     "source": "_figures/gciri_fpv_candidates_20261113/fig6_validation_fpv_v2.png",
-    "source_sha256": "4e2ce9a813de7fe262f06b729ef3b6fd7efbe1773c1eea07af897d11efe8b303",
-    "embedded_png_sha256": "4e2ce9a813de7fe262f06b729ef3b6fd7efbe1773c1eea07af897d11efe8b303",
-    "asset_png_sha256": "4e2ce9a813de7fe262f06b729ef3b6fd7efbe1773c1eea07af897d11efe8b303"
+    "source_sha256": "4e0ef938729333480eaeb440505351cf55a1b5bc40de0bfd487324b1f042a587",
+    "embedded_png_sha256": "4e0ef938729333480eaeb440505351cf55a1b5bc40de0bfd487324b1f042a587",
+    "asset_png_sha256": "4e0ef938729333480eaeb440505351cf55a1b5bc40de0bfd487324b1f042a587"
   },
   {
     "figure": 3,
@@ -30,9 +30,9 @@
   {
     "figure": 5,
     "source": "_figures/gciri_fpv_candidates_20261113/fig5_fpv_v2.png",
-    "source_sha256": "89ab77f4996440e0f1cdb517287dd07b2d0a4d659f3141bc2b8f7f3dcf337a0f",
-    "embedded_png_sha256": "89ab77f4996440e0f1cdb517287dd07b2d0a4d659f3141bc2b8f7f3dcf337a0f",
-    "asset_png_sha256": "89ab77f4996440e0f1cdb517287dd07b2d0a4d659f3141bc2b8f7f3dcf337a0f"
+    "source_sha256": "96d7de2097173a8a036a9e622df9da9fdafac488efee49364b8d51bdfadb38a4",
+    "embedded_png_sha256": "96d7de2097173a8a036a9e622df9da9fdafac488efee49364b8d51bdfadb38a4",
+    "asset_png_sha256": "96d7de2097173a8a036a9e622df9da9fdafac488efee49364b8d51bdfadb38a4"
   },
   {
     "figure": 6,
@@ -40,5 +40,54 @@
     "source_sha256": "b31a94d9c6d97519814424ea127ee2c9c93ed9d80f5890e569bec3829736d065",
     "embedded_png_sha256": "b31a94d9c6d97519814424ea127ee2c9c93ed9d80f5890e569bec3829736d065",
     "asset_png_sha256": "b31a94d9c6d97519814424ea127ee2c9c93ed9d80f5890e569bec3829736d065"
+  },
+  {
+    "figure": 7,
+    "source": "_figures/gciri_full5862_extended_hazard_development_20261112_210044/edfig_hazard_development_city_size.png",
+    "source_sha256": "c599f5a8598bc8bb46faa7ea79d977d22797f01d4f8a76e78bc3be4bea66a4c8",
+    "embedded_png_sha256": "c599f5a8598bc8bb46faa7ea79d977d22797f01d4f8a76e78bc3be4bea66a4c8",
+    "asset_png_sha256": "c599f5a8598bc8bb46faa7ea79d977d22797f01d4f8a76e78bc3be4bea66a4c8"
+  },
+  {
+    "figure": 8,
+    "source": "_figures/gciri_full5862_supplementary_v29_20261112_205438/figs1_country_mean_gciri_official_anchor.png",
+    "source_sha256": "f0be775771caa182a474004404cf046708134d1087fb13fbd9562874fd2cbefb",
+    "embedded_png_sha256": "f0be775771caa182a474004404cf046708134d1087fb13fbd9562874fd2cbefb",
+    "asset_png_sha256": "f0be775771caa182a474004404cf046708134d1087fb13fbd9562874fd2cbefb"
+  },
+  {
+    "figure": 9,
+    "source": "_figures/gciri_full5862_mode_validation_v29_20261112_211912/figs3_cluster_count_validation.png",
+    "source_sha256": "47e678d89e001bf72e1e6658eb621814a4b4bf63a1f3e1ce9d537981fb77873d",
+    "embedded_png_sha256": "47e678d89e001bf72e1e6658eb621814a4b4bf63a1f3e1ce9d537981fb77873d",
+    "asset_png_sha256": "47e678d89e001bf72e1e6658eb621814a4b4bf63a1f3e1ce9d537981fb77873d"
+  },
+  {
+    "figure": 10,
+    "source": "_figures/gciri_full5862_mode_validation_v29_20261112_211912/figs4_bootstrap_stability.png",
+    "source_sha256": "073434d503c370b26eca9bbc7cc1078de7d6c3441ba387af2804f6212975c0c2",
+    "embedded_png_sha256": "073434d503c370b26eca9bbc7cc1078de7d6c3441ba387af2804f6212975c0c2",
+    "asset_png_sha256": "073434d503c370b26eca9bbc7cc1078de7d6c3441ba387af2804f6212975c0c2"
+  },
+  {
+    "figure": 11,
+    "source": "_figures/gciri_full5862_supplementary_v29_20261112_205438/figs2_physical_risk_and_gciri.png",
+    "source_sha256": "886e18c06f301ca695954a06eb6783fb372335b4951b8bce624a48f9c68a5965",
+    "embedded_png_sha256": "886e18c06f301ca695954a06eb6783fb372335b4951b8bce624a48f9c68a5965",
+    "asset_png_sha256": "886e18c06f301ca695954a06eb6783fb372335b4951b8bce624a48f9c68a5965"
+  },
+  {
+    "figure": 12,
+    "source": "_figures/gciri_full5862_supplementary_v29_20261112_205438/figs5_capacity_intervention_distributions.png",
+    "source_sha256": "df1282b63a5b94b24951eac95d320df501ac5a8861d7ecdbfaa5085cc64fea72",
+    "embedded_png_sha256": "df1282b63a5b94b24951eac95d320df501ac5a8861d7ecdbfaa5085cc64fea72",
+    "asset_png_sha256": "df1282b63a5b94b24951eac95d320df501ac5a8861d7ecdbfaa5085cc64fea72"
+  },
+  {
+    "figure": 13,
+    "source": "_figures/gciri_full5862_supplementary_v29_20261112_205438/figs7_policy_pathway_landscape.png",
+    "source_sha256": "867f6655edaf3f8cab9846ce3f7287091a7ed40f8454c765d171f8a4a4a46ec2",
+    "embedded_png_sha256": "867f6655edaf3f8cab9846ce3f7287091a7ed40f8454c765d171f8a4a4a46ec2",
+    "asset_png_sha256": "867f6655edaf3f8cab9846ce3f7287091a7ed40f8454c765d171f8a4a4a46ec2"
   }
 ]

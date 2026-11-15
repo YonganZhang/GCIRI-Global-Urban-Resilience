@@ -1,0 +1,5 @@
+income_group,n,gciri_lowest_hazard_quartile,gciri_highest_hazard_quartile,difference,metric
+High income,821,3.6171546497258427,-5.340483790695716,8.957638440421558,GCIRI change from H adjustment
+Upper middle income,1979,8.600778682176665,-8.516986693606245,17.11776537578291,GCIRI change from H adjustment
+Lower middle income,2523,15.29620747658189,-1.2090336997945006,16.50524117637639,GCIRI change from H adjustment
+Low income,495,22.851044670834447,0.8471400369714626,22.003904633862984,GCIRI change from H adjustment

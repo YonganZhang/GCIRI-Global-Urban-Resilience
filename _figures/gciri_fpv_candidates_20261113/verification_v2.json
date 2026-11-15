@@ -1,0 +1,281 @@
+{
+  "ramp_candidates": [
+    {
+      "figure": 2,
+      "ramp": "rose_slate",
+      "png": "_figures/gciri_fpv_candidates_20261113/fig2_rose_slate.png",
+      "pdf": "_figures/gciri_fpv_candidates_20261113/fig2_rose_slate.pdf",
+      "png_sha256": "cd572fffe024c889b82da5145777b6ff652343bb7f1a1391784628ec7a25a502"
+    },
+    {
+      "figure": 3,
+      "ramp": "rose_slate",
+      "png": "_figures/gciri_fpv_candidates_20261113/fig3_rose_slate.png",
+      "pdf": "_figures/gciri_fpv_candidates_20261113/fig3_rose_slate.pdf",
+      "png_sha256": "dd51739ca1986aa96660e84fa43ae781483adb2ab2fd52f9fe2d6a8ab21e4462"
+    }
+  ],
+  "figure2_designs": [
+    {
+      "design": "A",
+      "png": "_figures/gciri_fpv_candidates_20261113/fig2_design_A.png",
+      "pdf": "_figures/gciri_fpv_candidates_20261113/fig2_design_A.pdf",
+      "sha256": "cd572fffe024c889b82da5145777b6ff652343bb7f1a1391784628ec7a25a502",
+      "audit": {
+        "bubble_legend_to_latitude_labels_mm": [
+          49.1125207253003,
+          34.28641282077023,
+          20.4660465691035,
+          6.645680317436757,
+          11.043937568598462,
+          23.999415202194044
+        ],
+        "bubble_legend_to_map_spine_mm": 9.166280880522569,
+        "colourbar_to_map_mm": 2.3000000000000003,
+        "map_aspect": 1.0,
+        "map_box_mm": [
+          12.500000000000002,
+          91.97244560335432,
+          146.5,
+          63.555108793291346
+        ],
+        "longitude_profile_height_mm": 10.5,
+        "latitude_matches_map_height": true,
+        "longitude_matches_map_width": true,
+        "candidate": "C",
+        "bottom_design": "A",
+        "bottom_panel_audit": {
+          "bottom_panel_axes": 6,
+          "vertical_dashed_lines": 0
+        },
+        "latitude_profile_width_mm": 11,
+        "map_to_lon_profile_gap_mm": 7.5
+      }
+    },
+    {
+      "design": "B",
+      "png": "_figures/gciri_fpv_candidates_20261113/fig2_design_B.png",
+      "pdf": "_figures/gciri_fpv_candidates_20261113/fig2_design_B.pdf",
+      "sha256": "74f4aec06c30722a95aa919b8abf517f11f38dbb9560b24946f1b8df6fce8810",
+      "audit": {
+        "bubble_legend_to_latitude_labels_mm": [
+          49.1125207253003,
+          34.28641282077023,
+          20.4660465691035,
+          6.645680317436757,
+          11.043937568598462,
+          23.999415202194044
+        ],
+        "bubble_legend_to_map_spine_mm": 9.166280880522569,
+        "colourbar_to_map_mm": 2.3000000000000003,
+        "map_aspect": 1.0,
+        "map_box_mm": [
+          12.500000000000002,
+          91.97244560335432,
+          146.5,
+          63.555108793291346
+        ],
+        "longitude_profile_height_mm": 10.5,
+        "latitude_matches_map_height": true,
+        "longitude_matches_map_width": true,
+        "candidate": "C",
+        "bottom_design": "B",
+        "bottom_panel_audit": {
+          "bottom_panel_axes": 4,
+          "vertical_dashed_lines": 0
+        },
+        "latitude_profile_width_mm": 11,
+        "map_to_lon_profile_gap_mm": 7.5
+      }
+    },
+    {
+      "design": "C",
+      "png": "_figures/gciri_fpv_candidates_20261113/fig2_design_C.png",
+      "pdf": "_figures/gciri_fpv_candidates_20261113/fig2_design_C.pdf",
+      "sha256": "26dcd32dc8247c4099ef5dee83cb5538a2935f82cea89ace0409f8c25969d96d",
+      "audit": {
+        "bubble_legend_to_latitude_labels_mm": [
+          49.1125207253003,
+          34.28641282077023,
+          20.4660465691035,
+          6.645680317436757,
+          11.043937568598462,
+          23.999415202194044
+        ],
+        "bubble_legend_to_map_spine_mm": 9.166280880522569,
+        "colourbar_to_map_mm": 2.3000000000000003,
+        "map_aspect": 1.0,
+        "map_box_mm": [
+          12.500000000000002,
+          91.97244560335432,
+          146.5,
+          63.555108793291346
+        ],
+        "longitude_profile_height_mm": 10.5,
+        "latitude_matches_map_height": true,
+        "longitude_matches_map_width": true,
+        "candidate": "C",
+        "bottom_design": "C",
+        "bottom_panel_audit": {
+          "bottom_panel_axes": 4,
+          "vertical_dashed_lines": 0
+        },
+        "latitude_profile_width_mm": 11,
+        "map_to_lon_profile_gap_mm": 7.5
+      }
+    }
+  ],
+  "status": "PASS",
+  "city_rows": 5862,
+  "panels": [
+    5,
+    4,
+    5,
+    4
+  ],
+  "palette": {
+    "blue": "#5882A6",
+    "teal": "#598C78",
+    "rose": "#C4646C",
+    "blush": "#E3B4B6",
+    "ice": "#A4BED1",
+    "plum": "#746296",
+    "ink": "#000000",
+    "slate": "#000000",
+    "land": "#F2F5F8",
+    "ocean": "#FFFFFF",
+    "north": "#4C7A99",
+    "south": "#C4646C"
+  },
+  "score_anchors": [
+    "#C4646C",
+    "#D88A88",
+    "#EBC2B8",
+    "#F5F2EC",
+    "#B8D4C8",
+    "#689B88",
+    "#5882A6",
+    "#4C7A99"
+  ],
+  "deficit_share_anchors": [
+    "#4C7A99",
+    "#5882A6",
+    "#689B88",
+    "#B8D4C8",
+    "#F5F2EC",
+    "#EBC2B8",
+    "#D88A88",
+    "#C4646C"
+  ],
+  "assets": [
+    {
+      "figure": 2,
+      "panels": 5,
+      "png": "_figures/gciri_fpv_candidates_20261113/fig2_fpv_v2.png",
+      "pdf": "_figures/gciri_fpv_candidates_20261113/fig2_fpv_v2.pdf",
+      "dimensions": [
+        2161,
+        2031
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "fonts": [
+        "DFKAVT+TimesNewRomanPSMT",
+        "DFKAVT+TimesNewRomanPS-BoldMT"
+      ],
+      "png_sha256": "cd572fffe024c889b82da5145777b6ff652343bb7f1a1391784628ec7a25a502",
+      "pdf_sha256": "eee7edf3cf96d414d12aa76220539dc88fddbff1caeac8c3546e4ded22b7e92d",
+      "local_visual_QA": "Final PNG inspected; no known clipping or label overlap."
+    },
+    {
+      "figure": 3,
+      "panels": 4,
+      "png": "_figures/gciri_fpv_candidates_20261113/fig3_fpv_v2.png",
+      "pdf": "_figures/gciri_fpv_candidates_20261113/fig3_fpv_v2.pdf",
+      "dimensions": [
+        2161,
+        2125
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "fonts": [
+        "DFKAVT+TimesNewRomanPSMT",
+        "DFKAVT+TimesNewRomanPS-BoldMT"
+      ],
+      "png_sha256": "dd51739ca1986aa96660e84fa43ae781483adb2ab2fd52f9fe2d6a8ab21e4462",
+      "pdf_sha256": "fa3ed30796cdf62ef3af5fb857c43628bde7cf618db5a28611087dcdd2a7da89",
+      "local_visual_QA": "Final PNG inspected; no known clipping or label overlap."
+    },
+    {
+      "figure": 4,
+      "panels": 5,
+      "png": "_figures/gciri_fpv_candidates_20261113/fig4_fpv_v2.png",
+      "pdf": "_figures/gciri_fpv_candidates_20261113/fig4_fpv_v2.pdf",
+      "dimensions": [
+        2161,
+        2303
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "fonts": [
+        "DFKAVT+TimesNewRomanPSMT",
+        "DFKAVT+TimesNewRomanPS-BoldMT"
+      ],
+      "png_sha256": "1f82be760243d904c963661d6df7853e77e322feebc544604b8274e8ec5894e2",
+      "pdf_sha256": "6f51eb6535d211db01ff0257b26d12afb97b6fa2d336183f7fa7d879bbaaac68",
+      "local_visual_QA": "Final PNG inspected; no known clipping or label overlap."
+    },
+    {
+      "figure": 5,
+      "panels": 4,
+      "png": "_figures/gciri_fpv_candidates_20261113/fig5_fpv_v2.png",
+      "pdf": "_figures/gciri_fpv_candidates_20261113/fig5_fpv_v2.pdf",
+      "dimensions": [
+        2161,
+        2267
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "fonts": [
+        "DFKAVT+TimesNewRomanPSMT",
+        "DFKAVT+TimesNewRomanPS-BoldMT"
+      ],
+      "png_sha256": "96d7de2097173a8a036a9e622df9da9fdafac488efee49364b8d51bdfadb38a4",
+      "pdf_sha256": "3c31f6e3a08827109c4efbdc022dae496ad59f121511201b559a17ac6d713c46",
+      "local_visual_QA": "Final PNG inspected; no known clipping or label overlap."
+    }
+  ],
+  "middle_income_drop": 27.69124836346441,
+  "megacity_absorptive_pct": 94.28571428571428,
+  "dominant_countries": 118,
+  "original_gaussian_profile_reproduced": true,
+  "formal_main_tex_manifest_unchanged": true,
+  "historical_formal_receipt_unchanged": true,
+  "approved_extended_data_style_updates": [
+    "_figures/gciri_full5862_extended_hazard_development_20261112_210044/edfig_hazard_development_city_size",
+    "_figures/gciri_full5862_mode_validation_v29_20261112_211912/figs3_cluster_count_validation",
+    "_figures/gciri_full5862_mode_validation_v29_20261112_211912/figs4_bootstrap_stability",
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/figs1_country_mean_gciri_official_anchor",
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/figs2_physical_risk_and_gciri",
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/figs5_capacity_intervention_distributions",
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/figs7_policy_pathway_landscape"
+  ],
+  "bilingual_prose": "Epoch38 authorized bilingual prose overhaul and13figure4table embedding; immutable scientific sources and unmodified mainfigures verified.",
+  "statistical_boundaries": [
+    "Figure2 top spatial profiles retain approved global kernel means/IQR and masked North/South trends. Design A lower panels show regional rainclouds and hemisphere KDEs with horizontal capsules and city-tier shares. Population-weighted means differ from city-weighted distributions.",
+    "Scale gradients show24of300bootstrap trajectories;95% percentile intervals remain in audit tables. No temporal/causal mechanism inferred.",
+    "Europe restorative-weakest48.6%,so55\u201380% is not asserted for all five regions.",
+    "91.54% is median city-label retention across81 threshold settings,not country-map confidence.",
+    "Ternary P5\u2192P3 andP2\u2192P1 links are hypothetical centroid links,not observed/predicted/optimal transitions."
+  ],
+  "paid_calls": 0,
+  "Gemini_visual_gate": "Epoch38 direct visual review tracked in _tmp/epoch38_visual_dispatch.json and review resolution; no claim of review by this offline verifier."
+}

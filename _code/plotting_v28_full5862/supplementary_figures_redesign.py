@@ -18,15 +18,14 @@ except ImportError:
 INK = sf.INK
 MUTED = sf.MUTED
 GRID = sf.GRID
-BLUE = sf.BLUE
-TEAL = sf.TEAL
-GOLD = sf.GOLD
-RED = sf.RED
-PURPLE = sf.PURPLE
+BLUE = "#4C7A99"
+TEAL = "#598C78"
+GOLD = "#C8883E"
+RED = "#C4646C"
+PURPLE = "#7C6896"
 LIGHT_BLUE = sf.LIGHT_BLUE
 SCORE_CMAP = LinearSegmentedColormap.from_list(
-    "gciri_score", ["#d73027", "#f46d43", "#fdae61", "#fee08b",
-                    "#d9ef8b", "#a6d96a", "#66bd63", "#1a9850"], N=256
+    "gciri_score", ["#C4646C", "#E2B9B5", "#F2F5F8", "#AACBB9", "#598C78", "#4C7A99"], N=256
 )
 DENSITY_CMAP = LinearSegmentedColormap.from_list(
     "gciri_density", ["#F4F8FA", LIGHT_BLUE, TEAL, BLUE], N=256
@@ -101,14 +100,16 @@ def _s2(data, output, plt):
     ax.legend(title="Assessed cities", frameon=False, fontsize=6.5, title_fontsize=6.5, loc="lower right", handletextpad=0.3, labelspacing=0.5)
     limits = [min(country["official_giri"].min(), country["gciri_mean"].min()) - 3, 103]
     ax.plot(limits, limits, color=MUTED, linestyle="--", linewidth=0.8)
-    for row in pd.concat([country.nsmallest(4, "residual"), country.nlargest(4, "residual")]).drop_duplicates("iso3").itertuples():
-        ax.annotate(row.iso3, (row.official_giri, row.gciri_mean), xytext=(3, 2), textcoords="offset points", fontsize=6.5, color=INK)
+    selected=pd.concat([country.nsmallest(4, "residual"),country.nlargest(4, "residual")]).drop_duplicates("iso3")
+    from epoch38_style import country_labels
+    ax.set_xlim(limits);ax.set_ylim(limits)
+    fig.subplots_adjust(left=0.14, right=0.96, top=0.95, bottom=0.14)
+    fig._epoch38_label_audit=country_labels(fig,ax,country,selected)
     rho = country[["official_giri", "gciri_mean"]].corr(method="spearman").iloc[0, 1]
     ax.text(0.03, 0.97, f"Spearman\u2019s \u03c1 = {rho:.2f}, n = {len(country)}", transform=ax.transAxes, ha="left", va="top", fontsize=7, color=INK)
     ax.set_xlim(limits); ax.set_ylim(limits)
     ax.set_xlabel("Official national GIRI"); ax.set_ylabel("Mean city GCIRI")
     ax.grid(color=GRID, linewidth=0.45, alpha=0.75)
-    fig.subplots_adjust(left=0.14, right=0.96, top=0.95, bottom=0.14)
     _save(fig, output, "figs1_country_mean_gciri_official_anchor", 1, [sf.FULL_GCIRI_REL, sf.COUNTRY_GIRI_REL], [source])
     plt.close(fig)
 
@@ -125,7 +126,7 @@ def _s5(data, output, plt):
     ax.plot(quantiles["risk_mid"], quantiles["gciri_median"], color=RED, linewidth=1.6)
     cbar = fig.colorbar(hb, ax=ax, orientation="vertical", pad=0.02, fraction=0.05)
     cbar.set_label("Cities per hexagon")
-    ax.set_xlabel("Physical risk"); ax.set_ylabel("GCIRI"); ax.set_xlim(-0.02, 1.02); ax.set_ylim(-2, 102)
+    ax.set_xlabel("Comparative risk baseline" if "v29_" in str(sf.FULL_GCIRI_REL) else "Physical risk"); ax.set_ylabel("GCIRI"); ax.set_xlim(-0.02, 1.02); ax.set_ylim(-2, 102)
     ax.grid(color=GRID, linewidth=0.4, alpha=0.6)
     fig.subplots_adjust(left=0.12, right=0.90, top=0.95, bottom=0.14)
     _save(fig, output, "figs2_physical_risk_and_gciri", 1, [sf.FULL_GCIRI_REL], [source_a, source_b])
@@ -171,8 +172,8 @@ def _s7(data, output, plt):
     ax.plot(x, ari, color=PURPLE, linewidth=2.0, marker="s", markersize=6.0,
             markerfacecolor=PURPLE, markeredgecolor="white", markeredgewidth=1.0,
             label="ARI vs rule patterns", zorder=3)
-    ax.plot(x, nmi, color=RED, linewidth=2.0, marker="^", markersize=6.5,
-            markerfacecolor=RED, markeredgecolor="white", markeredgewidth=1.0,
+    ax.plot(x, nmi, color=TEAL, linewidth=2.0, marker="^", markersize=6.5,
+            markerfacecolor=TEAL, markeredgecolor="white", markeredgewidth=1.0,
             label="NMI vs rule patterns", zorder=3)
     ax.axvline(6, color=MUTED, linestyle=(0, (3, 3)), linewidth=0.9, zorder=1)
     ax.set_xlabel("Number of clusters"); ax.set_ylabel("Diagnostic score (0–1)")
@@ -187,10 +188,10 @@ def _s7(data, output, plt):
     vals = [bootstrap["adjusted_rand_vs_full_k6"].dropna().to_numpy(), bootstrap["adjusted_rand_vs_rule_modes"].dropna().to_numpy(), bootstrap["normalized_mutual_info_vs_rule_modes"].dropna().to_numpy()]
     fig, ax = plt.subplots(figsize=(6.2, 4.35))
     y = np.array([2.0, 1.0, 0.0])
-    violin = ax.violinplot(vals, positions=y, vert=False, widths=0.58, showmeans=False, showmedians=True, showextrema=False)
-    for body, color in zip(violin["bodies"], [TEAL, GOLD, RED]): body.set_facecolor(color); body.set_edgecolor("white"); body.set_linewidth(0.8); body.set_alpha(0.72)
+    violin = ax.violinplot(vals, positions=y, vert=False, widths=0.58, showmeans=False, showmedians=False, showextrema=False)
+    for body, color in zip(violin["bodies"], [BLUE, PURPLE, TEAL]): body.set_facecolor(color); body.set_edgecolor("white"); body.set_linewidth(0.8); body.set_alpha(0.72)
     rng = np.random.default_rng(7)
-    for yi, values, color in zip(y, vals, [TEAL, GOLD, RED]):
+    for yi, values, color in zip(y, vals, [BLUE, PURPLE, TEAL]):
         jitter = rng.normal(yi, 0.035, size=len(values))
         ax.scatter(values, jitter, s=10, color=color, alpha=0.22, linewidth=0, zorder=2)
         q25, med, q75 = np.quantile(values, [0.25, 0.5, 0.75])
@@ -206,9 +207,9 @@ def _s7(data, output, plt):
 def _s8(data, output, plt):
     policy_city = data["policy_city"].copy()
     capacity_cols = {
-        "Absorptive": ("delta_absorptive_10pp_raw", GOLD),
+        "Absorptive": ("delta_absorptive_10pp_raw", RED),
         "Response": ("delta_response_10pp_raw", TEAL),
-        "Restorative": ("delta_restorative_10pp_raw", BLUE),
+        "Restorative": ("delta_restorative_10pp_raw", PURPLE),
     }
     intervention = policy_city[["city", "iso3", *[v[0] for v in capacity_cols.values()]]].copy()
     source_a = sf.save_source_data(output, "figs5_capacity_intervention_distributions.csv", intervention)
@@ -243,7 +244,7 @@ def _s8(data, output, plt):
     flagged = response[response["nonmonotonic_10pp"]]
     if not flagged.empty: ax.scatter(flagged["r_ph_city"], flagged["delta_restorative_10pp_raw"], s=14, facecolor="none", edgecolor=RED, linewidth=0.8, alpha=0.65)
     cbar = fig.colorbar(hb, ax=ax, pad=0.02, fraction=0.05); cbar.set_label("Cities per hexagon")
-    ax.axhline(0, color=MUTED, linewidth=0.9, linestyle=(0, (3, 3))); ax.set_xlabel("Physical risk"); ax.set_ylabel("Modelled GCIRI change (points)"); ax.set_xlim(-0.02, 1.02); sf.style_axis(ax); ax.grid(color=GRID, linewidth=0.45, alpha=0.6)
+    ax.axhline(0, color=MUTED, linewidth=0.9, linestyle=(0, (3, 3))); ax.set_xlabel("Comparative risk baseline" if "v29_" in str(sf.FULL_GCIRI_REL) else "Physical risk"); ax.set_ylabel("Modelled GCIRI change (points)"); ax.set_xlim(-0.02, 1.02); sf.style_axis(ax); ax.grid(color=GRID, linewidth=0.45, alpha=0.6)
     fig.subplots_adjust(left=0.14, right=0.88, top=0.96, bottom=0.15)
     _save(fig, output, "figs6_restorative_response_risk_gradient", 1, [sf.POLICY_CITY_REL], [source_b])
     plt.close(fig)
@@ -251,7 +252,7 @@ def _s8(data, output, plt):
     landscape = policy_city[["city", "iso3", "gciri", "capacity_headroom", "hazard_burden", "weakest_dimension", "total_modeled_headroom", "hazard_burden_share"]].dropna().copy()
     source_c = sf.save_source_data(output, "figs7_policy_pathway_landscape.csv", landscape)
     fig, ax = plt.subplots(figsize=(6.4, 4.55))
-    colors = {"absorptive": GOLD, "response": TEAL, "restorative": BLUE}
+    colors = {"absorptive": RED, "response": TEAL, "restorative": PURPLE}
     rng = np.random.default_rng(19)
     for label, color in colors.items():
         subset = landscape[landscape["weakest_dimension"].str.lower() == label]
@@ -293,4 +294,38 @@ def main() -> None:
     args = parser.parse_args(); output = render(args.output_dir); print(output.relative_to(sf.PROJECT_ROOT) if output.is_relative_to(sf.PROJECT_ROOT) else output)
 
 
-if __name__ == "__main__": main()
+
+def restyle_existing(output=None,cluster_only=False,targets=None):
+    from epoch38_style import setup,save,ROOT
+    setup();mpl,plt=sf.load_plotting_backend();setup()
+    out=Path(output) if output else ROOT/'_figures/gciri_full5862_supplementary_v29_20261112_205438'
+    sd=out/'source_data'
+    if cluster_only:
+        data={'cluster':pd.read_csv(sd/'figs7_cluster_validation.csv'),'bootstrap':pd.read_csv(sd/'figs7_bootstrap_cluster_stability.csv')}
+    else:
+        intervention=pd.read_csv(sd/'figs5_capacity_intervention_distributions.csv')
+        landscape=pd.read_csv(sd/'figs7_policy_pathway_landscape.csv')
+        response=pd.read_csv(sd/'figs6_restorative_response_risk_gradient.csv')
+        policy=landscape.merge(intervention,on=['city','iso3'],validate='one_to_one').merge(response[['city','r_ph_city']],on='city',validate='one_to_one')
+        data={'truth':pd.read_csv(sd/'figs5_city_physical_risk_gciri.csv'),'country':pd.read_csv(sd/'figs2_country_official_anchor.csv'),'policy_city':policy}
+    def readonly_source(output,filename,frame):
+        path=output/'source_data'/filename
+        expected=pd.read_csv(path);frame=frame.copy()
+        for col in frame.select_dtypes(include='category').columns:frame[col]=frame[col].astype(str)
+        pd.testing.assert_frame_equal(frame.reset_index(drop=True),expected,check_dtype=False,check_exact=False,rtol=1e-9,atol=1e-9)
+        return 'source_data/'+filename
+    original_source=sf.save_source_data;original_save=globals()['_save']
+    allowed={'figs3_cluster_count_validation','figs4_bootstrap_stability'} if cluster_only else {'figs1_country_mean_gciri_official_anchor','figs2_physical_risk_and_gciri','figs5_capacity_intervention_distributions','figs7_policy_pathway_landscape'}
+    if targets is not None:allowed.intersection_update(targets)
+    sf.save_source_data=readonly_source
+    globals()['_save']=lambda fig,output,stem,panels,sources,source_data:save(fig,output,stem,panels,source_data) if stem in allowed else None
+    try:
+        builders=[_s7] if cluster_only else [_s2,_s5,_s8]
+        if targets=={'figs1_country_mean_gciri_official_anchor'}:builders=[_s2]
+        for builder in builders:builder(data,out,plt)
+    finally:sf.save_source_data=original_source;globals()['_save']=original_save
+    return out
+
+if __name__ == '__main__':
+    import sys
+    restyle_existing() if '--restyle-existing' in sys.argv else main()

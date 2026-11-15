@@ -1,0 +1,39 @@
+{
+  "schema_version": "gciri-supplementary-figure/v1",
+  "stem": "figs7_policy_pathway_landscape",
+  "truth_source": "_pipelines/01_baseline_gciri/outputs/v29_full5862_cardona_detaut_20261112/analysis/full_gciri_with_meta.csv",
+  "source_rows": 5862,
+  "unique_city_keys": 5862,
+  "input_sources": [
+    "_paper/gciri_full5862_spine_20260704/policy_pathway_analysis_20261112_205227/city_policy_typology.csv"
+  ],
+  "panels": 1,
+  "source_data": [
+    "source_data/figs7_policy_pathway_landscape.csv"
+  ],
+  "formats": [
+    "png",
+    "pdf"
+  ],
+  "figure_status": "supplementary submission candidate",
+  "epoch38_palette": {
+    "coral": "#C4646C",
+    "sage": "#598C78",
+    "purple": "#7C6896",
+    "slate": "#4C7A99",
+    "amber": "#C8883E"
+  },
+  "font": "Times New Roman",
+  "dpi": 300,
+  "read_only_source_sha256": {
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/source_data/figs5_capacity_intervention_distributions.csv": "2efd7ad111e79b236a431d2e0d8add6db143269ae482bba4d98889decb29c8d7",
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/source_data/figs7_cluster_validation.csv": "4700af8672e4f4ff6866f6cdadecdacf676832adb74de806e701ad3e7e23270a",
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/source_data/figs5_risk_bin_quantiles.csv": "cb19fb33a6c4577e071278b4a9404b6301d862187a554893f0dcebde3d0b564f",
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/source_data/figs6_restorative_response_risk_gradient.csv": "19ac6eada8e267c8a10eb8759ebff9f0b5f2f8831fcdaf31203ecdc9353956c5",
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/source_data/figs7_bootstrap_cluster_stability.csv": "e6b9634d9ba1b72a9f658df7f093959cd68595048a8d380581b9a44d443159ea",
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/source_data/figs2_country_official_anchor.csv": "3fd6b9e2d40b1a30fb7e6a197c6cfe4bdebc1f78a1c58b60beae9b0e773116eb",
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/source_data/figs5_city_physical_risk_gciri.csv": "7a20fab1250702ebc7e066501e384674a42868b0b85bf026fe32e703dac7ff46",
+    "_figures/gciri_full5862_supplementary_v29_20261112_205438/source_data/figs7_policy_pathway_landscape.csv": "261a75329ff10a3f23b157743dfb4fa3bd05f99a8e8966b7636139c92ede7b35"
+  },
+  "country_label_geometry": {}
+}

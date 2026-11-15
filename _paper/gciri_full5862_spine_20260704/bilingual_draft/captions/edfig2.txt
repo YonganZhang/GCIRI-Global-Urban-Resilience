@@ -1,0 +1,3 @@
+灾害基线、发展层级与城市规模。a、b显示城市相对国家灾害强度调整产生的评分变化及其收入差异，属于模型内分解。c比较不同收入层级的规模均值，小样本用空心点表示。d显示各规模城市的最弱能力构成，揭示从小城市恢复短板到超大城市吸收短板的转变。
+
+Hazard baselines, development and city size. a,b, Score adjustments induced by city-to-national hazard ratios across income groups are model decompositions. c, Mean GCIRI by income and city size, with open symbols for groups containing fewer than ten cities. d, Lowest-capacity composition across population classes separates the small-city recovery bottleneck from megacity absorption deficits.

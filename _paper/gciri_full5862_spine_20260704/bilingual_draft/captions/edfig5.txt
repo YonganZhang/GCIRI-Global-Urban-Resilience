@@ -1,0 +1,3 @@
+六类结构的自助抽样稳定性。小提琴展示重复抽样聚类与全样本六类方案、以及规则模式的调整兰德指数和归一化互信息分布。散点保留各次重复，黑点与线表示中位数和四分位区间。结果衡量条件稳定性，不代表分类具有城市真实标签。
+
+Bootstrap stability of the six-cluster structure. Violin distributions compare repeated-sample clusters with the full-sample six-cluster solution and with rule-defined modes using adjusted Rand agreement and normalized mutual information. Dots retain individual replicates, while black markers and segments indicate medians and interquartile ranges. Stability is conditional on the available data and classification protocol.

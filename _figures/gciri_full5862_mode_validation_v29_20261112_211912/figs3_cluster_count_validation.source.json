@@ -1,0 +1,33 @@
+{
+  "schema_version": "gciri-supplementary-figure/v1",
+  "stem": "figs3_cluster_count_validation",
+  "truth_source": "_pipelines/01_baseline_gciri/outputs/v29_full5862_cardona_detaut_20261112/analysis/full_gciri_with_meta.csv",
+  "source_rows": 5862,
+  "unique_city_keys": 5862,
+  "input_sources": [
+    "_paper/gciri_full5862_spine_20260704/result4_mode_validation_20261112_211732/cluster_validation.csv"
+  ],
+  "panels": 1,
+  "source_data": [
+    "source_data/figs7_cluster_validation.csv"
+  ],
+  "formats": [
+    "png",
+    "pdf"
+  ],
+  "figure_status": "supplementary submission candidate",
+  "epoch38_palette": {
+    "coral": "#C4646C",
+    "sage": "#598C78",
+    "purple": "#7C6896",
+    "slate": "#4C7A99",
+    "amber": "#C8883E"
+  },
+  "font": "Times New Roman",
+  "dpi": 300,
+  "read_only_source_sha256": {
+    "_figures/gciri_full5862_mode_validation_v29_20261112_211912/source_data/figs7_cluster_validation.csv": "d5527e91f62f182e4bb9f8a59ea80b809f1e039ecfaf2770dc896dda2feec07d",
+    "_figures/gciri_full5862_mode_validation_v29_20261112_211912/source_data/figs7_bootstrap_cluster_stability.csv": "efdf01f793d853e6abf521b3bdc16397dbb29d254f5663decaa05e51f236a4d9"
+  },
+  "country_label_geometry": {}
+}

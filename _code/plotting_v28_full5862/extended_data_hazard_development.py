@@ -34,7 +34,7 @@ STRENGTHS = {"absorptive": "absorptive_strength", "response": "response_strength
 def load_city_table() -> pd.DataFrame:
     df, _ = formal._prepare_data()
     hev = pd.read_csv(PROJECT_ROOT / HEV_REL)[["city", "h_ratio"]]
-    df = df.merge(hev, on="city", how="left", validate="one_to_one")
+    df = df.drop(columns=["h_ratio"],errors="ignore").merge(hev, on="city", how="left", validate="one_to_one")
     if df["h_ratio"].isna().any() or len(df) != 5862:
         raise ValueError("Every city needs a local hazard ratio")
     df["size_class"] = pd.cut(df["pop_2025"], SIZE_BINS, right=False, labels=SIZE_LABELS)
@@ -77,6 +77,10 @@ def compute_weakest_by_size(df: pd.DataFrame) -> pd.DataFrame:
     lowest = df[list(STRENGTHS.values())].idxmin(axis=1).map({v: k for k, v in STRENGTHS.items()})
     table = pd.crosstab(df["size_class"], lowest, normalize="index").reindex(columns=list(STRENGTHS)) * 100
     table["n"] = df["size_class"].value_counts().reindex(table.index).to_numpy()
+    for name in STRENGTHS:
+        col=f'weakest_{name}_fraction'
+        if col in df:
+            table[f'fractional_{name}']=100*df.groupby('size_class',observed=True)[col].mean().reindex(table.index)
     return table.reset_index()
 
 
@@ -88,7 +92,15 @@ def main() -> None:
                          "svg.fonttype": "none", "pdf.fonttype": 42,
                          "axes.spines.top": False, "axes.spines.right": False})
     df = load_city_table()
-    quartiles, deciles, sizes = compute_hazard_quartiles(df), compute_hazard_deciles(df), compute_weakest_by_size(df)
+    # H is part of the model. Panels a/b therefore show the explicit score
+    # adjustment versus R_c=R_n, not an independently discovered hazard effect.
+    hazard_view=df.copy()
+    cardona='gciri_rn_only' in df
+    if cardona:
+        hazard_view['gciri']=df.gciri-df.gciri_rn_only
+    quartiles, deciles, sizes = compute_hazard_quartiles(hazard_view), compute_hazard_deciles(hazard_view), compute_weakest_by_size(df)
+    quartiles['metric']='GCIRI change from H adjustment' if cardona else 'GCIRI'
+    deciles['metric']=quartiles['metric'].iloc[0]
     by_size = compute_gciri_by_income_and_size(df)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     out = PROJECT_ROOT / "_figures" / f"gciri_full5862_extended_hazard_development_{stamp}"
@@ -124,8 +136,11 @@ def main() -> None:
     ax_a.set_yticks(range(len(quartiles)))
     ax_a.set_yticklabels([INCOME_SHORT[i] for i in quartiles.income_group], fontsize=7)
     ax_a.invert_yaxis()
-    ax_a.set_xlim(0, 100)
-    ax_a.set_xlabel("Mean GCIRI")
+    if cardona:
+        limits=quartiles[['gciri_lowest_hazard_quartile','gciri_highest_hazard_quartile']].to_numpy()
+        ax_a.set_xlim(float(limits.min())-4,float(limits.max())+4)
+    else:ax_a.set_xlim(0,100)
+    ax_a.set_xlabel("Mean index change from H adjustment" if cardona else "Mean GCIRI")
     ax_a.set_ylabel("Income group")
     ax_a.grid(True, axis="x", color="#E1E5E7", linewidth=0.4, alpha=0.8, zorder=0)
 
@@ -134,7 +149,8 @@ def main() -> None:
                  label="Weakest hazard quartile (Q1)")
     ax_a.scatter([], [], s=32, color="#55626B", edgecolor="#55626B", lw=0.5,
                  label="Strongest hazard quartile (Q4)")
-    ax_a.legend(loc="upper left", bbox_to_anchor=(0.01, 0.99), frameon=True,
+    ax_a.set_ylim(len(quartiles)-.5,-.65)
+    ax_a.legend(loc="lower left", bbox_to_anchor=(0.01, 1.03), frameon=True,
                 facecolor="white", edgecolor="none", framealpha=0.92,
                 fontsize=6.3, handletextpad=0.3, borderpad=0.2)
     panel_label(ax_a, "a")
@@ -156,11 +172,12 @@ def main() -> None:
     ax_b.set_xscale("log")
     ax_b.set_xticks([0.6, 0.8, 1.0, 1.5, 2.0])
     ax_b.set_xticklabels(["0.6", "0.8", "1.0", "1.5", "2.0"])
-    ax_b.set_xlim(0.62, 2.05)
+    ax_b.set_xlim(max(.001,float(deciles.median_local_hazard_ratio.min())*.85),float(deciles.median_local_hazard_ratio.max())*1.15)
     ax_b.minorticks_off()
-    ax_b.set_ylim(0, 100)
+    if cardona:ax_b.set_ylim(float(deciles.q25_gciri.min())-3,float(deciles.q75_gciri.max())+3)
+    else:ax_b.set_ylim(0,100)
     ax_b.set_xlabel("Local hazard ratio $H$ (city to national mean)")
-    ax_b.set_ylabel("Median GCIRI")
+    ax_b.set_ylabel("Index change from H adjustment" if cardona else "Median GCIRI")
     ax_b.grid(True, color="#E1E5E7", linewidth=0.4, alpha=0.8, zorder=0)
     ax_b.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False, title="Income group (b, c)",
                 title_fontsize=6.3, fontsize=6.3, ncol=4, columnspacing=0.8, handlelength=1.6, handletextpad=0.3)
@@ -199,7 +216,7 @@ def main() -> None:
     x_pos = np.arange(len(sizes))
     bar_width = 0.54
     bottom = np.zeros(len(sizes))
-    
+
     for dim in STRENGTHS:
         values = sizes[dim].to_numpy()
         color = formal.DIM_COLORS[dim]
@@ -235,5 +252,153 @@ def main() -> None:
             print(path)
 
 
+
+def restyle_existing(output=None):
+    from epoch38_style import setup,save,PALETTE
+    setup();mpl,plt=load_plotting_backend();setup()
+    out=Path(output) if output else PROJECT_ROOT/'_figures/gciri_full5862_extended_hazard_development_20261112_210044'
+    quartiles=pd.read_csv(out/'source_data/edfig_hazard_quartiles_by_income.csv')
+    deciles=pd.read_csv(out/'source_data/edfig_hazard_deciles_by_income.csv')
+    sizes=pd.read_csv(out/'source_data/edfig_weakest_capacity_by_city_size.csv')
+    by_size=pd.read_csv(out/'source_data/edfig_gciri_by_income_and_city_size.csv')
+    cardona=True
+    INCOME_COLORS.update(dict(zip(INCOME_ORDER,['#4C7A99','#598C78','#7C6896','#C4646C'])))
+    formal.DIM_COLORS.update({'absorptive':'#C4646C','response':'#598C78','restorative':'#7C6896'})
+    fig = plt.figure(figsize=(7.2, 5.0))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.05], hspace=0.38, wspace=0.34)
+
+    # =========================================================================
+    # Panel a: Local hazard quartiles (Mean GCIRI in weakest vs strongest)
+    # =========================================================================
+    ax_a = fig.add_subplot(gs[0, 0])
+    for y, row in enumerate(quartiles.itertuples()):
+        color = INCOME_COLORS[row.income_group]
+        # Connecting line
+        ax_a.plot([row.gciri_highest_hazard_quartile, row.gciri_lowest_hazard_quartile],
+                  [y, y], color="#9AA5AD", lw=1.5, zorder=1)
+        # Weakest hazard quartile (open circle)
+        ax_a.scatter(row.gciri_lowest_hazard_quartile, y, s=36, facecolor="white",
+                     edgecolor=color, lw=1.5, zorder=3)
+        # Strongest hazard quartile (filled circle)
+        ax_a.scatter(row.gciri_highest_hazard_quartile, y, s=36, color=color,
+                     edgecolor=color, lw=0.5, zorder=4)
+        # Numerical gap annotation centered above connector
+        x_mid = (row.gciri_highest_hazard_quartile + row.gciri_lowest_hazard_quartile) / 2
+        ax_a.text(x_mid, y - 0.22, f"Δ = {row.difference:.1f}", ha="center", va="bottom",
+                  fontsize=6.5, color="#2C343A")
+
+    ax_a.set_yticks(range(len(quartiles)))
+    ax_a.set_yticklabels([INCOME_SHORT[i] for i in quartiles.income_group], fontsize=7)
+    ax_a.invert_yaxis()
+    if cardona:
+        limits=quartiles[['gciri_lowest_hazard_quartile','gciri_highest_hazard_quartile']].to_numpy()
+        ax_a.set_xlim(float(limits.min())-4,float(limits.max())+4)
+    else:ax_a.set_xlim(0,100)
+    ax_a.set_xlabel("Mean index change from H adjustment" if cardona else "Mean GCIRI")
+    ax_a.set_ylabel("Income group")
+    ax_a.grid(True, axis="x", color="#E1E5E7", linewidth=0.4, alpha=0.8, zorder=0)
+
+    # Clean legend in open upper-left quadrant
+    ax_a.scatter([], [], s=32, facecolor="white", edgecolor="#55626B", lw=1.4,
+                 label="Weakest hazard quartile (Q1)")
+    ax_a.scatter([], [], s=32, color="#55626B", edgecolor="#55626B", lw=0.5,
+                 label="Strongest hazard quartile (Q4)")
+    ax_a.set_ylim(len(quartiles)-.5,-.65)
+    ax_a.legend(loc="lower left", bbox_to_anchor=(0.01, 1.03), frameon=True,
+                facecolor="white", edgecolor="none", framealpha=0.92,
+                fontsize=6.3, handletextpad=0.3, borderpad=0.2)
+    panel_label(ax_a, "a")
+
+    # =========================================================================
+    # Panel b: Local hazard deciles by income group
+    # =========================================================================
+    ax_b = fig.add_subplot(gs[0, 1])
+    markers = {"High income": "o", "Upper middle income": "s",
+               "Lower middle income": "^", "Low income": "v"}
+    for income in INCOME_ORDER:
+        cell = deciles[deciles.income_group == income]
+        color = INCOME_COLORS[income]
+        ax_b.fill_between(cell.median_local_hazard_ratio, cell.q25_gciri, cell.q75_gciri,
+                          color=color, alpha=0.14, lw=0, zorder=1)
+        ax_b.plot(cell.median_local_hazard_ratio, cell.median_gciri, color=color,
+                  lw=1.4, marker=markers[income], ms=3.2, zorder=2, label=INCOME_SHORT[income])
+
+    ax_b.set_xscale("log")
+    ax_b.set_xticks([0.6, 0.8, 1.0, 1.5, 2.0])
+    ax_b.set_xticklabels(["0.6", "0.8", "1.0", "1.5", "2.0"])
+    ax_b.set_xlim(max(.001,float(deciles.median_local_hazard_ratio.min())*.85),float(deciles.median_local_hazard_ratio.max())*1.15)
+    ax_b.minorticks_off()
+    if cardona:ax_b.set_ylim(float(deciles.q25_gciri.min())-3,float(deciles.q75_gciri.max())+3)
+    else:ax_b.set_ylim(0,100)
+    ax_b.set_xlabel("Local hazard ratio $H$ (city to national mean)")
+    ax_b.set_ylabel("Index change from H adjustment" if cardona else "Median GCIRI")
+    ax_b.grid(True, color="#E1E5E7", linewidth=0.4, alpha=0.8, zorder=0)
+    ax_b.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False, title="Income group (b, c)",
+                title_fontsize=6.3, fontsize=6.3, ncol=4, columnspacing=0.8, handlelength=1.6, handletextpad=0.3)
+    panel_label(ax_b, "b")
+
+    # =========================================================================
+    # Panel c: City size, development and capacity bottlenecks
+    # Left: Mean GCIRI by city-size class and income group
+    # Right: Weakest capacity composition by city-size class
+    # =========================================================================
+    gs_c = gs[1, :].subgridspec(1, 2, wspace=0.30)
+
+    # c1: GCIRI by city size & income group
+    ax_c1 = fig.add_subplot(gs_c[0, 0])
+    for income in INCOME_ORDER:
+        sub = by_size[by_size.income_group == income].reset_index(drop=True)
+        color = INCOME_COLORS[income]
+        ax_c1.plot(range(len(sub)), sub["mean_gciri"], color=color, lw=1.4, zorder=2)
+        for x, row in sub.iterrows():  # open symbols: fewer than ten cities
+            few = row["n"] < 10
+            ax_c1.scatter(x, row["mean_gciri"], marker=markers[income], s=18, zorder=3, linewidths=1.0,
+                          facecolor="white" if few else color, edgecolor=color)
+            if few:
+                ax_c1.text(x, row["mean_gciri"] + 3.0, f"n={int(row['n'])}", fontsize=5.6, color="#55626B", va="bottom", ha="center")
+
+    ax_c1.set_xticks(range(len(SIZE_LABELS)))
+    ax_c1.set_xticklabels(SIZE_LABELS, fontsize=7)
+    ax_c1.set_ylim(0, 100)
+    ax_c1.set_xlabel("City population (millions)")
+    ax_c1.set_ylabel("Mean GCIRI")
+    ax_c1.grid(True, color="#E1E5E7", linewidth=0.4, alpha=0.8, zorder=0)
+    panel_label(ax_c1, "c")
+
+    # c2: Weakest capacity by city size (vertical stacked bars)
+    ax_c2 = fig.add_subplot(gs_c[0, 1])
+    x_pos = np.arange(len(sizes))
+    bar_width = 0.54
+    bottom = np.zeros(len(sizes))
+
+    for dim in STRENGTHS:
+        values = sizes[dim].to_numpy()
+        color = formal.DIM_COLORS[dim]
+        label = formal.DIM_LABELS[dim]
+        ax_c2.bar(x_pos, values, bottom=bottom, width=bar_width, color=color,
+                  label=label, edgecolor="white", lw=0.5, zorder=2)
+        for i, (v, b) in enumerate(zip(values, bottom)):
+            if v >= 11:
+                ax_c2.text(x_pos[i], b + v / 2, f"{v:.0f}", ha="center", va="center",
+                           fontsize=6.2, color="white" if dim=="restorative" else "#000000", fontweight="normal", zorder=3)
+        bottom += values
+
+    # Sample sizes in x-tick labels
+    n_labels = [f"{lbl}\n(n={n:,})" for lbl, n in zip(sizes["size_class"], sizes["n"])]
+    ax_c2.set_xticks(x_pos)
+    ax_c2.set_xticklabels(n_labels, fontsize=6.8)
+    ax_c2.set_ylim(0, 100)
+    ax_c2.set_yticks([0, 20, 40, 60, 80, 100])
+    ax_c2.set_xlabel("City population (millions)")
+    ax_c2.set_ylabel("Cities by weakest capacity (%)")
+    ax_c2.grid(True, axis="y", color="#E1E5E7", linewidth=0.4, alpha=0.8, zorder=0)
+    ax_c2.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, frameon=False,
+                 fontsize=6.3, handlelength=1.0, columnspacing=0.8, handletextpad=0.3)
+    panel_label(ax_c2, "d")
+
+    save(fig,out,'edfig_hazard_development_city_size',4,[])
+    plt.close(fig)
+
 if __name__ == "__main__":
-    main()
+    import sys
+    restyle_existing() if '--restyle-existing' in sys.argv else main()

@@ -1,3 +1,3 @@
-收入差异揭示韧性赤字的集中位置。a展示城市档位、受评人口最多的18个多城国家及城市等权档位构成。b展示收入雨云与分位区间，阶梯表示27.7分描述性差距。c展示各收入组三项纯能力均值和四分位距，并列综合Mean GCIRI列79.9、58.6、30.9、22.6。d展示区域收入低分占比，斜线为无样本，边际条为人口加权比例。
+收入差异揭示韧性赤字的集中位置。a展示城市档位、受评人口最多的18个多城国家及城市等权档位构成。b展示收入雨云与分位区间，阶梯表示27.7分描述性差距。c展示各收入组三项纯能力均值和四分位距，并列综合GCIRI均值列79.9、58.6、30.9、22.6。d展示区域收入低分占比，斜线为无样本，边际条为人口加权比例。
 
 Income differences expose concentrated resilience deficits. a, City tiers and the 18 most populous multi-city countries, ranked by population-weighted GCIRI with city-weighted tier shares. b, Income-group rainclouds, means, medians, and quantile intervals, with a descriptive 27.7-point step. c, Three pure capacity means and their within-group interquartile ranges alongside the composite Mean GCIRI column of 79.9, 58.6, 30.9, and 22.6. d, City-weighted low-score incidence by region and income. Hatching marks absent observations, while marginal gauges show population-weighted incidence.
