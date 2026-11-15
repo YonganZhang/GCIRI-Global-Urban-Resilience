@@ -99,7 +99,6 @@
       23.029926965651043,
       23.029926965651043
     ],
-    "f_reference_or_spine_numeric_intersections": [],
     "c_all52labels_inside_tiles": true,
     "heatmap_text_exception": "Leader explicitly requests contrast-white numeric heatmap labels including the VIIRS NTL row, with bold labels in corrgram tiles. Axis and body text remain black regular Times New Roman.",
     "density_fill": "Positive-density48th\u2013100thpercentile cores only",
@@ -223,8 +222,26 @@
       "NTL_row": "Mean standardized country-demeaned log1p VIIRS within each fixed decile.",
       "interpretation": "Style only; no satellite raster added. Zero intensity means the country mean after logging and standardization; this is not a satellite raster."
     },
+    "highlighted_target_badge_occlusions": [],
     "all_text_bbox_overlap_pairs": [],
     "callout_count": 38,
+    "leader_route_fallbacks": [
+      {
+        "label": "Llama-4\n0.698 \u00b7 +2.7",
+        "hidden_intersections": 1
+      },
+      {
+        "label": "Qwen-FL\n0.688 \u00b7 -4.3",
+        "hidden_intersections": 1
+      },
+      {
+        "label": "GPT-5n\n0.677 \u00b7 +10.7",
+        "hidden_intersections": 1
+      }
+    ],
+    "leader_artist_zorder": 8,
+    "pill_text_zorder": 13,
+    "leader_visible_text_overpaint": false,
     "callout_placement": "deterministic nearest free grid position; pill rectangles avoid data marker extents and all earlier text",
     "minimum_font_pt": 5.0,
     "canvas_mm": [
