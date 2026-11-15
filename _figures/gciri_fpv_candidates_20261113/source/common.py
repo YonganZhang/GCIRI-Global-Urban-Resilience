@@ -18,27 +18,27 @@ from _code.plotting_v28_full5862 import development_mode_analysis as D
 from _code.plotting_v28_full5862._shared import apply_style,normalize_fonts,FULL_GCIRI_REL
 import fpv_style_reference as fpv
 apply_style(matplotlib)
-P={'blue':'#5882A6','teal':'#598C78','rose':'#C4646C','blush':'#E3B4B6','ice':'#A4BED1','plum':'#746296','ink':'#000000','slate':'#000000','land':'#F2F5F8','ocean':'#FFFFFF','north':'#4C7A99','south':'#B8525A'}
+P={'blue':'#5882A6','teal':'#598C78','rose':'#C4646C','blush':'#E3B4B6','ice':'#A4BED1','plum':'#746296','ink':'#000000','slate':'#000000','land':'#F2F5F8','ocean':'#FFFFFF','north':'#4C7A99','south':'#C4646C'}
 CAPS=['absorptive_strength','response_strength','restorative_strength']
 CNAME=['Absorption','Response','Restoration']
 CC=['#C4646C','#598C78','#746296']
 CC_EDGE=['#9E3B45','#3B735F','#5A4878']
-TIER_COLORS=['#C4646C','#746296','#5882A6']
-TIER_EDGES=['#9E3B45','#5A4878','#3F6485']
+TIER_COLORS=['#C4646C','#598C78','#4C7A99']
+TIER_EDGES=['#9E4750','#3B735F','#355973']
 CC_SOFT=['#F0D6D8','#D3E5DD','#DFD9EA']
-MC=['#4C7A99','#6A90B0','#598C78','#7C6896','#D0747B','#A43A48']
-MC_EDGE=['#355973','#4C708C','#3B735F','#5A4878','#9E3B45','#7A2430']
+MC=['#4C7A99','#6A90B0','#598C78','#7C6896','#B57E48','#C4646C']
+MC_EDGE=['#355973','#4C708C','#3B735F','#5A4878','#8A5B2C','#9E4750']
 REGIONS=['Europe','Oceania','Americas','East & Southeast Asia','Africa','South, Central & West Asia']
 RLABEL=['Europe','Oceania','Americas','E & SE Asia','Africa','S, C & W Asia']
 INCOMES=['High income','Upper middle income','Lower middle income','Low income']
-IC=['#4C7A99','#629078','#CC787D','#A43E4C']
+IC=['#4C7A99','#598C78','#746296','#C4646C']
 INCOME_COLORS=dict(zip(INCOMES,IC))
-REGION_COLORS=dict(zip(REGIONS,['#6A90B0','#4C7A99','#598C78','#7C6896','#A43A48','#D0747B']))
+REGION_COLORS=dict(zip(REGIONS,['#4C7A99','#6A90B0','#598C78','#746296','#B57E48','#C4646C']))
 import os
 RAMPS={'yellow':['#C83E4B','#E26A58','#F4AE5C','#FAD975','#F7F5EE','#A9D0EA','#4684B8','#1D5486'],'purple':['#C83E58','#DF6588','#C67CB8','#8F6BBF','#6B88CC','#3E78B0','#1D5486']}
 ORANGE_SCORE=['#C2364E','#DD5048','#EA7232','#F4963C','#F7EFE7','#7CB4DC','#3A78B0','#1B4F82']
-ROSE_SLATE_SCORE=['#A43A48','#B8525A','#D67E7D','#E8B8AE','#F6EFEA','#B8CFE0','#6A90B0','#4C7A99']
-HEAT_DEFICIT=['#4C7A99','#60789C','#786896','#9E6688','#C4646C','#B8525A','#9A3642']
+ROSE_SLATE_SCORE=['#C4646C','#D88A88','#EBC2B8','#F5F2EC','#B8D4C8','#689B88','#5882A6','#4C7A99']
+HEAT_DEFICIT=['#46718E','#417578','#477A65','#67794B','#966D3F','#AA6051','#B15B61']
 RAMPS['orange']=ORANGE_SCORE
 RAMPS['rose_slate']=ROSE_SLATE_SCORE
 RAMP_NAME=os.environ.get('FPV_RAMP','rose_slate');ANCHORS_SCORE=RAMPS[RAMP_NAME];ANCHORS_DEFICIT=ANCHORS_SCORE[::-1]
@@ -203,7 +203,7 @@ def add_zoom_system(fig,ax,c,kind):
  def draw(ia,spec,mag):
   local_inset_base(ia);lo,hi,la,ha=spec.box;q=c[c.lon.between(lo-1,hi+1)&c.lat.between(la-1,ha+1)];cities_map(ia,q,kind,True,mag)
   if kind in ['score','mode']:
-   ia.set_facecolor('white');labels={'ena':'E. N. America','eur':'W. Europe','ind':'Indo-Gangetic','chn':'East China','jpn':'Japan','lap':'La Plata'};ia.text(.03,.97,labels[spec.key],transform=ia.transAxes,va='top',fontsize=5.5,fontweight='bold',bbox={'fc':'white','ec':'none','alpha':.9,'pad':.5},zorder=8)
+   ia.set_facecolor('white');labels={'ena':'E. N. America','eur':'W. Europe','ind':'Indo-Gangetic','chn':'East China','jpn':'Japan','lap':'La Plata'};ia.text(.5 if spec.key=='chn' else .03,.97,labels[spec.key],transform=ia.transAxes,ha='center' if spec.key=='chn' else 'left',va='top',fontsize=5.0 if spec.key=='chn' else 5.5,fontweight='bold',bbox={'fc':'white','ec':'none','alpha':.9,'pad':.5},zorder=8)
  ax._pacific_keys={'ena','lap'}
  return draw_six_insets(fig,ax,inset_specs(),draw,tuple(fig.get_size_inches()*25.4))
 

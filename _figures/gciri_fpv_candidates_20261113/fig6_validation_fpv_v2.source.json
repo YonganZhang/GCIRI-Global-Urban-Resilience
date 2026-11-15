@@ -19,10 +19,10 @@
     "land": "#F2F5F8",
     "ocean": "#FFFFFF",
     "north": "#4C7A99",
-    "south": "#B8525A"
+    "south": "#C4646C"
   },
   "palette_interpolation": "Linear RGB with neutral pearl midpoint",
-  "caption": "Canonical six-archetype validation. Density fans and domestic spreads; country-demeaned nightlight-restorative OLS residual map,latitude profile,decile matrix andGDP; Spearman corrgram; joint-density regimes; split-violin convergence and50city archive differences; national-reference agreement,repeat differences andrelativeSouthern tilt. Residuals andcorridor are descriptive,not citytruth or causality.",
+  "caption": "Canonical six-archetype validation. Density fans and domestic spreads; country-demeaned observed VIIRS intensity map,decile matrix andGDP; Spearman corrgram; joint-density regimes; split-violin convergence and50city archive differences; national-reference agreement,repeat differences andrelativeSouthern tilt. Residuals andcorridor are descriptive,not citytruth or causality.",
   "formal_assets_modified": false,
   "map_audits": [
     {
@@ -80,10 +80,19 @@
         "five_point_zone": "Descriptive\u00b15point comparison corridor, not a validated statistical equivalence margin."
       }
     },
-    "latitude_profile_height_matches_map": true,
+    "latitude_profile_exported_not_drawn": true,
+    "map_callout_names": [
+      "Lagos",
+      "Mumbai",
+      "Shanghai",
+      "Singapore",
+      "S\u00e3o Paulo",
+      "Tokyo"
+    ],
+    "Singapore_callout": "Geographic locator only; SGP is excluded from the5819-city within-country sample.",
     "country_stats": "Unweighted country-citymean correlations; plotted national centroids are population-weighted and explicitly labeled.",
     "source_data": "Additive CSV tables retain prior canonical tables untouched.",
-    "c_min_white_text_contrast_ratio": 6.701429694455242,
+    "c_min_white_text_contrast_ratio": 5.409699985082532,
     "e_split_line_to_pill_clearance_px": [
       23.029926965651043,
       23.029926965651043,
@@ -94,15 +103,15 @@
     "c_all52labels_inside_tiles": true,
     "heatmap_text_exception": "Leader explicitly requests contrast-white numeric heatmap labels including the VIIRS NTL row, with bold labels in corrgram tiles. Axis and body text remain black regular Times New Roman.",
     "density_fill": "Positive-density48th\u2013100thpercentile cores only",
-    "map_land_wash": "Dark country tones encode mean observed log1p VIIRS intensity across161 assessed countries; glow halos use actual observed city intensity; cores retain the original OLS residual. This is a city-aggregate visualization, not a NASA Black Marble raster.",
+    "map_land_wash": "Dark country tones encode mean observed log1p VIIRS intensity across161 assessed countries; glow halos use actual observed city intensity; cores encode standardized country-demeaned logged VIIRS intensity. This is a city-aggregate visualization, not a NASA Black Marble raster.",
     "all6_panel_tags_present_unique_bold": true,
     "panel_tag_bbox_overlap_pairs": [],
-    "a_to_map_latitude_labels_min_clearance_mm": 9.041973209275161,
+    "a_to_map_latitude_labels_min_clearance_mm": 10.281973338021187,
     "map_latitude_label_count": 6,
     "decile_matrix_system_mm": [
-      73,
+      74,
       121,
-      62,
+      66,
       15
     ],
     "density_panel_right_mm": 59.00000000000001,
@@ -126,7 +135,7 @@
       "left_bottom_right_mm": 87.0,
       "right_scorecard_right_mm": 178.00000000000003,
       "right_card_right_mm": 178.0,
-      "map_profile_right_mm": 178.0,
+      "map_right_mm": 178.0,
       "d_marginal_right_mm": 178.0
     },
     "nightlight_identity": {
@@ -134,17 +143,20 @@
         1.8,
         9.0
       ],
-      "residual_core_palette": [
-        "#FF5E5B",
-        "#FFE885",
-        "#3AE8FF"
+      "intensity_core_palette": [
+        "#1B2B48",
+        "#3B5978",
+        "#8C5E2A",
+        "#E09426",
+        "#FFE169",
+        "#FFFDF2"
       ],
       "matrix_rows": 6,
       "NTL_row": "Mean standardized country-demeaned log1p VIIRS within each fixed decile.",
-      "interpretation": "Style only; no satellite raster added. Zero residual means fitted expectation in standardized space, not raw scores equality."
+      "interpretation": "Style only; no satellite raster added. Zero intensity means the country mean after logging and standardization; this is not a satellite raster."
     },
     "all_text_bbox_overlap_pairs": [],
-    "callout_count": 30,
+    "callout_count": 29,
     "callout_placement": "deterministic nearest free grid position; pill rectangles avoid data marker extents and all earlier text",
     "minimum_font_pt": 5.0,
     "canvas_mm": [
@@ -160,24 +172,24 @@
   "ramp": "rose_slate",
   "semantic_colormaps": {
     "score_0_to_100": [
-      "#A43A48",
-      "#B8525A",
-      "#D67E7D",
-      "#E8B8AE",
-      "#F6EFEA",
-      "#B8CFE0",
-      "#6A90B0",
+      "#C4646C",
+      "#D88A88",
+      "#EBC2B8",
+      "#F5F2EC",
+      "#B8D4C8",
+      "#689B88",
+      "#5882A6",
       "#4C7A99"
     ],
     "deficit_share_0_to_100": [
       "#4C7A99",
-      "#6A90B0",
-      "#B8CFE0",
-      "#F6EFEA",
-      "#E8B8AE",
-      "#D67E7D",
-      "#B8525A",
-      "#A43A48"
+      "#5882A6",
+      "#689B88",
+      "#B8D4C8",
+      "#F5F2EC",
+      "#EBC2B8",
+      "#D88A88",
+      "#C4646C"
     ]
   }
 }

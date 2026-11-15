@@ -1,0 +1,97 @@
+{
+  "candidate_id": "fig3_rose_slate",
+  "revision": 4,
+  "status": "candidate_not_promoted",
+  "rows": 5862,
+  "truth_source": "_pipelines/01_baseline_gciri/outputs/v29_full5862_cardona_detaut_20261112/analysis/full_gciri_with_meta.csv",
+  "truth_sha256": "f449f7f39904e1288a0fb2dbac3eb1b65fcc3dccd52ae68f358e08d7a2810d5a",
+  "script": "source/render_fig3.py",
+  "dpi": 300,
+  "palette": {
+    "blue": "#5882A6",
+    "teal": "#598C78",
+    "rose": "#C4646C",
+    "blush": "#E3B4B6",
+    "ice": "#A4BED1",
+    "plum": "#746296",
+    "ink": "#000000",
+    "slate": "#000000",
+    "land": "#F2F5F8",
+    "ocean": "#FFFFFF",
+    "north": "#4C7A99",
+    "south": "#B8525A"
+  },
+  "palette_interpolation": "Linear RGB with neutral pearl midpoint",
+  "caption": "Income and geographic differences in assessed resilience. Country fills are population-weighted sampled-city GCIRI. Number badges/table rank the18 most populous multi-city countries by population-weighted GCIRI; mini-bars give equally weighted domestic city-tier shares. Income half-violin rainclouds show means,medians,IQRs and10\u201390%whiskers;step bridges are descriptive mean differences,including27.7points. Pure-capacity triads show independent unmixed indicator means,with independent capacity IQRs. Vertical glyph offsets are for legibility only. Heatmap cells give city-weighted low-score percent only; counts and population shares remain in source tables; top/right margins are population-weighted low-score shares. No causal development threshold is identified.",
+  "formal_assets_modified": false,
+  "map_audits": [
+    {
+      "projection": "Robinson",
+      "extent_degrees": [
+        -180.0,
+        180.0,
+        -60.0,
+        85.0
+      ],
+      "longitude_labels": [
+        "120\u00b0W",
+        "60\u00b0W",
+        "0\u00b0",
+        "60\u00b0E",
+        "120\u00b0E"
+      ],
+      "latitude_labels": [
+        "60\u00b0S",
+        "30\u00b0S",
+        "0\u00b0",
+        "30\u00b0N",
+        "60\u00b0N",
+        "80\u00b0N"
+      ],
+      "no_data_removal": "View extent only; plot datasets unchanged."
+    }
+  ],
+  "geometry_audit": {
+    "heatmap": {
+      "empty_hatched_cells": 5,
+      "populated_white_labels": 19,
+      "empty_cells_have_no_text": true
+    },
+    "mean_column_to_region_labels_mm": 11.27744444444445,
+    "mean_column_right_mm": 76,
+    "capacity_numeric_columns_mm": [
+      58.5,
+      64,
+      69.5,
+      76
+    ],
+    "map_aspect": 1.0,
+    "map_table_top_bottom_aligned": true
+  },
+  "layout_units": "millimetres",
+  "panel_count": 4,
+  "inset_reports": [],
+  "ramp": "rose_slate",
+  "semantic_colormaps": {
+    "score_0_to_100": [
+      "#A43A48",
+      "#B8525A",
+      "#D67E7D",
+      "#E8B8AE",
+      "#F6EFEA",
+      "#B8CFE0",
+      "#6A90B0",
+      "#4C7A99"
+    ],
+    "deficit_share_0_to_100": [
+      "#4C7A99",
+      "#6A90B0",
+      "#B8CFE0",
+      "#F6EFEA",
+      "#E8B8AE",
+      "#D67E7D",
+      "#B8525A",
+      "#A43A48"
+    ]
+  }
+}

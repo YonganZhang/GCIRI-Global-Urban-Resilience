@@ -1,0 +1,44 @@
+[
+  {
+    "figure": 1,
+    "source": "_figures/gciri_fpv_candidates_20261113/fig2_fpv_v2.png",
+    "source_sha256": "cd572fffe024c889b82da5145777b6ff652343bb7f1a1391784628ec7a25a502",
+    "embedded_png_sha256": "cd572fffe024c889b82da5145777b6ff652343bb7f1a1391784628ec7a25a502",
+    "asset_png_sha256": "cd572fffe024c889b82da5145777b6ff652343bb7f1a1391784628ec7a25a502"
+  },
+  {
+    "figure": 2,
+    "source": "_figures/gciri_fpv_candidates_20261113/fig6_validation_fpv_v2.png",
+    "source_sha256": "a5a00b0af949ea59285bb9f1937a673887411dd992cddc21ab549da82f6473c7",
+    "embedded_png_sha256": "a5a00b0af949ea59285bb9f1937a673887411dd992cddc21ab549da82f6473c7",
+    "asset_png_sha256": "a5a00b0af949ea59285bb9f1937a673887411dd992cddc21ab549da82f6473c7"
+  },
+  {
+    "figure": 3,
+    "source": "_figures/gciri_fpv_candidates_20261113/fig3_fpv_v2.png",
+    "source_sha256": "dd51739ca1986aa96660e84fa43ae781483adb2ab2fd52f9fe2d6a8ab21e4462",
+    "embedded_png_sha256": "dd51739ca1986aa96660e84fa43ae781483adb2ab2fd52f9fe2d6a8ab21e4462",
+    "asset_png_sha256": "dd51739ca1986aa96660e84fa43ae781483adb2ab2fd52f9fe2d6a8ab21e4462"
+  },
+  {
+    "figure": 4,
+    "source": "_figures/gciri_fpv_candidates_20261113/fig4_fpv_v2.png",
+    "source_sha256": "1f82be760243d904c963661d6df7853e77e322feebc544604b8274e8ec5894e2",
+    "embedded_png_sha256": "1f82be760243d904c963661d6df7853e77e322feebc544604b8274e8ec5894e2",
+    "asset_png_sha256": "1f82be760243d904c963661d6df7853e77e322feebc544604b8274e8ec5894e2"
+  },
+  {
+    "figure": 5,
+    "source": "_figures/gciri_fpv_candidates_20261113/fig5_fpv_v2.png",
+    "source_sha256": "89ab77f4996440e0f1cdb517287dd07b2d0a4d659f3141bc2b8f7f3dcf337a0f",
+    "embedded_png_sha256": "89ab77f4996440e0f1cdb517287dd07b2d0a4d659f3141bc2b8f7f3dcf337a0f",
+    "asset_png_sha256": "89ab77f4996440e0f1cdb517287dd07b2d0a4d659f3141bc2b8f7f3dcf337a0f"
+  },
+  {
+    "figure": 6,
+    "source": "_paper/gciri_full5862_spine_20260704/figure1_author_revised_20261017/fig1_method_architecture_claude_consul.png",
+    "source_sha256": "b31a94d9c6d97519814424ea127ee2c9c93ed9d80f5890e569bec3829736d065",
+    "embedded_png_sha256": "b31a94d9c6d97519814424ea127ee2c9c93ed9d80f5890e569bec3829736d065",
+    "asset_png_sha256": "b31a94d9c6d97519814424ea127ee2c9c93ed9d80f5890e569bec3829736d065"
+  }
+]

@@ -1,0 +1,961 @@
+{
+  "candidate_id": "fig2_design_A",
+  "revision": 4,
+  "status": "candidate_not_promoted",
+  "rows": 5862,
+  "truth_source": "_pipelines/01_baseline_gciri/outputs/v29_full5862_cardona_detaut_20261112/analysis/full_gciri_with_meta.csv",
+  "truth_sha256": "f449f7f39904e1288a0fb2dbac3eb1b65fcc3dccd52ae68f358e08d7a2810d5a",
+  "script": "source/render_fig2.py",
+  "dpi": 300,
+  "palette": {
+    "blue": "#5882A6",
+    "teal": "#598C78",
+    "rose": "#C4646C",
+    "blush": "#E3B4B6",
+    "ice": "#A4BED1",
+    "plum": "#746296",
+    "ink": "#000000",
+    "slate": "#000000",
+    "land": "#F2F5F8",
+    "ocean": "#FFFFFF",
+    "north": "#4C7A99",
+    "south": "#B8525A"
+  },
+  "palette_interpolation": "Linear RGB with neutral pearl midpoint",
+  "caption": "Global assessed-city geography; invariant natural Robinson map and kernel-weighted global/North/South profiles. Lower panels compare regional distributions and hemisphere distributions. Design A. Quantiles describe observed city-score distributions; mean dots are population weighted, tier shares are city weighted. No vertical dashed reference lines in lower panels. Source tables retain all5862cities and unchanged statistics.",
+  "formal_assets_modified": false,
+  "map_audits": [
+    {
+      "projection": "Robinson",
+      "extent_degrees": [
+        -180.0,
+        180.0,
+        -60.0,
+        85.0
+      ],
+      "longitude_labels": [
+        "120\u00b0W",
+        "60\u00b0W",
+        "0\u00b0",
+        "60\u00b0E",
+        "120\u00b0E"
+      ],
+      "latitude_labels": [
+        "60\u00b0S",
+        "30\u00b0S",
+        "0\u00b0",
+        "30\u00b0N",
+        "60\u00b0N",
+        "80\u00b0N"
+      ],
+      "no_data_removal": "View extent only; plot datasets unchanged."
+    }
+  ],
+  "geometry_audit": {
+    "bubble_legend_to_latitude_labels_mm": [
+      49.1125207253003,
+      34.28641282077023,
+      20.4660465691035,
+      6.645680317436757,
+      11.043937568598462,
+      23.999415202194044
+    ],
+    "bubble_legend_to_map_spine_mm": 9.166280880522569,
+    "colourbar_to_map_mm": 2.3000000000000003,
+    "map_aspect": 1.0,
+    "map_box_mm": [
+      12.500000000000002,
+      91.97244560335432,
+      146.5,
+      63.555108793291346
+    ],
+    "longitude_profile_height_mm": 10.5,
+    "latitude_matches_map_height": true,
+    "longitude_matches_map_width": true,
+    "candidate": "C",
+    "bottom_design": "A",
+    "bottom_panel_audit": {
+      "bottom_panel_axes": 6,
+      "vertical_dashed_lines": 0
+    },
+    "latitude_profile_width_mm": 11,
+    "map_to_lon_profile_gap_mm": 7.5
+  },
+  "layout_units": "millimetres",
+  "panel_count": 5,
+  "inset_reports": [
+    {
+      "order": [
+        "eur",
+        "chn",
+        "lap",
+        "ena",
+        "ind",
+        "jpn"
+      ],
+      "total_score": -11.595997320640656,
+      "insets": [
+        {
+          "region": "Eastern North America",
+          "key": "ena",
+          "lonlat_box": [
+            -90,
+            -70,
+            35,
+            46
+          ],
+          "box_variant": 0,
+          "dash_colour": "#3E4C59",
+          "inset_mm_x_y_w_h": [
+            23.51,
+            120.24,
+            17.71,
+            12.81
+          ],
+          "source_bbox_mm": [
+            51.26,
+            135.42,
+            60.41,
+            140.45
+          ],
+          "magnification": 2.37,
+          "gap_distance_mm": 10.31,
+          "centre_distance_mm": 26.04,
+          "side": "left",
+          "connector": "one",
+          "connector_data_crossing_mm": 6.62,
+          "data_cells_under_inset": 0,
+          "blocked_cells_under_inset": 0
+        },
+        {
+          "region": "Western Europe",
+          "key": "eur",
+          "lonlat_box": [
+            -2,
+            17,
+            44,
+            54
+          ],
+          "box_variant": 0,
+          "dash_colour": "#4C7A99",
+          "inset_mm_x_y_w_h": [
+            66.51,
+            135.24,
+            14.76,
+            11.86
+          ],
+          "source_bbox_mm": [
+            85.07,
+            139.54,
+            92.05,
+            144.01
+          ],
+          "magnification": 2.18,
+          "gap_distance_mm": 3.81,
+          "centre_distance_mm": 14.69,
+          "side": "left",
+          "connector": "one",
+          "connector_data_crossing_mm": 0.92,
+          "data_cells_under_inset": 0,
+          "blocked_cells_under_inset": 0
+        },
+        {
+          "region": "Indo-Gangetic Plain",
+          "key": "ind",
+          "lonlat_box": [
+            72,
+            89,
+            18,
+            30
+          ],
+          "box_variant": 0,
+          "dash_colour": "#B8525A",
+          "inset_mm_x_y_w_h": [
+            109.76,
+            108.49,
+            15.22,
+            11.73
+          ],
+          "source_bbox_mm": [
+            113.95,
+            127.59,
+            121.52,
+            133.12
+          ],
+          "magnification": 2.26,
+          "gap_distance_mm": 7.36,
+          "centre_distance_mm": 16.0,
+          "side": "below",
+          "connector": "two",
+          "connector_data_crossing_mm": 0.6,
+          "data_cells_under_inset": 0,
+          "blocked_cells_under_inset": 0
+        },
+        {
+          "region": "Yangtze & East China",
+          "key": "chn",
+          "lonlat_box": [
+            113,
+            123,
+            22,
+            35
+          ],
+          "box_variant": 0,
+          "dash_colour": "#746296",
+          "inset_mm_x_y_w_h": [
+            137.76,
+            121.24,
+            7.6,
+            11.23
+          ],
+          "source_bbox_mm": [
+            129.18,
+            129.43,
+            134.83,
+            135.42
+          ],
+          "magnification": 1.94,
+          "gap_distance_mm": 2.93,
+          "centre_distance_mm": 11.06,
+          "side": "right",
+          "connector": "two",
+          "connector_data_crossing_mm": 2.12,
+          "data_cells_under_inset": 0,
+          "blocked_cells_under_inset": 0
+        },
+        {
+          "region": "Japan",
+          "key": "jpn",
+          "lonlat_box": [
+            130,
+            142,
+            31,
+            40
+          ],
+          "box_variant": 0,
+          "dash_colour": "#598C78",
+          "inset_mm_x_y_w_h": [
+            141.51,
+            133.24,
+            7.91,
+            7.27
+          ],
+          "source_bbox_mm": [
+            134.59,
+            133.58,
+            141.14,
+            137.72
+          ],
+          "magnification": 1.72,
+          "gap_distance_mm": 0.37,
+          "centre_distance_mm": 7.7,
+          "side": "right",
+          "connector": "two",
+          "connector_data_crossing_mm": 0.1,
+          "data_cells_under_inset": 0,
+          "blocked_cells_under_inset": 0
+        },
+        {
+          "region": "La Plata Basin",
+          "key": "lap",
+          "lonlat_box": [
+            -65,
+            -45,
+            -38,
+            -22
+          ],
+          "box_variant": 0,
+          "dash_colour": "#9E3B45",
+          "inset_mm_x_y_w_h": [
+            33.01,
+            92.99,
+            21.11,
+            19.51
+          ],
+          "source_bbox_mm": [
+            59.9,
+            101.79,
+            68.75,
+            109.16
+          ],
+          "magnification": 2.7,
+          "gap_distance_mm": 5.78,
+          "centre_distance_mm": 20.94,
+          "side": "left",
+          "connector": "two",
+          "connector_data_crossing_mm": 0.81,
+          "data_cells_under_inset": 0,
+          "blocked_cells_under_inset": 0
+        }
+      ],
+      "dropped": [],
+      "crossing_check": {
+        "checks": 210,
+        "violations": 0
+      },
+      "near_limit_mm": 35.18,
+      "dash_lines": {
+        "segments": 58,
+        "linewidth_pt": [
+          0.7
+        ],
+        "all_dashed": true,
+        "on_pt_range": [
+          0.539,
+          2.707
+        ],
+        "nominal_on_off_pt": [
+          2.4,
+          1.5
+        ],
+        "shortest_segment_pt": 1.42,
+        "rule": "each side / connector rescaled to start and end on a dash; one width for boxes, frames and connectors",
+        "segments_detail": [
+          {
+            "region": "Eastern North America",
+            "kind": "source box",
+            "length_pt": 21.76,
+            "dashes": 6,
+            "on_pt": 2.385,
+            "off_pt": 1.491,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Eastern North America",
+            "kind": "source box",
+            "length_pt": 14.86,
+            "dashes": 4,
+            "on_pt": 2.53,
+            "off_pt": 1.581,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Eastern North America",
+            "kind": "source box",
+            "length_pt": 20.57,
+            "dashes": 6,
+            "on_pt": 2.254,
+            "off_pt": 1.409,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Eastern North America",
+            "kind": "source box",
+            "length_pt": 15.25,
+            "dashes": 4,
+            "on_pt": 2.595,
+            "off_pt": 1.622,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Eastern North America",
+            "kind": "inset frame",
+            "length_pt": 50.21,
+            "dashes": 13,
+            "on_pt": 2.449,
+            "off_pt": 1.531,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Eastern North America",
+            "kind": "inset frame",
+            "length_pt": 36.32,
+            "dashes": 10,
+            "on_pt": 2.324,
+            "off_pt": 1.453,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Eastern North America",
+            "kind": "inset frame",
+            "length_pt": 50.21,
+            "dashes": 13,
+            "on_pt": 2.449,
+            "off_pt": 1.531,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Eastern North America",
+            "kind": "inset frame",
+            "length_pt": 36.32,
+            "dashes": 10,
+            "on_pt": 2.324,
+            "off_pt": 1.453,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Eastern North America",
+            "kind": "connector",
+            "length_pt": 44.64,
+            "dashes": 12,
+            "on_pt": 2.365,
+            "off_pt": 1.478,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Western Europe",
+            "kind": "source box",
+            "length_pt": 19.77,
+            "dashes": 5,
+            "on_pt": 2.636,
+            "off_pt": 1.648,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Western Europe",
+            "kind": "source box",
+            "length_pt": 12.72,
+            "dashes": 4,
+            "on_pt": 2.166,
+            "off_pt": 1.353,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Western Europe",
+            "kind": "source box",
+            "length_pt": 18.46,
+            "dashes": 5,
+            "on_pt": 2.462,
+            "off_pt": 1.539,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Western Europe",
+            "kind": "source box",
+            "length_pt": 12.67,
+            "dashes": 4,
+            "on_pt": 2.156,
+            "off_pt": 1.348,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Western Europe",
+            "kind": "inset frame",
+            "length_pt": 41.83,
+            "dashes": 11,
+            "on_pt": 2.425,
+            "off_pt": 1.515,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Western Europe",
+            "kind": "inset frame",
+            "length_pt": 33.61,
+            "dashes": 9,
+            "on_pt": 2.401,
+            "off_pt": 1.501,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Western Europe",
+            "kind": "inset frame",
+            "length_pt": 41.83,
+            "dashes": 11,
+            "on_pt": 2.425,
+            "off_pt": 1.515,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Western Europe",
+            "kind": "inset frame",
+            "length_pt": 33.61,
+            "dashes": 9,
+            "on_pt": 2.401,
+            "off_pt": 1.501,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Western Europe",
+            "kind": "connector",
+            "length_pt": 11.0,
+            "dashes": 3,
+            "on_pt": 2.588,
+            "off_pt": 1.617,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Indo-Gangetic Plain",
+            "kind": "source box",
+            "length_pt": 19.34,
+            "dashes": 5,
+            "on_pt": 2.578,
+            "off_pt": 1.612,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Indo-Gangetic Plain",
+            "kind": "source box",
+            "length_pt": 15.9,
+            "dashes": 4,
+            "on_pt": 2.707,
+            "off_pt": 1.692,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Indo-Gangetic Plain",
+            "kind": "source box",
+            "length_pt": 18.84,
+            "dashes": 5,
+            "on_pt": 2.512,
+            "off_pt": 1.57,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Indo-Gangetic Plain",
+            "kind": "source box",
+            "length_pt": 15.82,
+            "dashes": 4,
+            "on_pt": 2.693,
+            "off_pt": 1.683,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Indo-Gangetic Plain",
+            "kind": "inset frame",
+            "length_pt": 43.16,
+            "dashes": 11,
+            "on_pt": 2.502,
+            "off_pt": 1.564,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Indo-Gangetic Plain",
+            "kind": "inset frame",
+            "length_pt": 33.25,
+            "dashes": 9,
+            "on_pt": 2.375,
+            "off_pt": 1.484,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Indo-Gangetic Plain",
+            "kind": "inset frame",
+            "length_pt": 43.16,
+            "dashes": 11,
+            "on_pt": 2.502,
+            "off_pt": 1.564,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Indo-Gangetic Plain",
+            "kind": "inset frame",
+            "length_pt": 33.25,
+            "dashes": 9,
+            "on_pt": 2.375,
+            "off_pt": 1.484,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Indo-Gangetic Plain",
+            "kind": "connector",
+            "length_pt": 25.14,
+            "dashes": 7,
+            "on_pt": 2.339,
+            "off_pt": 1.462,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Indo-Gangetic Plain",
+            "kind": "connector",
+            "length_pt": 23.06,
+            "dashes": 6,
+            "on_pt": 2.528,
+            "off_pt": 1.58,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Yangtze & East China",
+            "kind": "source box",
+            "length_pt": 11.3,
+            "dashes": 3,
+            "on_pt": 2.658,
+            "off_pt": 1.661,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Yangtze & East China",
+            "kind": "source box",
+            "length_pt": 17.77,
+            "dashes": 5,
+            "on_pt": 2.37,
+            "off_pt": 1.481,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Yangtze & East China",
+            "kind": "source box",
+            "length_pt": 10.88,
+            "dashes": 3,
+            "on_pt": 2.56,
+            "off_pt": 1.6,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Yangtze & East China",
+            "kind": "source box",
+            "length_pt": 17.65,
+            "dashes": 5,
+            "on_pt": 2.354,
+            "off_pt": 1.471,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Yangtze & East China",
+            "kind": "inset frame",
+            "length_pt": 21.55,
+            "dashes": 6,
+            "on_pt": 2.362,
+            "off_pt": 1.476,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Yangtze & East China",
+            "kind": "inset frame",
+            "length_pt": 31.83,
+            "dashes": 9,
+            "on_pt": 2.273,
+            "off_pt": 1.421,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Yangtze & East China",
+            "kind": "inset frame",
+            "length_pt": 21.55,
+            "dashes": 6,
+            "on_pt": 2.362,
+            "off_pt": 1.476,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Yangtze & East China",
+            "kind": "inset frame",
+            "length_pt": 31.83,
+            "dashes": 9,
+            "on_pt": 2.273,
+            "off_pt": 1.421,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Yangtze & East China",
+            "kind": "connector",
+            "length_pt": 15.81,
+            "dashes": 4,
+            "on_pt": 2.691,
+            "off_pt": 1.682,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Yangtze & East China",
+            "kind": "connector",
+            "length_pt": 24.64,
+            "dashes": 7,
+            "on_pt": 2.292,
+            "off_pt": 1.433,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Japan",
+            "kind": "source box",
+            "length_pt": 13.25,
+            "dashes": 4,
+            "on_pt": 2.256,
+            "off_pt": 1.41,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Japan",
+            "kind": "source box",
+            "length_pt": 13.09,
+            "dashes": 4,
+            "on_pt": 2.228,
+            "off_pt": 1.393,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Japan",
+            "kind": "source box",
+            "length_pt": 12.77,
+            "dashes": 4,
+            "on_pt": 2.173,
+            "off_pt": 1.358,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Japan",
+            "kind": "source box",
+            "length_pt": 12.88,
+            "dashes": 4,
+            "on_pt": 2.193,
+            "off_pt": 1.37,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Japan",
+            "kind": "inset frame",
+            "length_pt": 22.43,
+            "dashes": 6,
+            "on_pt": 2.458,
+            "off_pt": 1.536,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Japan",
+            "kind": "inset frame",
+            "length_pt": 20.61,
+            "dashes": 6,
+            "on_pt": 2.259,
+            "off_pt": 1.412,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Japan",
+            "kind": "inset frame",
+            "length_pt": 22.43,
+            "dashes": 6,
+            "on_pt": 2.458,
+            "off_pt": 1.536,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Japan",
+            "kind": "inset frame",
+            "length_pt": 20.61,
+            "dashes": 6,
+            "on_pt": 2.259,
+            "off_pt": 1.412,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Japan",
+            "kind": "connector",
+            "length_pt": 10.47,
+            "dashes": 3,
+            "on_pt": 2.464,
+            "off_pt": 1.54,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "Japan",
+            "kind": "connector",
+            "length_pt": 1.42,
+            "dashes": 2,
+            "on_pt": 0.539,
+            "off_pt": 0.337,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "La Plata Basin",
+            "kind": "source box",
+            "length_pt": 21.48,
+            "dashes": 6,
+            "on_pt": 2.354,
+            "off_pt": 1.471,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "La Plata Basin",
+            "kind": "source box",
+            "length_pt": 21.05,
+            "dashes": 6,
+            "on_pt": 2.307,
+            "off_pt": 1.442,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "La Plata Basin",
+            "kind": "source box",
+            "length_pt": 22.6,
+            "dashes": 6,
+            "on_pt": 2.476,
+            "off_pt": 1.548,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "La Plata Basin",
+            "kind": "source box",
+            "length_pt": 21.22,
+            "dashes": 6,
+            "on_pt": 2.326,
+            "off_pt": 1.453,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "La Plata Basin",
+            "kind": "inset frame",
+            "length_pt": 59.84,
+            "dashes": 16,
+            "on_pt": 2.358,
+            "off_pt": 1.474,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "La Plata Basin",
+            "kind": "inset frame",
+            "length_pt": 55.3,
+            "dashes": 15,
+            "on_pt": 2.329,
+            "off_pt": 1.455,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "La Plata Basin",
+            "kind": "inset frame",
+            "length_pt": 59.84,
+            "dashes": 16,
+            "on_pt": 2.358,
+            "off_pt": 1.474,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "La Plata Basin",
+            "kind": "inset frame",
+            "length_pt": 55.3,
+            "dashes": 15,
+            "on_pt": 2.329,
+            "off_pt": 1.455,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "La Plata Basin",
+            "kind": "connector",
+            "length_pt": 18.94,
+            "dashes": 5,
+            "on_pt": 2.525,
+            "off_pt": 1.578,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          },
+          {
+            "region": "La Plata Basin",
+            "kind": "connector",
+            "length_pt": 31.96,
+            "dashes": 9,
+            "on_pt": 2.283,
+            "off_pt": 1.427,
+            "linewidth_pt": 0.7,
+            "starts_and_ends_on_dash": true
+          }
+        ]
+      },
+      "largest_free_squares": [
+        {
+          "square_side_mm": 19.2,
+          "centre_mm": [
+            80.4,
+            102.6
+          ],
+          "centre_lon_lat": [
+            -14.2,
+            -36.2
+          ]
+        },
+        {
+          "square_side_mm": 15.2,
+          "centre_mm": [
+            24.9,
+            111.6
+          ],
+          "centre_lon_lat": [
+            -151.5,
+            -16.7
+          ]
+        },
+        {
+          "square_side_mm": 15.0,
+          "centre_mm": [
+            112.5,
+            100.5
+          ],
+          "centre_lon_lat": [
+            71.5,
+            -40.8
+          ]
+        }
+      ],
+      "lambda": 0.5,
+      "min_mag": 1.3,
+      "grid_per_mm": 4.0,
+      "margin_mm": 0.3,
+      "placement_policy": "Americas zoom centres constrained to eastern Pacific(-175..-100longitude);near search allowance0.24mapwidth. Non-Americas retain near-distance objective."
+    }
+  ],
+  "ramp": "rose_slate",
+  "semantic_colormaps": {
+    "score_0_to_100": [
+      "#A43A48",
+      "#B8525A",
+      "#D67E7D",
+      "#E8B8AE",
+      "#F6EFEA",
+      "#B8CFE0",
+      "#6A90B0",
+      "#4C7A99"
+    ],
+    "deficit_share_0_to_100": [
+      "#4C7A99",
+      "#6A90B0",
+      "#B8CFE0",
+      "#F6EFEA",
+      "#E8B8AE",
+      "#D67E7D",
+      "#B8525A",
+      "#A43A48"
+    ]
+  }
+}
