@@ -1,3 +1,3 @@
-比较风险基线与综合韧性。六边形密度表示城市分布，曲线及带状区间显示风险分组内GCIRI中位数与第十至第九十百分位范围。风险参与评分构造，因此图中关系用于解释模型结构，不构成风险对城市韧性作用的独立因果估计。
+比较风险基线与综合韧性。六边形密度表示5,862座城市的比较性局地风险与GCIRI分布。曲线和带状区间显示风险分组内的GCIRI中位数及第十至第九十百分位范围。两轴分别对应进入综合评分的风险基线与积分后的城市韧性，呈现评分结构内的关联。
 
-Comparative risk baselines and composite resilience. Hexagonal density shows the city distribution, overlaid with within-bin median GCIRI and tenth-to-ninetieth percentile bands. Risk is an input to the score, so the relationship describes the integrated assessment structure. It is not an independent causal estimate of the effect of hazards on municipal capability.
+Comparative risk baselines and composite resilience. Hexagonal density represents comparative local risk and GCIRI across 5,862 cities. Curves and shaded bands show within-bin median GCIRI and tenth-to-ninetieth percentiles. The axes connect the risk baseline entering the composite calculation with the resulting city score, describing their relationship within the assessment.

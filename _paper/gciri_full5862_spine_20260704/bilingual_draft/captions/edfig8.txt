@@ -1,3 +1,3 @@
-灾害负担与能力提升空间。以区域有利四分位参照分别计算风险与能力的模型内评分空间，颜色区分最低能力，点面积表示GCIRI。虚线为各轴中位数，帮助区分不同约束组合。这些空间用于比较筛查，不等同于可实现的投资收益或已经发生的城市转型。
+灾害负担与能力提升空间。以区域有利四分位为参照，在其他输入固定时分别重算风险与能力对应的模型内GCIRI提升空间。颜色区分最低能力，点面积表示基线GCIRI，虚线为各轴中位数。两轴组合展示城市相对于区域参照的不同约束结构。
 
-Hazard burden and capacity headroom. Regional favourable-quartile benchmarks separately describe modelled opportunities associated with risk and capacities. Colours identify the lowest capacity and point area represents GCIRI. Dashed lines mark axis medians to distinguish constraint combinations. These screening comparisons are neither estimates of feasible investment returns nor observations of city transitions.
+Hazard burden and capacity headroom. Regional favourable-quartile benchmarks separately quantify modelled GCIRI headroom from risk and capacity changes while other inputs remain fixed. Colours identify the lowest capacity and point area represents baseline GCIRI. Dashed lines mark axis medians, distinguishing city constraint combinations relative to regional reference conditions.

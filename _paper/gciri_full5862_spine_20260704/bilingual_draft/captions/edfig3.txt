@@ -1,3 +1,3 @@
-国家锚定与城市均值差异。未加权国别城市均值与官方国家GIRI比较，点面积反映评估城市数量，颜色表示二者之差。虚线为数值相等参考，标注显示偏离较大的国家。该比较说明尺度间一致性，不把国家指数视作城市真实值。
+国家锚定与城市均值差异。161国未加权城市GCIRI均值与官方国家GIRI比较。点面积表示受评城市数量，颜色编码两者有符号差值，虚线表示数值相等。国家标注显示较大偏离，以城市聚合均值和国家参照之间的对应关系说明跨尺度结构。
 
-National anchoring and city-mean differentiation. Unweighted means of assessed city GCIRI are compared with official national GIRI. Point area represents the number of assessed cities and colour encodes the signed difference. The dashed line marks numerical equality and labelled countries illustrate larger departures. National indices provide a cross-scale reference rather than city-level ground truth.
+National anchoring and city-mean differentiation. Unweighted means of assessed city GCIRI across 161 countries are compared with official national GIRI. Point area represents the number of assessed cities and colour encodes their signed difference. The dashed line marks numerical equality, while labelled countries illustrate larger departures from the cross-scale reference.
