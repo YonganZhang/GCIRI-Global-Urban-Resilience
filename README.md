@@ -113,14 +113,15 @@ This deterministic offline script uses the vendored `_data/external_validation_v
 inputs. The primary workspace can refresh these from its read-only sibling;
 standalone releases use the vendored copies. No network or model calls occur.
 
-Results and per-source matches are in
-`_paper/gciri_full5862_spine_20260704/external_validation_v29_20261114/`.
-The suite distinguishes within-country activity/GDP proxies, national WBES
-outages and WDI grid losses, city composite benchmarks, and an observational
-50-city cross-run comparison. Correlation is not city-level recovery truth.
-EIU data are manually transcribed secondary-source values with unverified edition
-provenance. Historical retrieval caches do not by themselves attest prompt injection.
-P values are scipy descriptive approximations, not exact permutation tests.
+Main Fig. 2 validation scripts use strictly out-of-anchor benchmarks,
+excluding all 110 prompt anchor city names (103 matched canonical cities),
+evaluating 156 unseen countries (5,759 unseen cities) against official GIRI,
+UCDB R2024A subnational HDI (`n = 5,738`) and PPP-GDP (`n = 5,759`),
+non-anchor WBES outages (`111` countries), WDI grid losses (`136` countries),
+within-country VIIRS (`n = 5,720`), Numbeo (`n = 99`), FEMA (`n = 178`), and
+out-of-anchor 51-city same-day repeatability (`44` countries). Legacy
+secondary EIU transcriptions and historical 50-city archive overlaps are
+excluded from main validation. P values are scipy descriptive approximations.
 
 Compact `step_03_r1_ratings.csv.gz` and `step_04_r2_ratings.csv.gz` retain all structured
 ratings and evidence labels, omitting free-text reasoning. `step_05_consul.csv`
@@ -135,35 +136,30 @@ This update is committed locally; it has not been pushed or submitted.
 For offline v29 replay, steps 7 and 9 require `--model-version cardona_v29`; the
 legacy default remains available for frozen v28 reproduction. Do not rerun the paid council.
 
-Architecture is Extended Data Fig. 1. Empirical source images fig2_fpv_v2.png
-through fig5_fpv_v2.png are now main Figs. 1–4; image bytes and panel letters
-are unchanged. Existing hazard-development panels are Extended Data Fig. 2.
+Architecture is Extended Data Fig. 1 (`fig1_method_architecture_claude_consul.png`,
+with Stage 1 retrieval profiling marked Optional and ChatGPT restored in Stage 2).
+Empirical source images `fig2_fpv_v2.png` (Fig. 1), `fig6_validation_fpv_v2.png` (Fig. 2),
+`fig3_fpv_v2.png` (Fig. 3), `fig4_fpv_v2.png` (Fig. 4, panel e plotting within-country
+demeaned GCIRI across 127 multi-city countries), and `fig5_fpv_v2.png` (Fig. 5) form
+the five main figures. Existing hazard-development panels are Extended Data Fig. 2,
+and the 161-country full-sample GIRI check is Extended Data Fig. 3.
 
 
-## Main Figure 5 validation composite
+## Out-of-anchor validation and within-country typology updates
 
-`_figures/gciri_fpv_candidates_20261113/fig6_validation_fpv_v2.png` and the
-matching vector PDF are main Fig. 5. The six-panel composite distinguishes
-national input anchoring, within-country activity and GDP proxies, city and
-county-linked benchmarks, national survey outcomes, deliberation convergence,
-and single-model/repeat-run robustness. Panel c uses Spearman consistently;
-panel b reports Pearson on country-demeaned residuals. The 50-city inset is a
-historical cross-run comparison, not a retrieval-only experiment. Its 1.21-point
-summary is mean absolute difference. Moonshot repeat-run results are unavailable.
-
-Run `OPENBLAS_NUM_THREADS=1 python3 _figures/gciri_fpv_candidates_20261113/source/render_fig6.py`
-from the repository root. Source tables are `source_data/fig6_*_v2.csv` in the
-same figure directory. Compressed numeric R1/R2 releases support the spread
-calculation. The extracted FEMA county-linked source points retain the canonical
-city keys and complete 184-city metric subset. Times New Roman fonts and the
-geospatial dependencies listed for the plotting suite must be installed.
-The bilingual sources now include main Figs. 1–5 and architecture Extended Data
-Fig. 1, with original image filenames retained for stable provenance.
-
-The additive six-image HTML entrypoint is `source/build_v29_html_6fig.py` in the figure directory; it calls `embed_html_png_6fig.py`. The original five-image scripts retain their frozen bytes. The HTML builder requires the shared bilingual builder at its declared local path.
-
-Fig. 5 uses a 183 × 200 mm canvas, 600 dpi PNG and vector PDF, with Times New Roman typography. Its six archetypes are a full-city density fan with national domestic spread spine, a global country-demeaned VIIRS–restorative OLS residual map with latitude profile and decile matrix, an external Spearman corrgram, joint-density regime grids with marginal distributions, paired split violins with archive-difference stems, and a three-diagnostic council scorecard. Additive source CSVs document every transformation. Residuals describe conditional associations, not truth errors or causal institutional effects. Country-mean anchor correlations are unweighted; the national centroid markers are explicitly population-weighted. The ±5 point comparison corridor is descriptive, not a validated statistical equivalence margin. Southern tilt is relative to Council by construction, not an independent accuracy test.
-
-The supplied Natural Earth 1:10m country layer in `_data/natural_earth/` supports offline Robinson mapping. Cross-run scatter colors use archived 50-city GCIRI tiers from `v28_b50_7council_20260530/step_09_gciri.csv`; these colors do not recalculate the two rating-mean axes. All previous canonical Fig. 5 source CSVs remain unchanged. The self-contained six-figure preview is `_outputs/paper2-bilingual-html/index.html`.
-
-The night-light visual identity uses observed city-aggregate VIIRS log-intensity for monotonically sized amber glow halos and unchanged country-demeaned restorative residuals for luminous cores. It is a styled statistical map, not a NASA Black Marble raster. The added NTL heatmap row is contextual self-correlation (r = 1 by construction); the original 50 standardized capacity/risk matrix cells remain unchanged. Compact benchmark and model labels are expanded in the bilingual Fig. 5 caption. Geometry receipts record aligned panel tags, 87 mm left-column and 178 mm right-column flush edges, plus checks against axes-patch and category-accent occlusion.
+- **Main Fig. 2 (`_figures/gciri_fpv_candidates_20261113/fig6_validation_fpv_v2.png`)**
+  presents strictly out-of-anchor validation across 156 unseen countries and 5,759
+  unseen cities (panel a), a bivariate night-light halo map paired with unmixed
+  restorative strength (panel b), a 13-benchmark strictly non-anchor Spearman
+  matrix from UCDB-HDI and UCDB-GDP to Numbeo and World Bank reliability (panel c),
+  non-anchor World Bank outage and UCDB subnational HDI scatters (panel d), two-round
+  deliberation spread contraction paired with 51-city out-of-anchor same-day
+  repeatability (`r = 0.9986, MAE = 0.94`, panel e), and single-model divergence
+  profiles (panel f). Re-render via
+  `OPENBLAS_NUM_THREADS=1 python3 _figures/gciri_fpv_candidates_20261113/source/render_fig6.py`.
+- **Main Fig. 4 (`fig4_fpv_v2.png`)** panel e plots within-country demeaned GCIRI
+  trajectories (`GCIRI minus country mean`) across 127 multi-city countries (`n = 5,819`)
+  for coastal, inland plains, highland, and riverine lowland cities.
+- **Extended Data Note 2 & Discussion** document Round 2 consensus calibration dynamics
+  and verify that independent Round 1 unweighted eight-model means reproduce final
+  composite GCIRI at `r = 0.9962` (`MAE = 1.74`) across all 5,862 cities.
