@@ -327,42 +327,13 @@ def draw_phase_envelopes(fig, c, table):
 
 
 def load_anchor_filter():
-    """Return normalized prompt-anchor names and predicate for strictly out-of-anchor validation."""
-    anc_json = json.loads((ROOT / "_data/anchor_proposal_v27_3_21/_PROPOSAL_v7_final.json").read_text())
-    norm_anchors = set()
-    for items in anc_json["indicators"].values():
-        for it in items:
-            base = re.sub(r"\s*\([^)]*\)", "", it["city"].strip()).strip().lower()
-            base = base.replace("washington, d.c.", "washington").replace("washington d.c.", "washington")
-            norm_anchors.add(base)
-    aliases = {
-        "new delhi": "delhi",
-        "bengaluru": "bangalore",
-        "mumbai": "bombay",
-        "kolkata": "calcutta",
-        "ciudad de mexico": "mexico city",
-        "mexico": "mexico city",
-        "kyiv": "kiev",
-        "new york city": "new york",
-        "singapore city": "singapore",
-    }
-    norm_all = set(norm_anchors)
-    for a in list(norm_anchors):
-        norm_all.add(aliases.get(a, a))
-        for k, v in aliases.items():
-            if a == v:
-                norm_all.add(k)
+    """Return strict (ISO3, UCDB_ID) prompt-anchor city-ID set for zero-leakage non-anchor evaluation."""
+    cw = pd.read_csv(ROOT / "_sandbox/exp_optionB_20261220/prompt_crosswalk.csv")
+    prompt_cities = set(cw["city"].dropna().astype(str).tolist())
+    assert len(prompt_cities) == 109, len(prompt_cities)
 
-    def _norm(s):
-        s = str(s).split("[")[0].split(",")[0].strip().lower()
-        s = re.sub(r"\s*\([^)]*\)", "", s).strip()
-        s = s.replace("washington d.c.", "washington").replace("washington, d.c.", "washington")
-        s = s.replace("são paulo", "sao paulo").replace("bogotá", "bogota").replace("zürich", "zurich").replace("montréal", "montreal").replace("malé", "male")
-        return s
-
-    def is_anchor(name):
-        n = _norm(name)
-        return n in norm_all or aliases.get(n, n) in norm_all
+    def is_anchor(city_key):
+        return str(city_key) in prompt_cities
 
     return is_anchor
 
@@ -371,7 +342,7 @@ def main():
     H = 224
     c = data()
     is_anchor = load_anchor_filter()
-    c["is_anchor"] = c["city_name"].map(is_anchor)
+    c["is_anchor"] = c["city"].map(is_anchor)
     non_c = c[~c["is_anchor"]].copy()
     fig = plt.figure(figsize=(183 / 25.4, H / 25.4), dpi=300)
     fig._panel_count = 6
@@ -485,9 +456,9 @@ def main():
     b.apply_aspect()
     b._offshore = True
     coords = b.projection.transform_points(ccrs.PlateCarree(), all_ntl.lon.to_numpy(), all_ntl.lat.to_numpy())[:, :2]
-    aligned_hubs = ["Singapore", "Tokyo", "Shanghai", "São Paulo"]
+    aligned_hubs = ["Singapore", "Tokyo", "Beijing", "São Paulo"]
     mismatch_hubs = ["Mumbai", "Durban"]
-    order_b = {nm: idx for idx, nm in enumerate(["Singapore", "Mumbai", "Durban", "São Paulo", "Shanghai", "Tokyo"])}
+    order_b = {nm: idx for idx, nm in enumerate(["Singapore", "Mumbai", "Durban", "São Paulo", "Beijing", "Tokyo"])}
     selected = all_ntl[all_ntl.city_name.isin(aligned_hubs + mismatch_hubs)].sort_values("pop_2025", ascending=False).drop_duplicates("city_name").copy()
     selected["_ord"] = selected["city_name"].map(order_b)
     selected = selected.sort_values("_ord").drop(columns="_ord")
@@ -539,13 +510,13 @@ def main():
     ucdb_non["log_gdp_ucdb"] = np.log1p(pd.to_numeric(ucdb_non["gdp_sum"], errors="coerce").clip(lower=0))
 
     num_df = load(VALID / "numbeo_qol_2024_matches.csv")
-    num_df = num_df[~num_df["city_name"].map(is_anchor)].copy()
+    num_df = num_df[~num_df["city"].map(is_anchor)].copy()
 
     gdp_df = load(VALID / "gdp_city_matches.csv")
-    gdp_df = gdp_df[~gdp_df["city_name"].map(is_anchor)].copy()
+    gdp_df = gdp_df[~gdp_df["city"].map(is_anchor)].copy()
     gdp_df["log_gdp"] = np.log1p(pd.to_numeric(gdp_df["gdp_sum_2020_ppp"], errors="coerce").clip(lower=0))
 
-    viirs_non = all_ntl[~all_ntl["city_name"].map(is_anchor)].copy()
+    viirs_non = all_ntl[~all_ntl["city"].map(is_anchor)].copy()
     viirs_non = viirs_non[viirs_non.groupby("iso3")["city"].transform("count") >= 3].copy()
     for col in ["log_ntl"] + METRICS:
         viirs_non[col] = viirs_non[col] - viirs_non.groupby("iso3")[col].transform("mean")
@@ -627,7 +598,7 @@ def main():
         else:
             ax.scatter(xx, yy, s=3.5, c=col_series, marker="o", alpha=0.18, lw=0, zorder=3, rasterized=True)
         ols(ax, xx, yy, col_series)
-        ax.set(ylim=(0, 105), yticks=[0, 50, 100], xlabel=label, xlim=(0, 4) if ii == 0 else (0.22, 1.02), xticks=[0, 2, 4] if ii == 0 else [0.4, 0.7, 1.0])
+        ax.set(ylim=(0, 105), yticks=[0, 50, 100], xlabel=label, xlim=(0, 4.6) if ii == 0 else (0.22, 1.02), xticks=[0, 2, 4] if ii == 0 else [0.4, 0.7, 1.0])
         setup(ax)
         ax.tick_params(labelsize=5.8)
         ax.set_ylabel(ylabel_2d, fontsize=5.8)
@@ -695,9 +666,9 @@ def main():
     ea.tick_params(labelsize=5.9, pad=1)
     ea.legend(handles=[Rectangle((0, 0), 1, 1, fc="#D67E7D", label="Round 1"), Rectangle((0, 0), 1, 1, fc="#4C7A99", label="Round 2")], loc="lower left", bbox_to_anchor=(-0.05, 1.02), frameon=False, fontsize=5.4, ncol=2, handlelength=1.0, handletextpad=0.3, columnspacing=0.6)
 
-    r60_dir = ROOT / "_figures/gciri_full5862_council_comparison_20261017/variants/repeat60"
-    r60_1 = load(r60_dir / "v28_repeat60_rep1_20261018_000209_council_without_kimi-k2.6/step_09_gciri.csv")[["city", "gciri"]]
-    r60_2 = load(r60_dir / "v28_repeat60_rep2_20261018_003042_council_without_kimi-k2.6/step_09_gciri.csv")[["city", "gciri"]]
+    r60_dir = ROOT / "_figures/gciri_full5862_council_comparison_v29_20261112_220308/variants/repeat60"
+    r60_1 = load(r60_dir / "v28_repeat60_rep1_20261018_000209_council/step_09_gciri.csv")[["city", "gciri"]]
+    r60_2 = load(r60_dir / "v28_repeat60_rep2_20261018_003042_council/step_09_gciri.csv")[["city", "gciri"]]
     pair = r60_1.merge(r60_2, on="city", suffixes=("_1", "_2"))
     pair = pair[~pair["city"].map(is_anchor)].copy()
     pair["label"] = pair["city"].str.split(" \\[").str[0]
@@ -713,10 +684,10 @@ def main():
     rep_ax.scatter(pair["gciri_1"], pair["gciri_2"], s=11, c=cols_51, ec="white", lw=0.35, zorder=4)
     chosen51 = pair[pair["label"].isin(["Tampere", "Gafsa", "Edirne", "Port Moresby"])]
     callouts(fig, rep_ax, pair["gciri_1"].values, pair["gciri_2"].values, [(r.label, r.gciri_1, r.gciri_2, P["blue"]) for r in chosen51.itertuples()], radius=np.repeat(1.6, len(pair)))
-    rep_ax.set(xlim=(0, 100), ylim=(0, 100), xticks=[0, 50, 100], yticks=[0, 50, 100], xlabel="Run 1 score", ylabel="Run 2 score")
+    rep_ax.set(xlim=(0, 100), ylim=(0, 100), xticks=[0, 50, 100], yticks=[0, 50, 100], xlabel="Initial GCIRI", ylabel="Independent repeat GCIRI")
     setup(rep_ax)
     rep_ax.legend(loc="upper left", frameon=False, fontsize=5.0, handlelength=1.1, labelspacing=0.15)
-    rep_ax.text(0.97, 0.04, f"r = {r_rep51:.4f}\nMAE = {mae_rep51:.2f}", transform=rep_ax.transAxes, ha="right", va="bottom", fontsize=5.1, bbox={"boxstyle": "round,pad=.2", "fc": "white", "ec": "none", "alpha": 0.9})
+    rep_ax.text(0.97, 0.04, f"r = {r_rep51:.3f}\nMAE = {mae_rep51:.2f}", transform=rep_ax.transAxes, ha="right", va="bottom", fontsize=5.1, bbox={"boxstyle": "round,pad=.2", "fc": "white", "ec": "none", "alpha": 0.9})
 
     # f: phase landscape & simplified deviance envelopes (Repeat MAE removed).
     tag_mm(fig, 93, 67.5, "f")

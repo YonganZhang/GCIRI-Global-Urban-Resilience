@@ -2,31 +2,35 @@
 from common import *
 
 def shares(g):return 100*np.array([g.gciri.lt(40).mean(),g.gciri.between(40,70,inclusive='left').mean(),g.gciri.ge(70).mean()])
-def tiers(ax,y,g,height=.28,labels=False):
+def tiers(ax,y,g,height=.28,labels=False,min_pct=15,fontsize=4.9,one_dec=False):
  left=0
  for v,col,edge in zip(shares(g),TIER_COLORS,TIER_EDGES):
   ax.barh(y,v,left=left,height=height,color=col,ec='white',lw=.3)
-  if labels and v>=12:ax.text(left+v/2,y,f'{v:.0f}',ha='center',va='center',fontsize=5.3,color=fpv.contrast_text(col),gid='white_text' if fpv.contrast_text(col)=='white' else None)
+  if labels and v>=min_pct:
+   lbl=f'{v:.1f}%' if one_dec else f'{int(v+0.5)}%'
+   ax.text(left+v/2,y,lbl,ha='center',va='center',fontsize=fontsize,fontweight='bold',color='#FFFFFF',gid='white_text')
   left+=v
  ax.add_patch(Rectangle((0,y-height/2),100,height,fc='none',ec='#AAB5BA',lw=.35))
 def tierlegend(fig,x,y,w):
- for i,(label,col) in enumerate(zip(['<40','40–70','≥70'],TIER_COLORS)):
-  text_mm(fig,x+i*w/3,y,'■',color=col,fontsize=6,va='center');text_mm(fig,x+i*w/3+2.5,y,label,fontsize=5.2,va='center')
+ labels=['Low <40','Transition','High ≥70']
+ xs=[x,x+w*.31,x+w*.69]
+ for xx,label,col in zip(xs,labels,TIER_COLORS):
+  text_mm(fig,xx,y,'■',color=col,fontsize=5.4,va='center');text_mm(fig,xx+1.8,y,label,fontsize=4.6,va='center')
 def capsule(ax,q,mean,y,col,weight=2.4):
- ax.plot([q.loc[.25],q.loc[.75]],[y,y],color=col,lw=weight+1,solid_capstyle='round',zorder=4)
- ax.plot([q.loc[.25],q.loc[.75]],[y,y],color='white',lw=weight*.45,solid_capstyle='round',zorder=5)
- ax.scatter(q.loc[.5],y,marker='D',s=12,fc='white',ec=col,lw=.65,zorder=6)
- ax.scatter(mean,y,marker='o',s=15,fc=col,ec='black',lw=.45,zorder=7)
+ ax.plot([q.loc[.25],q.loc[.75]],[y,y],color=col,lw=weight,solid_capstyle='round',alpha=.82,zorder=4)
+ ax.scatter(q.loc[.5],y,marker='D',s=11,fc='white',ec='#000000',lw=.65,zorder=6)
+ ax.scatter(mean,y,marker='o',s=14,fc='#000000',ec='white',lw=.55,zorder=7)
 def region_panel(fig,c,design):
  order=sorted(REGIONS,key=lambda r:weighted_mean(c[c.region_group.eq(r)]),reverse=True)
- d=axis_mm(fig,[18,11,57,55]);d._bottom_panel='d';grid=np.linspace(0,100,350)
- # Reuse the exact source-backed quantile and jitter tables across all designs.
+ d=axis_mm(fig,[19,10.5,53,48.5]);d._bottom_panel='d';grid=np.linspace(0,100,350)
  rows=pd.read_csv(OUT/'source_data/fig2_region_quantiles_v2.csv');jitter=pd.read_csv(OUT/'source_data/fig2_candidate_A_city_jitter_v2.csv')
- strip=axis_mm(fig,[77,11,22,55]);strip._bottom_panel='d';strip.set(xlim=(0,1),ylim=(5.6,-.6));strip.axis('off')
+ strip=axis_mm(fig,[74,10.5,27,48.5]);strip._bottom_panel='d';strip.set(xlim=(0,100),ylim=(5.6,-.6));strip.axis('off')
  if design!='C':
-  strip.text(.13,-.85,'Mean',ha='center',fontsize=5.2);strip.text(.69,-.85,'Tiers (%)',ha='center',fontsize=5.2)
+  d.legend([Line2D([],[],color='#5882A6',lw=2.4),Line2D([],[],marker='D',ls='none',mfc='white',mec='#000000',ms=3.3),Line2D([],[],marker='o',ls='none',mfc='#000000',mec='white',ms=3.6)],['IQR (25th–75th)','City median','Pop. mean'],loc='lower left',bbox_to_anchor=(-.02,1.04),ncol=3,frameon=False,fontsize=4.8,columnspacing=.65,handlelength=1.0,handletextpad=.3)
+  tierlegend(fig,73.5,63.8,28)
+  strip.text(50,-.75,'City tier share (%)',ha='center',fontsize=5.1)
  else:
-  for j,label in enumerate(['<40','40–70','≥70']):strip.text((j+.5)/3,-.85,label,ha='center',fontsize=5.1)
+  for j,label in enumerate(['Low <40','40–70','High ≥70']):strip.text((j+.5)/3*100,-.72,label,ha='center',fontsize=4.9)
  for i,r in enumerate(order):
   g=c[c.region_group.eq(r)];col=REGION_COLORS[r];edge=tuple(np.array(to_rgb(col))*.77);q=g.gciri.quantile([.05,.1,.25,.5,.75,.9,.95]);mean=weighted_mean(g)
   if i%2==0:d.axhspan(i-.5,i+.5,color='#F5F8FA',zorder=0)
@@ -40,22 +44,18 @@ def region_panel(fig,c,design):
   else:
    d.barh(i,mean,height=.24,color=col,edgecolor=edge,lw=.4);d.hlines(i,q.loc[.25],q.loc[.75],color='black',lw=.7);d.vlines([q.loc[.25],q.loc[.75]],i-.12,i+.12,color='black',lw=.5);d.text(mean+2,i-.22,f'{mean:.1f}',fontsize=5.7,va='bottom')
   if design!='C':
-   strip.text(.13,i,f'{mean:.1f}',ha='center',va='center',fontsize=5.7)
-   left=.38
-   for v,col2 in zip(shares(g),TIER_COLORS):strip.barh(i,v*.006,left=left,height=.28,color=col2,ec='white',lw=.25);left+=v*.006
-   strip.add_patch(Rectangle((.38,i-.14),.6,.28,fc='none',ec='#AAB5BA',lw=.35))
+   tiers(strip,i,g,height=.38,labels=True,min_pct=15,fontsize=4.6)
   else:
    for j,(v,col2) in enumerate(zip(shares(g),TIER_COLORS)):
-    strip.scatter((j+.5)/3,i,s=max(v*1.05,1),color=col2,ec='white',lw=.35);strip.text((j+.5)/3,i+.34,f'{v:.0f}',ha='center',fontsize=4.9)
+    strip.scatter((j+.5)/3*100,i,s=max(v*1.05,1),color=col2,ec='white',lw=.35);strip.text((j+.5)/3*100,i+.34,f'{v:.0f}%',ha='center',fontsize=4.9)
  d.set(xlim=(0,104 if design=='C' else 100),ylim=(5.6,-.6),yticks=range(6),yticklabels=[RLABEL[REGIONS.index(r)] for r in order],xticks=[0,50,100],xlabel='GCIRI');clean_ax(d);d.tick_params(labelsize=5.9)
- if design!='C':tierlegend(fig,79,8,20)
  return rows
 
-def regime_strip(fig,c,y=11,h=10):
- a=axis_mm(fig,[109,y,69,h]);a._bottom_panel='e';a.set(xlim=(0,100),ylim=(2.5,-.5),yticks=range(3),yticklabels=['North','South','All'],xticks=[]);a.tick_params(labelsize=5.2,length=0,pad=2)
- for i,(_,mask,_) in enumerate([ns_masks(c)[1],ns_masks(c)[2],ns_masks(c)[0]]):tiers(a,i,c.loc[mask],.65,True)
+def regime_strip(fig,c,y=7.0,h=8.5):
+ a=axis_mm(fig,[112,y,66,h]);a._bottom_panel='e';a.set(xlim=(0,100),ylim=(2.5,-.5),yticks=range(3),yticklabels=['North','South','All'],xticks=[]);a.tick_params(labelsize=5.2,length=0,pad=2)
+ for i,(_,mask,_) in enumerate([ns_masks(c)[1],ns_masks(c)[2],ns_masks(c)[0]]):tiers(a,i,c.loc[mask],.65,True,min_pct=12,fontsize=4.7,one_dec=(i==2))
  for spine in a.spines.values():spine.set_visible(False)
- tierlegend(fig,116,y-2,57)
+ tierlegend(fig,120,y+h+1.6,55)
 
 def density_panel(fig,c,design):
  groups=[ns_masks(c)[1],ns_masks(c)[2],ns_masks(c)[0]];x=np.linspace(0,100,350);dens=[]
@@ -64,10 +64,11 @@ def density_panel(fig,c,design):
  if design=='A':
   for k,((name,mask,col),frame) in enumerate(zip(groups,dens)):
    if name=='All':col=P['teal']
-   g=c.loc[mask];den=frame.density.to_numpy();a=axis_mm(fig,[109,[53,39,25][k],69,11.5]);a._bottom_panel='e';a.fill_between(x,den,color=col,alpha=.30,lw=0);a.plot(x,den,color=col,lw=1.4)
-   q=g.gciri.quantile([.25,.5,.75]);capsule(a,q,weighted_mean(g),0,col)
-   a.text(.01,.80,name,transform=a.transAxes,fontsize=5.8,color=col);a.text(.99,.80,f'Mean {weighted_mean(g):.1f} (IQR {q.loc[.25]:.0f}–{q.loc[.75]:.0f})',transform=a.transAxes,ha='right',fontsize=5.4)
+   g=c.loc[mask];den=frame.density.to_numpy();a=axis_mm(fig,[112,[48.5,35.8,23.2][k],66,10.2]);a._bottom_panel='e';a.fill_between(x,den,color=col,alpha=.30,lw=0);a.plot(x,den,color=col,lw=1.4)
+   a.scatter(float(g.gciri.median()),0,marker='D',s=13,fc='white',ec='#000000',lw=.75,zorder=6)
+   a.text(.01,.80,name,transform=a.transAxes,fontsize=5.8,color=col)
    a.set(xlim=(0,100),ylim=(-den.max()*.10,den.max()*1.65),yticks=[],xticks=[0,50,100] if k==2 else []);clean_ax(a,left=False);a.tick_params(labelsize=5.2,pad=1,length=2)
+   if k==0:a.legend([Line2D([],[],marker='D',ls='none',mfc='white',mec='#000000',ms=3.3)],['City median'],loc='lower right',bbox_to_anchor=(1.0,1.02),frameon=False,fontsize=4.9,handlelength=.8,handletextpad=.25)
   regime_strip(fig,c)
  elif design=='B':
   a=axis_mm(fig,[109,30,69,35]);a._bottom_panel='e';xx=np.linspace(0,100,501);ys=[]

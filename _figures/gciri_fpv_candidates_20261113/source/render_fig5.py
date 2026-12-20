@@ -22,16 +22,20 @@ def render():
     dom = p[p.dominant_confirmed].set_index('iso3').dominant_mode_code.to_dict()
     mixed = p.loc[~p.dominant_confirmed, 'iso3'].tolist()
 
+    # Canonical archetype order P1-P6 strictly descending by mean GCIRI (84.0, 80.0, 57.5, 56.2, 29.0, 25.9).
+    codes = list(MODE_CODES_BY_GCIRI)
+    code_idx = {code: idx for idx, code in enumerate(codes)}
+
     # a: P1-P6 global map with normal black boundaries, provincial zoom insets, and uniform dots.
     a = map_mm(fig, [10, 123, 166, 68], c)
     tag_mm(fig, 2.5, 196, 'a')
-    categorical_country(a, c, dom, {f'M{i + 1}': col for i, col in enumerate(MC)}, mixed)
+    categorical_country(a, c, dom, dict(zip(codes, MC)), mixed)
     a._city_alpha = 0.88
     cities_map(a, c, 'mode')
     a.legend(
         [Line2D([], [], marker='o', ls='none', color=col, ms=3.4) for col in MC]
         + [Rectangle((0, 0), 1, 1, fc='#F2F5F8', ec='#000000', lw=0.3, hatch='////')],
-        ['P1 Balanced high', 'P2 Buffered high', 'P3 Mixed trans.', 'P4 Bottleneck trans.', 'P5 Compound low', 'P6 Single low', 'Mixed country'],
+        ['P1 Balanced high', 'P2 Imbalanced / low-hazard', 'P3 Bottleneck trans.', 'P4 Mixed trans.', 'P5 Concentrated low', 'P6 Compound low', 'Mixed country'],
         ncol=4,
         loc='lower center',
         bbox_to_anchor=(0.5, -0.18),
@@ -45,7 +49,6 @@ def render():
     # b: Barycentric capacity ternary composition + 2 zooms.
     values = c[CAPS].values
     points = xy(values)
-    codes = [f'M{i}' for i in range(1, 7)]
     profiles = c.groupby('mode_code')[['gciri'] + CAPS].mean().reindex(codes)
     centres = xy(profiles[CAPS].values)
 
@@ -66,7 +69,7 @@ def render():
             q2[(i + 2) % 3] += span * (1 - frac)
             line = xy([q1, q2])
             b.plot(line[:, 0], line[:, 1], color='#D6E0E4', lw=0.4, zorder=1)
-    colors = [MC[int(code[1]) - 1] for code in c.mode_code]
+    colors = [MC[code_idx[code]] for code in c.mode_code]
     sc = b.scatter(points[:, 0], points[:, 1], s=3.0, c=colors, alpha=0.52, lw=0, rasterized=True, zorder=2)
     sc.set_clip_path(tri)
     x = np.linspace(vertices[:, 0].min(), vertices[:, 0].max(), 140)
@@ -124,11 +127,11 @@ def render():
         detail.add_patch(ell)
         ellipse_rows.append({'mode_code': code, 'cov_xx': cov[0, 0], 'cov_xy': cov[0, 1], 'cov_yy': cov[1, 1], 'meaning': '0.1-SD spread'})
         detail.scatter(*centres[i], marker='D', s=46, fc=MC[i], ec='white', lw=0.9, zorder=6)
-        target = [(0.83, 0.94), (0.83, 0.69), (0.17, 0.64), (0.17, 0.20), (0.83, 0.54), (0.83, 0.34)][i]
+        target = [(0.83, 0.94), (0.83, 0.69), (0.17, 0.20), (0.17, 0.64), (0.83, 0.34), (0.83, 0.54)][i]
         detail.annotate(f'P{i + 1}', centres[i], xytext=target, textcoords='axes fraction', ha='center', va='center', fontsize=5.4, color=MC_EDGE[i], bbox={'boxstyle': 'round,pad=.13', 'fc': 'white', 'ec': 'none', 'lw': 0, 'alpha': 0.97}, arrowprops={'arrowstyle': '-', 'color': MC[i], 'lw': 0.7}, zorder=8)
     for start, end, col in [('M5', 'M3', P['teal']), ('M2', 'M1', P['north'])]:
-        i = int(start[1]) - 1
-        j = int(end[1]) - 1
+        i = code_idx[start]
+        j = code_idx[end]
         ar = detail.annotate('', centres[j], centres[i], arrowprops={'arrowstyle': '-|>', 'lw': 1.4, 'ls': '--', 'color': col, 'connectionstyle': 'arc3,rad=.4'}, zorder=7)
         ar.arrow_patch.set_path_effects([pe.Stroke(linewidth=2.8, foreground='white'), pe.Normal()])
     detail.set(xlim=(low[0], high[0]), ylim=(low[1], high[1]), xticks=[], yticks=[])
@@ -145,8 +148,8 @@ def render():
     # Right megacity zoom
     mega = c[c.pop_2025.ge(1e7)].copy()
     mp = xy(mega[CAPS].values)
-    ml = np.array([0.509, 0.292])
-    mh = np.array([0.576, 0.358])
+    ml = np.array([0.506, 0.289])
+    mh = np.array([0.579, 0.361])
     megaax = axis_mm(fig, [51, 72.5, 28, 24], (W, H))
     megaax.set_facecolor('#F9FBFD')
     mx = np.linspace(ml[0], mh[0], 100)
@@ -164,12 +167,12 @@ def render():
     shade.set_clip_path(fulltri)
     megaax.plot(mx, (1 - mx) / np.sqrt(3), color=P['north'], lw=0.6, ls='--', zorder=3)
     msizes = 16 + 22 * (mega.pop_2025.to_numpy() - 1e7) / (mega.pop_2025.max() - 1e7)
-    megaax.scatter(mp[:, 0], mp[:, 1], s=msizes, c=[MC[int(k[1]) - 1] for k in mega.mode_code], ec='#000000', lw=0.65, zorder=5)
+    megaax.scatter(mp[:, 0], mp[:, 1], s=msizes, c=[MC[code_idx[k]] for k in mega.mode_code], ec='#000000', lw=0.65, zorder=5)
     for name, target in [('Manila', (0.425, 0.60)), ('São Paulo', (0.525, 0.725)), ('New Delhi', (0.325, 0.85)), ('Jakarta', (0.80, 0.125))]:
         selected = mega.city_name.eq(name)
         q = mp[selected][0]
         value = c.loc[c.city.eq(mega.loc[selected, 'city'].iloc[0]), 'gciri'].iloc[0]
-        megaax.annotate(f'{name} ({value:.1f})', q, xytext=target, textcoords='axes fraction', ha='center', va='center', fontsize=5.0, color=MC_EDGE[int(mega.loc[selected, 'mode_code'].iloc[0][1]) - 1], bbox={'boxstyle': 'round,pad=.12', 'fc': 'white', 'ec': 'none', 'lw': 0, 'alpha': 0.97}, arrowprops={'arrowstyle': '-', 'color': '#000000', 'lw': 0.5}, zorder=8)
+        megaax.annotate(f'{name} ({value:.1f})', q, xytext=target, textcoords='axes fraction', ha='center', va='center', fontsize=5.0, color=MC_EDGE[code_idx[mega.loc[selected, 'mode_code'].iloc[0]]], bbox={'boxstyle': 'round,pad=.12', 'fc': 'white', 'ec': 'none', 'lw': 0, 'alpha': 0.97}, arrowprops={'arrowstyle': '-', 'color': '#000000', 'lw': 0.5}, zorder=8)
     megaax.set(xlim=(ml[0], mh[0]), ylim=(ml[1], mh[1]), xticks=[], yticks=[])
     megaax.text(0.5, 1.05, 'Megacity bottleneck zoom', transform=megaax.transAxes, fontsize=5.5, fontweight='bold', ha='center', va='bottom')
     for spine in megaax.spines.values():
@@ -195,8 +198,8 @@ def render():
         + [(scale_disp[sc], c[c.scale_regime.eq(sc)]) for sc in scale_order]
     )
 
-    compax = axis_mm(fig, [104, 13, 25, 81], (W, H))
-    tag_mm(fig, 83, 102, 'c')
+    compax = axis_mm(fig, [99, 13, 30, 81], (W, H))
+    tag_mm(fig, 81, 102, 'c')
     left = np.zeros(len(groups))
     comp = []
     for j, code in enumerate(codes):
@@ -227,12 +230,12 @@ def render():
     )
 
     # d: Six mode pure-capacity profiles + mean GCIRI + explicit capacity legend directly above.
-    dax = axis_mm(fig, [136, 13, 44, 81], (W, H))
-    tag_mm(fig, 134, 102, 'd')
+    dax = axis_mm(fig, [134, 13, 46, 81], (W, H))
+    tag_mm(fig, 132, 102, 'd')
     dax.axis('off')
     dax.set(xlim=(0, 1), ylim=(6.3, -0.25))
-    names = ['Balanced high', 'Buffered high', 'Mixed transition', 'Bottleneck trans.', 'Compound low', 'Single-deficit low']
-    policies = ['Maintain strengths', 'Backfill low-hazard gaps', 'Synchronize capacities', 'Fix one lag dimension', 'Build basic lifelines', 'Target critical gap']
+    names = ['Balanced high', 'Imbalanced / low-hazard', 'Bottleneck trans.', 'Mixed transition', 'Concentrated low', 'Compound low']
+    policies = ['Maintain strengths', 'Close latent capacity lags', 'Fix one lag dimension', 'Synchronize capacities', 'Target critical gap', 'Build basic lifelines']
     rows = []
     dax.legend(
         [Line2D([], [], color=col, lw=2.4) for col in CC],
@@ -258,12 +261,12 @@ def render():
         dax.text(0.05, i + 0.88, policies[i], fontsize=4.6, color='#000000', va='bottom')
         for j, (col, color) in enumerate(zip(CAPS, CC)):
             y = i + 0.30 + j * 0.16
-            dax.hlines(y, 0.06, 0.72, color='#E6ECEF', lw=2.5)
-            dax.hlines(y, 0.06, 0.06 + 0.66 * row[col] / 100, color=color, lw=2.5)
+            dax.hlines(y, 0.06, 0.79, color='#E6ECEF', lw=3.2)
+            dax.hlines(y, 0.06, 0.06 + 0.73 * row[col] / 100, color=color, lw=3.2)
         rows.append({'mode_code': code, 'city_count': len(part), 'population_share_pct': pop, **row.to_dict(), 'priority': policies[i]})
     for v in [0, 50, 100]:
-        dax.text(0.06 + 0.66 * v / 100, 6.08, str(v), ha='center', fontsize=5.3)
-    dax.text(0.39, 6.29, 'Unmixed capacity strength', ha='center', fontsize=5.6)
+        dax.text(0.06 + 0.73 * v / 100, 6.08, str(v), ha='center', fontsize=5.3)
+    dax.text(0.425, 6.29, 'Foundational capacity strength', ha='center', fontsize=5.6)
 
     source('fig5_country_portfolios', p)
     source('fig5_profiles', pd.DataFrame(rows))

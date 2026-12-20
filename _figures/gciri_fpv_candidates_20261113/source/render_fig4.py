@@ -53,19 +53,19 @@ def render():
     donut_groups = [('Global', c)] + [(RLABEL[REGIONS.index(r)], c[c.region_group.eq(r)]) for r in order]
     tag_mm(fig, 2.5, 118, 'b')
     positions = [
-        (12, 96), (27, 96), (42, 96), (57, 96),
-        (18, 73), (34.5, 73), (51, 73),
+        (8.5, 95.5), (26.5, 95.5), (44.5, 95.5), (62.5, 95.5),
+        (17.5, 71.5), (35.5, 71.5), (53.5, 71.5),
     ]
     for (name, g), (x0, y0) in zip(donut_groups, positions):
         vals = np.array([100 * g.weakest_dimension.eq(k).mean() for k in ['absorptive', 'response', 'restorative']])
         dom_idx = int(np.argmax(vals))
-        dax = axis_mm(fig, [x0, y0, 13.5, 13.5], (W, H))
-        dax.pie(vals, colors=CC, startangle=90, counterclock=False, wedgeprops={'width': 0.36, 'edgecolor': 'white', 'linewidth': 0.4})
-        dax.text(0, 0, f'{vals[dom_idx]:.0f}%', ha='center', va='center', fontsize=5.3, fontweight='bold', color=CC_EDGE[dom_idx])
+        dax = axis_mm(fig, [x0, y0, 17.4, 17.4], (W, H))
+        dax.pie(vals, colors=CC, startangle=90, counterclock=False, wedgeprops={'width': 0.36, 'edgecolor': 'white', 'linewidth': 0.45})
+        dax.text(0, 0, f'{vals[dom_idx]:.0f}%', ha='center', va='center', fontsize=6.4, fontweight='bold', color=CC_EDGE[dom_idx], gid='preserve_color')
         dax.set(aspect='equal')
         dax.axis('off')
-        text_mm(fig, x0 + 6.75, y0 - 1.2, name, (W, H), ha='center', va='top', fontsize=5.0)
-    text_mm(fig, 41, 67.2, 'Share of cities with each weakest capacity', (W, H), ha='center', va='top', fontsize=5.0)
+        text_mm(fig, x0 + 8.7, y0 - 0.8, name, (W, H), ha='center', va='top', fontsize=5.5)
+    text_mm(fig, 44.2, 65.8, 'Share of cities with each weakest capacity', (W, H), ha='center', va='top', fontsize=5.3)
 
     # c: Stretched 8 fine population bins stacked bars (Y-axis strictly aligned with panel e at x0 = 92 mm).
     names8 = ['0.1–0.2', '0.2–0.3', '0.3–0.5', '0.5–1', '1–2', '2–5', '5–10', '≥10']
@@ -155,7 +155,7 @@ def render():
     e.axhspan(-6.8, 0, color='#F8ECEE', alpha=0.35, zorder=0)
     e.axhline(0, color='#667582', lw=0.75, ls='--', zorder=1)
     e.text(6.15, -0.45, 'Country mean', ha='right', va='top', fontsize=4.6, color='#556572')
-    e.text(0.0, 10.1, 'Steady within-country scale gains', ha='left', va='top', fontsize=4.8, color='#355973')
+    e.text(0.0, 10.1, 'Within-country scale gains', ha='left', va='top', fontsize=4.8, color='#355973')
     e.text(6.15, -6.1, 'Riverine lowlands lag country mean below 2.5M', ha='right', va='bottom', fontsize=4.6, color='#9A3D45')
 
     leg_handles_e = []

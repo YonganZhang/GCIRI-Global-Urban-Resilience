@@ -226,7 +226,7 @@ def _s8(data, output, plt):
         ax.scatter([med], [pos], color=INK, s=35, edgecolor="white", linewidth=0.8, zorder=5)
         rng = np.random.default_rng(100 + pos); sample = values[rng.choice(len(values), min(240, len(values)), replace=False)]
         ax.scatter(sample, rng.normal(pos, 0.045, len(sample)), color=color, s=7, alpha=0.16, linewidth=0, zorder=2)
-    ax.axvline(0, color=MUTED, linewidth=0.9, linestyle=(0, (3, 3))); ax.set_yticks(positions, list(capacity_cols)); ax.set_xlabel("Modelled GCIRI change (points)"); ax.set_xlim(min(-1.0, float(long["delta_gciri"].min())) - 0.2, float(long["delta_gciri"].max()) + 0.5); sf.style_axis(ax); ax.grid(axis="x", color=GRID, linewidth=0.5, alpha=0.75)
+    ax.axvline(0, color=MUTED, linewidth=0.9, linestyle=(0, (3, 3))); ax.set_yticks(positions, list(capacity_cols)); ax.set_xlabel("Modelled GCIRI change (points)"); ax.set_xlim(-2.8, 7.2); sf.style_axis(ax); ax.grid(axis="x", color=GRID, linewidth=0.5, alpha=0.75)
     fig.subplots_adjust(left=0.19, right=0.98, top=0.96, bottom=0.16)
     _save(fig, output, "figs5_capacity_intervention_distributions", 1, [sf.POLICY_CITY_REL], [source_a])
     plt.close(fig)
@@ -260,7 +260,14 @@ def _s8(data, output, plt):
         ax.scatter(subset["hazard_burden"], subset["capacity_headroom"], s=10 + 28 * np.clip(subset["gciri"] / 100, 0, 1), color=color, alpha=0.58, edgecolor="white", linewidth=0.25, label=label.capitalize(), zorder=3)
     ax.axvline(landscape["hazard_burden"].median(), color=MUTED, linewidth=0.8, linestyle=(0, (3, 3)))
     ax.axhline(landscape["capacity_headroom"].median(), color=MUTED, linewidth=0.8, linestyle=(0, (3, 3)))
-    ax.set_xlabel("Hazard burden"); ax.set_ylabel("Capacity headroom"); ax.set_xlim(0, landscape["hazard_burden"].max() * 1.05); ax.set_ylim(0, landscape["capacity_headroom"].max() * 1.05); ax.legend(frameon=False, fontsize=8, loc="upper right"); sf.style_axis(ax); ax.grid(color=GRID, linewidth=0.45, alpha=0.6)
+    ax.set_xlabel("Hazard burden (GCIRI points)"); ax.set_ylabel("Capacity headroom (GCIRI points)"); ax.set_xlim(0, landscape["hazard_burden"].max() * 1.05); ax.set_ylim(0, landscape["capacity_headroom"].max() * 1.05)
+    from matplotlib.lines import Line2D
+    color_handles = [Line2D([], [], marker="o", ls="none", color=col, ms=4.5, label=lbl.capitalize()) for lbl, col in colors.items()]
+    size_handles = [Line2D([], [], marker="o", ls="none", mfc="#7A8A96", mec="white", ms=np.sqrt(10 + 28 * v / 100), label=f"GCIRI {v}") for v in (25, 50, 80)]
+    leg1 = ax.legend(handles=color_handles, title="Weakest capacity", title_fontsize=7.2, frameon=False, fontsize=7.2, loc="upper right")
+    ax.add_artist(leg1)
+    ax.legend(handles=size_handles, title="Baseline score", title_fontsize=7.2, frameon=False, fontsize=7.0, loc="lower right")
+    sf.style_axis(ax); ax.grid(color=GRID, linewidth=0.45, alpha=0.6)
     fig.subplots_adjust(left=0.14, right=0.98, top=0.96, bottom=0.15)
     _save(fig, output, "figs7_policy_pathway_landscape", 1, [sf.POLICY_CITY_REL], [source_c])
     plt.close(fig)
