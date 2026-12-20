@@ -687,7 +687,7 @@ def main():
     rep_ax.set(xlim=(0, 100), ylim=(0, 100), xticks=[0, 50, 100], yticks=[0, 50, 100], xlabel="Initial GCIRI", ylabel="Independent repeat GCIRI")
     setup(rep_ax)
     rep_ax.legend(loc="upper left", frameon=False, fontsize=5.0, handlelength=1.1, labelspacing=0.15)
-    rep_ax.text(0.97, 0.04, f"r = {r_rep51:.3f}\nMAE = {mae_rep51:.2f}", transform=rep_ax.transAxes, ha="right", va="bottom", fontsize=5.1, bbox={"boxstyle": "round,pad=.2", "fc": "white", "ec": "none", "alpha": 0.9})
+    rep_ax.text(0.97, 0.04, f"n = {len(pair)} non-anchor\nMAE = {mae_rep51:.2f} pts", transform=rep_ax.transAxes, ha="right", va="bottom", fontsize=5.1, bbox={"boxstyle": "round,pad=.2", "fc": "white", "ec": "none", "alpha": 0.9})
 
     # f: phase landscape & simplified deviance envelopes (Repeat MAE removed).
     tag_mm(fig, 93, 67.5, "f")
