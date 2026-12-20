@@ -113,15 +113,16 @@ This deterministic offline script uses the vendored `_data/external_validation_v
 inputs. The primary workspace can refresh these from its read-only sibling;
 standalone releases use the vendored copies. No network or model calls occur.
 
-Main Fig. 2 validation scripts use strictly out-of-anchor benchmarks,
-excluding all 110 prompt anchor city names (103 matched canonical cities),
-evaluating 156 unseen countries (5,759 unseen cities) against official GIRI,
-UCDB R2024A subnational HDI (`n = 5,738`) and PPP-GDP (`n = 5,759`),
-non-anchor WBES outages (`111` countries), WDI grid losses (`136` countries),
-within-country VIIRS (`n = 5,720`), Numbeo (`n = 99`), FEMA (`n = 178`), and
-out-of-anchor 51-city same-day repeatability (`44` countries). Legacy
-secondary EIU transcriptions and historical 50-city archive overlaps are
-excluded from main validation. P values are scipy descriptive approximations.
+Main Fig. 2 validation scripts use strictly non-anchor benchmarks via
+`(ISO3, UCDB_ID)` crosswalks, excluding all 109 matched prompt-anchor cities
+(from 119 prompt strings), evaluating 156 non-anchor countries (5,753 cities)
+against official GIRI, UCDB R2024A subnational HDI (`n = 5,732`) and PPP-GDP
+(`n = 5,753`), non-anchor WBES outages (`111` countries), WDI grid losses
+(`136` countries), within-country VIIRS (`n = 5,714`), Numbeo, FEMA, and
+strictly non-anchor 51-city same-day repeatability (`45` countries, `r = 0.999`,
+`MAE = 0.60`). Legacy secondary EIU transcriptions and historical 50-city
+archive overlaps are excluded from main validation. P values are scipy
+descriptive approximations.
 
 Compact `step_03_r1_ratings.csv.gz` and `step_04_r2_ratings.csv.gz` retain all structured
 ratings and evidence labels, omitting free-text reasoning. `step_05_consul.csv`
@@ -131,13 +132,13 @@ The mode table is in `result4_mode_validation_20261112_211732`, and the restorat
 ablation export is in `result4_restorative_boundary_20261112_211732` beneath the
 paper directory. Table S1 retains the historical FEMA n=184 entries and adds
 explicitly tagged validation scopes. Extended Data Fig. 1 is aligned to the current workflow.
-This update is committed locally; it has not been pushed or submitted.
+This release is synchronized and published on GitHub.
 
 For offline v29 replay, steps 7 and 9 require `--model-version cardona_v29`; the
 legacy default remains available for frozen v28 reproduction. Do not rerun the paid council.
 
-Architecture is Extended Data Fig. 1 (`fig1_method_architecture_claude_consul.png`,
-with Stage 1 retrieval profiling marked Optional and ChatGPT restored in Stage 2).
+Architecture is Extended Data Fig. 1 (`fig1_method_architecture_council.png`,
+with Stage 1 retrieval profiling marked Optional and GPT-5 in Stage 2).
 Empirical source images `fig2_fpv_v2.png` (Fig. 1), `fig6_validation_fpv_v2.png` (Fig. 2),
 `fig3_fpv_v2.png` (Fig. 3), `fig4_fpv_v2.png` (Fig. 4, panel e plotting within-country
 demeaned GCIRI across 127 multi-city countries), and `fig5_fpv_v2.png` (Fig. 5) form
@@ -145,17 +146,17 @@ the five main figures. Existing hazard-development panels are Extended Data Fig.
 and the 161-country full-sample GIRI check is Extended Data Fig. 3.
 
 
-## Out-of-anchor validation and within-country typology updates
+## Non-anchor validation and within-country typology updates
 
 - **Main Fig. 2 (`_figures/gciri_fpv_candidates_20261113/fig6_validation_fpv_v2.png`)**
-  presents strictly out-of-anchor validation across 156 unseen countries and 5,759
-  unseen cities (panel a), a bivariate night-light halo map paired with unmixed
-  restorative strength (panel b), a 13-benchmark strictly non-anchor Spearman
-  matrix from UCDB-HDI and UCDB-GDP to Numbeo and World Bank reliability (panel c),
+  presents strictly non-anchor validation across 156 countries and 5,753 cities
+  (panel a), a bivariate night-light halo map paired with foundational restorative
+  capacity (panel b), a 13-benchmark strictly non-anchor Spearman matrix from
+  UCDB-HDI and UCDB-GDP to Numbeo and World Bank reliability (panel c),
   non-anchor World Bank outage and UCDB subnational HDI scatters (panel d), two-round
-  deliberation spread contraction paired with 51-city out-of-anchor same-day
-  repeatability (`r = 0.9986, MAE = 0.94`, panel e), and single-model divergence
-  profiles (panel f). Re-render via
+  deliberation spread contraction paired with 51-city strictly non-anchor same-day
+  repeatability across 45 countries (`r = 0.999, MAE = 0.60`, panel e), and
+  single-model divergence profiles (panel f). Re-render via
   `OPENBLAS_NUM_THREADS=1 python3 _figures/gciri_fpv_candidates_20261113/source/render_fig6.py`.
 - **Main Fig. 4 (`fig4_fpv_v2.png`)** panel e plots within-country demeaned GCIRI
   trajectories (`GCIRI minus country mean`) across 127 multi-city countries (`n = 5,819`)
