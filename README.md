@@ -1,7 +1,7 @@
 # Global City Infrastructure Resilience Index (GCIRI) for 5,862 cities
 
 This repository contains the code and derived data behind the manuscript
-*Global urban infrastructure resilience deficits and scale-reversed capacity bottlenecks*
+*Global urban infrastructure resilience deficits and capacity bottlenecks*
 (Zhang, Jiang, Guo, Chen and Yan; manuscript in preparation). The study assesses urban
 infrastructure resilience for 5,862 cities with at least 100,000 residents in
 161 countries. A multi-agent council of eight large language models rates 18
