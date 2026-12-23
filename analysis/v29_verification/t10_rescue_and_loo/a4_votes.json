@@ -1,0 +1,93 @@
+{
+  "r1": 816167,
+  "r2": 758984,
+  "decision": {
+    "adjusted": 510819,
+    "kept": 248164,
+    "keep": 1
+  },
+  "r2_no_valid_r1": 22584,
+  "r2_prior_disagree": 0,
+  "r2_real_changes": 499556,
+  "r1_hist": {
+    "8": 77780,
+    "7": 27511,
+    "6": 225
+  },
+  "r2_hist": {
+    "7": 83137,
+    "8": 21546,
+    "6": 642,
+    "4": 130,
+    "5": 51,
+    "3": 10
+  },
+  "original_missing": 1250,
+  "rescued_missing": 280,
+  "before_missing": 280,
+  "final_missing": 0,
+  "rescue_to_before_changes": 0,
+  "fallback_mismatch": 0,
+  "fallback_r1": 0,
+  "kept_unmatched_cells": 78731,
+  "kept_missing_votes": 79265,
+  "kept": 754569,
+  "weights_missing_cells": 970,
+  "consensus_flags": 103677,
+  "nonempty1": 816791,
+  "nonemptyhist1": {
+    "8": 78254,
+    "7": 27187,
+    "6": 75
+  },
+  "trimvalid1": 816168,
+  "invalid1": {
+    "G": 412,
+    "G-": 102,
+    "H": 72,
+    "GTM": 19,
+    "H-": 3,
+    "GHA": 3,
+    "G+": 3,
+    "GRC": 1,
+    " BOT": 1,
+    "BOt": 1,
+    "S-": 1,
+    "E/weak": 1,
+    "COD": 1,
+    "E/或更低": 1,
+    "COORD_TBD": 1,
+    "Uq": 1,
+    "E|C-": 1
+  },
+  "sd_median1": 13.093073414159543,
+  "nonempty2": 758993,
+  "nonemptyhist2": {
+    "7": 83137,
+    "8": 21550,
+    "6": 639,
+    "4": 130,
+    "5": 50,
+    "3": 10
+  },
+  "trimvalid2": 758989,
+  "invalid2": {
+    " BOT": 5,
+    "G": 2,
+    "S-": 1,
+    "Shantou": 1
+  },
+  "sd_median2": 5.824823725107175,
+  "nonempty_decision": {
+    "adjusted": 510827,
+    "kept": 248165,
+    "keep": 1
+  },
+  "ordinary_to_rescue_valid_changed": 0,
+  "ordinary_match": 104266,
+  "rescue_no_weights": 970,
+  "ordinary_exact_tier": 104266,
+  "ordinary_valid_kept": 668968,
+  "rescue_slots": 6934,
+  "fallback_votes": 1500
+}

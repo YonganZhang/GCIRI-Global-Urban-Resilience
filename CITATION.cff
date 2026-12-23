@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the article."
-title: "Global City Infrastructure Resilience Index (GCIRI) for 5,862 cities: code and data"
+title: "GCIRI: Global Urban Infrastructure Resilience Deficits and Capacity Bottlenecks (Code and Data)"
 authors:
   - family-names: Zhang
     given-names: Yongan
@@ -13,10 +13,10 @@ authors:
   - family-names: Yan
     given-names: Jinyue
 license: MIT
-repository-code: "https://github.com/YonganZhang/global-city-resilience-paper2"
+repository-code: "https://github.com/YonganZhang/GCIRI-Global-Urban-Resilience"
 preferred-citation:
   type: article
-  title: "Global city infrastructure resilience, weaknesses and development by an LLM agent council"
+  title: "Global urban infrastructure resilience deficits and capacity bottlenecks"
   authors:
     - family-names: Zhang
       given-names: Yongan
@@ -28,4 +28,5 @@ preferred-citation:
       given-names: Yuntian
     - family-names: Yan
       given-names: Jinyue
+  journal: "Nature Sustainability"
   status: submitted

@@ -1,166 +1,174 @@
-# Global City Infrastructure Resilience Index (GCIRI) for 5,862 cities
+<h1 align="center">GCIRI: Global Urban Infrastructure Resilience Deficits and Capacity Bottlenecks</h1>
 
-This repository contains the code and derived data behind the manuscript
-*Global urban infrastructure resilience deficits and capacity bottlenecks*
-(Zhang, Jiang, Guo, Chen and Yan; manuscript in preparation). The study assesses urban
-infrastructure resilience for 5,862 cities with at least 100,000 residents in
-161 countries. A multi-agent council of eight large language models rates 18
-city indicators, and the Global City Infrastructure Resilience Index (GCIRI)
-extends the GIRI framework to the city scale by downscaling national physical
-risk and combining it with absorptive, response and restorative capacities.
+<p align="center">
+  <a href="https://www.nature.com/natsustain/"><img alt="Target Journal: Nature Sustainability" src="https://img.shields.io/badge/Manuscript-Nature%20Sustainability-1B5E20?style=for-the-badge&logo=springer&logoColor=white"></a>
+  <img alt="Global Cities" src="https://img.shields.io/badge/Global%20Cities-5%2C862%20(161%20Countries)-0E7490?style=for-the-badge">
+  <img alt="Offline Verification" src="https://img.shields.io/badge/Offline%20Verification-5%2F5%20Suites%20PASS-137333?style=for-the-badge">
+</p>
 
-The model code that introduced the council and the downscaling for a 50-city
-benchmark is released separately at
-<https://github.com/YonganZhang/global-city-resilience-paper1-scs>.
+<p align="center">
+  <a href="DATA_CARD.md"><img alt="Data Card" src="https://img.shields.io/badge/Data%20Card-v29%20Canonical-0284C7?style=flat-square"></a>
+  <a href="DATA_LICENSE.md"><img alt="Derived Data: CC BY 4.0" src="https://img.shields.io/badge/Derived%20Data-CC%20BY%204.0-0284C7?style=flat-square"></a>
+  <a href="LICENSE"><img alt="Code License: MIT" src="https://img.shields.io/badge/Code%20License-MIT-6E6E73?style=flat-square"></a>
+  <a href="environment.yml"><img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square"></a>
+  <a href="SHA256SUMS.txt"><img alt="Integrity: SHA-256 Verified" src="https://img.shields.io/badge/Integrity-SHA--256%20Manifest-4B5563?style=flat-square"></a>
+</p>
 
-## Contents
+<p align="center">
+  <a href="#abstract">Abstract</a> &nbsp;·&nbsp;
+  <a href="#key-findings">Key Findings</a> &nbsp;·&nbsp;
+  <a href="#framework">Framework</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick Start &amp; Offline Verification</a> &nbsp;·&nbsp;
+  <a href="#repository-structure">Repository Structure</a> &nbsp;·&nbsp;
+  <a href="#source-data">Figure Source Data</a> &nbsp;·&nbsp;
+  <a href="#citation">Citation</a>
+</p>
 
-| Path | Contents |
-|---|---|
-| `_pipelines/01_baseline_gciri/` | Assessment pipeline: metadata (step 1), council rounds R1, R2 and Consul (steps 3-5), absorptive factor (6), physical-risk downscaling (7), capacities (8) and GCIRI (9) |
-| `_pipelines/.../outputs/v29_full5862_cardona_detaut_20261112/` | Results of the full run: council indicator ratings (`step_05_consul.csv`), intermediate tables and the city results (`analysis/full_gciri_with_meta.csv`) |
-| `_code/llm/` | Prompt builders, indicator definitions, rating scale and the gateway client used by the council |
-| `_code/giri/` | Physical-risk downscaling and the GIRI performance geometry |
-| `_code/plotting_v28_full5862/` | Analyses and figure code for the main, Extended Data and Supplementary figures |
-| `_paper/.../`, `_figures/.../source_data/` | Derived analysis tables used by the figures and tables (weakness patterns, sensitivity to thresholds and downscaling settings, reference comparisons) |
-| `_outputs/master_v27_6/master_v28_ucdb.parquet` | City input table: urban-centre identifiers, hazard, exposure and national reference values |
-| `_data/` | Country metadata, the indicator prompt and council roster workbook, and GIRI calibration coefficients |
-| `analysis/mainline_diagnostics.py` | Reproduces the statistics reported in Results and Discussion |
-| `source_data/` | Source data for every main and Extended Data figure (Excel, one workbook per figure) |
+---
 
-## Reproducing the results
+<a id="abstract"></a>
+## Abstract
 
-Start at the repository root with dependencies from requirements.txt already installed.
-Steps 6–9 independently reproduce all 5,862 city core fields exactly. The verifier
-reattaches the released frozen metadata and ancillary ensemble diagnostics, without
-re-estimating those fields, and verifies every column of the reconstructed full table.
-Scratch outputs stay under outputs/rerun and never overwrite canonical results.
+Urban infrastructure resilience determines whether cities absorb shocks, sustain services and recover under climate extremes, making global city-scale assessment vital for adaptation investment. Yet fragmented modelling scales, municipal data scarcity and inadequate capability representation leave global spatial patterns, resilience deficits and capacity bottlenecks unresolved. Here we develop the **Global City Infrastructure Resilience Index (GCIRI)**, integrating a heterogeneous multi-agent large language model framework with global multi-hazard and urban data for global city-scale assessment across **5,862 urban centres** ($\ge 100{,}000$ residents in 2025, housing ~3.3 billion residents across 161 countries). We find widespread urban resilience deficits, with nearly half of assessed cities (**47.0%**, 1.20 billion residents) in low resilience and Global South cities averaging barely half of Global North levels. For capacity bottlenecks, post-disaster recovery is the primary weakness in **60.6%** of cities globally, whereas shock absorption dominates in **94.3%** of megacities (33 of 35). By uncovering developmental and urban-scale resilience patterns and establishing six rule-based archetypes (**P1–P6**), this study informs customized global resilience strategies across development stages and city sizes.
+
+---
+
+<a id="key-findings"></a>
+## Key Findings
+
+| Dimension | Headline Result (Canonical v29) |
+| --- | --- |
+| **Global Spatial Patterns** | **47.0%** of assessed cities (1.20 billion residents) fall into low resilience ($\mathrm{GCIRI} < 40$) versus **16.5%** in high resilience ($\ge 70$), with persistent North–South divides inside matched latitude/longitude bands and metropolitan masking across regions |
+| **Multi-Source Validation** | Strictly excluding all 109 identifier-matched benchmark cities (5,753 cities, 156 countries), national aggregates align closely with official GIRI ($r = 0.977$, $\rho = 0.961$); all three capacities rank top three on World Bank monthly outages after income control; withholding city names in a 40-city blinded control cuts within-country dispersion by **74.7%** |
+| **Resilience Deficits** | Equal-city Global South averages reach **51.4%** of Global North levels (**55.7%** population-weighted), dropping **47.3%** into lower-middle-income economies with post-disaster recovery forming the deepest capability shortfall (**48.2%** of Northern levels) |
+| **Capacity Bottlenecks & Scale Reversal** | Post-disaster recovery is weakest in **60.6%** of cities globally, yet reverses monotonically with city size to shock absorption in **94.3%** of megacities ($\ge 10$ million residents), driven by recovery scaling nearly twice as steeply (+98.7%) as physical absorption (+39.4%) |
+| **Six Archetypes (P1–P6)** | High-resilience archetypes (P1, P2) cover **81.0%** of Northern versus **6.0%** of Southern cities; risk-buffered **P2** hubs trail capacity-backed **P1** hubs by **27%–29%** across every underlying capacity despite mild hazard baselines |
+
+---
+
+<a id="framework"></a>
+## Methodology & Visual Highlights
+
+### Multi-Agent Collaborative Assessment Framework (Extended Data Fig. 1)
+<p align="center">
+  <img src="docs/assets/framework_edfig1.png" width="96%" alt="Multi-agent collaborative framework for global urban infrastructure resilience assessment"/>
+</p>
+
+### Global Spatial Distribution & Scale-Driven Bottleneck Reversal (Figs. 1 & 4)
+<p align="center">
+  <img src="docs/assets/fig1_global_map.png" width="96%" alt="Global spatial distribution of urban infrastructure resilience"/>
+</p>
+<p align="center">
+  <img src="docs/assets/fig4_bottleneck_reversal.png" width="96%" alt="Global urban capacity bottlenecks and scale-driven reversal"/>
+</p>
+
+### Customized Global Urban Resilience Strategies Across Six Archetypes (Fig. 5)
+<p align="center">
+  <img src="docs/assets/fig5_six_archetypes.png" width="96%" alt="Customized global urban resilience strategies across six archetypes"/>
+</p>
+
+---
+
+<a id="quick-start"></a>
+## Quick Start & One-Command Offline Verification
+
+All headline results, external benchmarks, masked city-name controls, rescue-ballot reconciliation, strict leave-one-model-out stability checks, and US BRIC county-clustered audits reproduce deterministically offline on standard CPU hardware with **zero paid LLM API calls** and **zero network downloads**.
+
+### 1. Environment Setup
+
+```bash
+# Option A: Conda
+conda env create -f environment.yml
+conda activate gciri-resilience
+
+# Option B: pip
+pip install -r requirements.txt
+```
+
+### 2. Run the Full Offline Verification Suite (5 Suites + 13 Source-Data Workbooks)
+
+```bash
+python3 analysis/verify_all_open_science.py
+```
+
+This single command verifies:
+1. **Canonical v29 mainline diagnostics** across all 5,862 cities (`analysis/mainline_diagnostics.py`)
+2. **Offline v29 external benchmark validation** (`_code/plotting_v28_full5862/external_validation_v29.py`)
+3. **B1 masked city-name control** across 40 independent cities in 10 countries / 3,576 balanced pairs (`analysis/v29_verification/b1_masked_control/verify_b1_masked_control.py`)
+4. **T10 rescue ballot ledger & strict leave-one-model-out replay** across 105,516 city–indicator evaluations (`analysis/v29_verification/t10_rescue_and_loo/verify_t10_rescue_and_loo.py`)
+5. **US BRIC 28-pair county-clustered audit** across 180 matched cities / 143 counties (`analysis/v29_verification/bric_28pairs/verify_bric_28pairs.py`)
+
+### 3. Independently Replay Core Steps 6–9 (Hazard Adjustment, Capacities & Analytical GIRI Trapezoid Normalization)
 
 ```bash
 cd _pipelines/01_baseline_gciri
 mkdir -p outputs/rerun
-cp outputs/v29_full5862_cardona_detaut_20261112/step_01_meta.yml outputs/v29_full5862_cardona_detaut_20261112/step_05_consul.csv outputs/rerun/
+cp outputs/v29_full5862_cardona_detaut_20261112/step_01_meta.yml \
+   outputs/v29_full5862_cardona_detaut_20261112/step_05_consul.csv outputs/rerun/
 python3 step_06_compute_f.py --out outputs/rerun
 python3 step_07_compute_r_ph_city.py --out outputs/rerun --model-version cardona_v29
 python3 step_08_compute_capacities.py --out outputs/rerun
 python3 step_09_compute_gciri.py --out outputs/rerun --model-version cardona_v29
 cd ../..
 python3 analysis/verify_v29_replay.py
-python3 analysis/mainline_diagnostics.py
-python3 _code/plotting_v28_full5862/external_validation_v29.py
 ```
 
-Re-running the council (steps 1 and 3-5) requires an OpenAI-compatible gateway
-that serves the eight registered models. Set `LLM_BASE_URL`, `LLM_API_KEY` (or
-`LLM_API_KEY_POOL`, comma-separated) and `GCIRI_ALLOW_PAID_LLM=1`. No endpoint
-or credential is stored in this repository. Model outputs vary over time, so a
-new run will not reproduce the released ratings exactly.
+> **Note on re-running the live 8-model council (Steps 1 & 3–5)**: Requires an OpenAI-compatible gateway (`LLM_BASE_URL`, `LLM_API_KEY` or `LLM_API_KEY_POOL`, and `GCIRI_ALLOW_PAID_LLM=1`). No credentials or endpoints are stored in this repository. Optional live web retrieval (`LLM_INCLUDE_TAVILY=1`) remained disabled throughout the baseline cross-sectional assessment.
 
-Web retrieval of city sources (Stage 1 in Extended Data Fig. 1) is optional and off by
-default. Set `LLM_INCLUDE_TAVILY=1` and `TAVILY_API_KEY` (or `TAVILY_API_KEYS`,
-comma-separated) to add encyclopaedia, government and international-organization
-and academic summaries to the first-round prompts. Cities without cached sources
-are searched through the Tavily API and cached under `_data/tavily_cache_clean/`.
-The released ratings were produced without retrieval.
+---
 
-## Data
+<a id="repository-structure"></a>
+## Repository Structure
 
-- `analysis/full_gciri_with_meta.csv`: one row per city with UCDB identifier,
-  country, coordinates, 2025 population, absorptive loss (`cap_abs`), response
-  deficit (`cap_resp`), restorative capacity (`cap_rest`), city physical risk
-  (`r_ph_city`), absorptive factor (`f_city`) and GCIRI. Strengths used in the paper are the unmixed indicator means reported as
-  `absorptive_strength`, `response_strength`, and `restorative_strength`.
-  `cap_abs` is the risk-integrated loss depth and must not be inverted as a pure capacity.
-- `step_05_consul.csv`: final rating tier and score for each city and indicator,
-  with retained and excluded council models and evidence weights. Consul screening rationales are included; compact R1 and R2 extracts omit
-  raw free-text reasoning while retaining structured evidence and marker fields.
-- `step_07_r_ph_city.csv`: local hazard (`h_ratio`), exposure (`e_ratio`) and
-  vulnerability (`v_ratio`) ratios and the downscaled physical risk;
-  `step_07_r_ph_city_full_6275.parquet` holds the same quantities at full precision
-  together with the exposure fields of the city input table.
-- `_outputs/master_v27_6/master_v28_ucdb.parquet`: city input table. Night-time
-  light is the 2025 average of the VIIRS monthly composites; a tile between 10°W
-  and 0° and between 40°N and 75°N that is absent from the exported composites is
-  filled from the 2024 annual VIIRS Nighttime Lights composite (Supplementary Note 2).
-- Extended Data Tables 2 and 3 and Supplementary Tables 1, 2 and 4 are given as
-  data in `_figures/.../source_data/` and `_paper/.../downscaling_sensitivity_*/`.
-  Structured individual R1 and R2 ratings are included as compressed extracts.
-  Older analysis scripts expecting raw uncompressed reasoning dumps require
-  adaptation; the verified offline entrypoints above use the compact release.
+| Path | Description |
+| --- | --- |
+| `_pipelines/01_baseline_gciri/` | End-to-end assessment pipeline (Steps 1–9), including canonical v29 outputs (`analysis/full_gciri_with_meta.csv`, `step_05_consul.csv`, compressed structured R1/R2 ratings) |
+| `_code/llm/` | Standardized 18-indicator prompt builders, 21-tier rating rubric, fixed benchmark city tables, and council client |
+| `_code/giri/` | Pure-hazard comparative local physical-risk adjustment ($\alpha_H = 0.8$) and parameter-free $250/9$ analytical GIRI trapezoid geometry |
+| `_code/plotting_v28_full5862/` | Offline external validation (`external_validation_v29.py`) and figure-generation code |
+| `analysis/` | `verify_all_open_science.py`, `verify_v29_replay.py`, `mainline_diagnostics.py`, and `v29_verification/` (`b1_masked_control/`, `t10_rescue_and_loo/`, `bric_28pairs/`) |
+| `source_data/` | Canonical v29 Excel workbooks for **Main Figs. 1–5**, **Extended Data Figs. 1–7**, and **Extended Data Tables 1–3** |
+| `_outputs/master_v27_6/master_v28_ucdb.parquet` | Harmonized 5,862-city input table (UCDB boundaries, 2025 population, multi-hazard layers, VIIRS night-time lights, national GIRI) |
+| `_data/` | Indicator rubric & council roster workbook, national GIRI calibration metadata, and vendored offline external benchmark inputs |
+| `DATA_CARD.md` | Detailed variable schema, provenance notes, and scientific boundary documentation |
+| `SHA256SUMS.txt` | Cryptographic integrity manifest for canonical v29 outputs, source data, and verification suites |
 
-Not included: raw hazard rasters, population and night-time-light grids, urban
-centre polygons, raw multi-turn model logs and API request records. The upstream data are available from their providers: GHSL Urban
-Centre Database R2024A, GIRI (UNEP-GRID and CDRI), WorldPop and the VIIRS
-night-time light composites of the Earth Observation Group.
+---
+
+<a id="source-data"></a>
+## Canonical v29 Figure & Table Source Data
+
+All 13 panel-aligned Excel workbooks are archived in [`source_data/`](source_data/):
+
+- **Main Figures**: `Fig_1_source_data.xlsx`, `Fig_2_source_data.xlsx`, `Fig_3_source_data.xlsx`, `Fig_4_source_data.xlsx`, `Fig_5_source_data.xlsx`
+- **Extended Data Figures**: `Extended_Data_Fig_1_source_data.xlsx` through `Extended_Data_Fig_7_source_data.xlsx`
+- **Extended Data Tables**: `Extended_Data_Tables_source_data.xlsx` (Tables 1–3)
+
+Full variable definitions and upstream dataset attribution (GHS-UCDB R2024A, GIRI/CDRI, WorldPop 2020, NOAA/EOG VIIRS, World Bank WBES & WDI, FEMA NRI, BRIC) are documented in [`DATA_CARD.md`](DATA_CARD.md).
+
+---
 
 ## Licences
 
-Code is released under the MIT License (`LICENSE`). Derived data are released
-under CC BY 4.0 (`DATA_LICENSE.md`); upstream datasets remain under their own
-terms. Please cite the article (see `CITATION.cff`) when using this material.
+- **Source code**: [MIT License](LICENSE)
+- **Derived datasets & source data**: [Creative Commons Attribution 4.0 International (CC BY 4.0)](DATA_LICENSE.md)
+- **Upstream datasets**: Remain subject to their original providers' terms.
 
+---
 
-## v29 offline validation release
+<a id="citation"></a>
+## Citation
 
-The active canonical run is v29_full5862_cardona_detaut_20261112. It contains
-5,862 cities in 161 countries, an H-only local hazard adjustment, pure capacity
-ratings and the Cardona/GIRI theoretical normalization. Older v28 folders are
-historical and must not be mixed with the v29 analysis or mode table.
+If you use this codebase, dataset, or verification suite, please cite:
 
-Run `python3 _code/plotting_v28_full5862/external_validation_v29.py` from the
-repository root. Dependencies are pandas, numpy, scipy, PyYAML and pyarrow.
-This deterministic offline script uses the vendored `_data/external_validation_v29`
-inputs. The primary workspace can refresh these from its read-only sibling;
-standalone releases use the vendored copies. No network or model calls occur.
+```bibtex
+@article{Zhang2026GCIRI,
+  title   = {Global urban infrastructure resilience deficits and capacity bottlenecks},
+  author  = {Zhang, Yongan and Jiang, Yujie and Guo, Zhiling and Chen, Yuntian and Yan, Jinyue},
+  journal = {Nature Sustainability},
+  year    = {2026},
+  note    = {Manuscript submitted; code and data at https://github.com/YonganZhang/GCIRI-Global-Urban-Resilience}
+}
+```
 
-Main Fig. 2 validation scripts use strictly non-anchor benchmarks via
-`(ISO3, UCDB_ID)` crosswalks, excluding all 109 matched prompt-anchor cities
-(from 119 prompt strings), evaluating 156 non-anchor countries (5,753 cities)
-against official GIRI, UCDB R2024A subnational HDI (`n = 5,732`) and PPP-GDP
-(`n = 5,753`), non-anchor WBES outages (`111` countries), WDI grid losses
-(`136` countries), within-country VIIRS (`n = 5,714`), Numbeo, FEMA, and
-strictly non-anchor 51-city same-day repeatability (`45` countries, `r = 0.999`,
-`MAE = 0.60`). Legacy secondary EIU transcriptions and historical 50-city
-archive overlaps are excluded from main validation. P values are scipy
-descriptive approximations.
-
-Compact `step_03_r1_ratings.csv.gz` and `step_04_r2_ratings.csv.gz` retain all structured
-ratings and evidence labels, omitting free-text reasoning. `step_05_consul.csv`
-contains screening rationales and structured aggregation fields. Full unredacted
-multi-turn transcripts remain archived for reasonable verification requests.
-The mode table is in `result4_mode_validation_20261112_211732`, and the restorative
-ablation export is in `result4_restorative_boundary_20261112_211732` beneath the
-paper directory. Table S1 retains the historical FEMA n=184 entries and adds
-explicitly tagged validation scopes. Extended Data Fig. 1 is aligned to the current workflow.
-This release is synchronized and published on GitHub.
-
-For offline v29 replay, steps 7 and 9 require `--model-version cardona_v29`; the
-legacy default remains available for frozen v28 reproduction. Do not rerun the paid council.
-
-Architecture is Extended Data Fig. 1 (`fig1_method_architecture_council.png`,
-with Stage 1 retrieval profiling marked Optional and GPT-5 in Stage 2).
-Empirical source images `fig2_fpv_v2.png` (Fig. 1), `fig6_validation_fpv_v2.png` (Fig. 2),
-`fig3_fpv_v2.png` (Fig. 3), `fig4_fpv_v2.png` (Fig. 4, panel e plotting within-country
-demeaned GCIRI across 127 multi-city countries), and `fig5_fpv_v2.png` (Fig. 5) form
-the five main figures. Existing hazard-development panels are Extended Data Fig. 2,
-and the 161-country full-sample GIRI check is Extended Data Fig. 3.
-
-
-## Non-anchor validation and within-country typology updates
-
-- **Main Fig. 2 (`_figures/gciri_fpv_candidates_20261113/fig6_validation_fpv_v2.png`)**
-  presents strictly non-anchor validation across 156 countries and 5,753 cities
-  (panel a), a bivariate night-light halo map paired with foundational restorative
-  capacity (panel b), a 13-benchmark strictly non-anchor Spearman matrix from
-  UCDB-HDI and UCDB-GDP to Numbeo and World Bank reliability (panel c),
-  non-anchor World Bank outage and UCDB subnational HDI scatters (panel d), two-round
-  deliberation spread contraction paired with 51-city strictly non-anchor same-day
-  repeatability across 45 countries (`r = 0.999, MAE = 0.60`, panel e), and
-  single-model divergence profiles (panel f). Re-render via
-  `OPENBLAS_NUM_THREADS=1 python3 _figures/gciri_fpv_candidates_20261113/source/render_fig6.py`.
-- **Main Fig. 4 (`fig4_fpv_v2.png`)** panel e plots within-country demeaned GCIRI
-  trajectories (`GCIRI minus country mean`) across 127 multi-city countries (`n = 5,819`)
-  for coastal, inland plains, highland, and riverine lowland cities.
-- **Extended Data Note 2 & Discussion** document Round 2 consensus calibration dynamics
-  and verify that independent Round 1 unweighted eight-model means reproduce final
-  composite GCIRI at `r = 0.9962` (`MAE = 1.74`) across all 5,862 cities.
+See also [`CITATION.cff`](CITATION.cff). For correspondence regarding the manuscript or dataset, please contact Zhiling Guo (`zhiling.guo@polyu.edu.hk`), Yuntian Chen (`ychen@eitech.edu.cn`), or Jinyue Yan (`j-jerry.yan@polyu.edu.hk`).

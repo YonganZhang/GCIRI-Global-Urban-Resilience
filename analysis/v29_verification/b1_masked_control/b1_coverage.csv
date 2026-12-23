@@ -1,0 +1,6 @@
+model,slots,named,blind,paired,balanced
+deepseek-v4-flash,720,720,720,720,720
+gemini-2.5-flash-lite,720,719,720,719,716
+glm-4-flash,720,716,720,716,704
+gpt-5-nano,720,719,720,719,716
+qwen-flash,720,720,720,720,720

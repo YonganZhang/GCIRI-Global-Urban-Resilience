@@ -1,0 +1,4 @@
+route,cells,nonempty_R1,valid_R1,nonempty_R2,valid_R2,kept_slots,actual_used,tier_matches
+fallback,280,2110,2105,1500,1500,0,1500,280
+ordinary,104266,807281,806663,750365,750357,747635,668968,104266
+rescue,970,7400,7399,7128,7127,6934,6922,970

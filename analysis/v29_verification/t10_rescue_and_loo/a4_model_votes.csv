@@ -1,0 +1,17 @@
+round,model,rows,valid,missing
+1,deepseek-v4-flash,105516,105493,23
+1,doubao-seed-2-0-mini-260215,105516,105412,104
+1,gemini-2.5-flash-lite,105516,105475,41
+1,glm-4-flash,105516,104876,640
+1,gpt-5-nano,105516,105434,82
+1,llama-4-scout-17b-16e-instruct,105516,105514,2
+1,moonshot-v1-128k,105516,78449,27067
+1,qwen-flash,105516,105514,2
+2,deepseek-v4-flash,105516,105491,25
+2,doubao-seed-2-0-mini-260215,105516,105417,99
+2,gemini-2.5-flash-lite,105516,105263,253
+2,glm-4-flash,105516,105335,181
+2,gpt-5-nano,105516,105116,400
+2,llama-4-scout-17b-16e-instruct,105516,105144,372
+2,moonshot-v1-128k,105516,21703,83813
+2,qwen-flash,105516,105515,1

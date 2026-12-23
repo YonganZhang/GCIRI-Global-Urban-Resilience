@@ -1,0 +1,971 @@
+indicator,city,slots,available,multiple,mean,replay,ok
+Building_safety_governance,Batangas City [PHL; UCDB 3436],8,8,0,37.95,37.95454545454545,True
+Building_safety_governance,Bataysk [RUS; UCDB 5049],7,7,0,54.04,54.03846153846154,True
+Building_safety_governance,Bathinda [IND; UCDB 5588],7,7,0,39.72,39.72222222222222,True
+Building_safety_governance,Batkhela [PAK; UCDB 4726],6,6,0,25.28,25.27777777777778,True
+Building_safety_governance,Batman [TUR; UCDB 6597],6,6,0,48.06,48.05555555555556,True
+Building_safety_governance,Batna [DZA; UCDB 5163],7,7,0,34.0,34.0,True
+Building_safety_governance,Baton Rouge [USA; UCDB 6592],7,7,0,79.17,79.16666666666667,True
+Building_safety_governance,Battagram [PAK; UCDB 6436],8,8,0,8.86,8.863636363636363,True
+Building_safety_governance,Battambang [KHM; UCDB 903],8,8,0,31.67,31.666666666666668,True
+Building_safety_governance,Batticaloa [LKA; UCDB 2074],7,7,0,31.59,31.59090909090909,True
+Building_safety_governance,Ondo [NGA; UCDB 4780],6,6,0,22.5,22.5,True
+Building_safety_governance,Ongata Rongai [KEN; UCDB 1978],8,8,0,34.83,34.833333333333336,True
+Building_safety_governance,Ongole [IND; UCDB 10104],7,7,0,27.5,27.5,True
+Building_safety_governance,Onitsha [NGA; UCDB 7092],6,6,0,17.5,17.5,True
+Building_safety_governance,Onne [NGA; UCDB 7406],7,7,0,17.5,17.5,True
+Building_safety_governance,Oradea [ROU; UCDB 435],7,7,0,67.12,67.11538461538461,True
+Building_safety_governance,Orai [IND; UCDB 9118],7,7,0,25.0,25.0,True
+Building_safety_governance,Oral [KAZ; UCDB 141],7,7,0,52.5,52.5,True
+Building_safety_governance,Oran [DZA; UCDB 945],7,7,0,37.12,37.11538461538461,True
+Building_safety_governance,Orani [PHL; UCDB 2165],7,7,0,36.14,36.13636363636363,True
+Building_safety_governance,Zhangjiakou [CHN; UCDB 7999],8,8,0,53.27,53.26923076923077,True
+Building_safety_governance,Zhangpu [CHN; UCDB 11263],7,7,0,47.5,47.5,True
+Building_safety_governance,Zhangpu [CHN; UCDB 11561],7,7,0,47.5,47.5,True
+Building_safety_governance,Zhangqiu [CHN; UCDB 9725],8,8,0,53.33,53.333333333333336,True
+Building_safety_governance,Zhangshu [CHN; UCDB 10857],8,8,0,47.5,47.5,True
+Building_safety_governance,Zhangye [CHN; UCDB 3373],8,8,0,47.5,47.5,True
+Building_safety_governance,Zhangzhou [CHN; UCDB 11537],7,7,0,56.67,56.666666666666664,True
+Building_safety_governance,Zhanjiang [CHN; UCDB 10563],7,7,0,55.83,55.833333333333336,True
+Building_safety_governance,Zhao'an [CHN; UCDB 11541],8,8,0,47.5,47.5,True
+Building_safety_governance,Zhaodong [CHN; UCDB 9235],6,6,0,47.5,47.5,True
+Urban_ecosystem_health,Enugu [NGA; UCDB 7716],8,8,0,17.5,17.5,True
+Urban_ecosystem_health,Enugu Umunze [NGA; UCDB 7444],7,7,0,12.5,12.5,True
+Urban_ecosystem_health,Epe [NGA; UCDB 3178],6,6,0,13.5,13.5,True
+Urban_ecosystem_health,Erbil [IRQ; UCDB 2448],6,6,0,46.67,46.666666666666664,True
+Urban_ecosystem_health,Erciş [TUR; UCDB 6777],6,6,0,46.5,46.5,True
+Urban_ecosystem_health,Erenhot [CHN; UCDB 4966],6,6,0,57.5,57.5,True
+Urban_ecosystem_health,Erfurt [DEU; UCDB 4918],6,6,0,80.83,80.83333333333333,True
+Urban_ecosystem_health,Erie [USA; UCDB 7868],6,6,0,74.0,74.0,True
+Urban_ecosystem_health,Erigavo [SOM; UCDB 3421],7,7,0,11.25,11.25,True
+Urban_ecosystem_health,Erlangen [DEU; UCDB 5012],7,7,0,80.5,80.5,True
+Urban_income_equity,As Suwayda [SYR; UCDB 2772],8,8,0,8.21,8.214285714285714,True
+Urban_income_equity,Asaba [NGA; UCDB 6934],8,8,0,15.5,15.5,True
+Urban_income_equity,Asahikawa [JPN; UCDB 779],8,8,0,71.43,71.42857142857143,True
+Urban_income_equity,Asaka [UZB; UCDB 4613],8,8,0,34.64,34.642857142857146,True
+Urban_income_equity,Asamankese [GHA; UCDB 2939],8,8,0,34.17,34.166666666666664,True
+Urban_income_equity,Asansol [IND; UCDB 11080],8,8,0,22.83,22.833333333333332,True
+Urban_income_equity,Asassa [ETH; UCDB 6509],8,8,0,11.07,11.071428571428571,True
+Urban_income_equity,Asella [ETH; UCDB 6404],8,8,0,11.07,11.071428571428571,True
+Urban_income_equity,Ash Shamiya [IRQ; UCDB 4272],8,8,0,10.36,10.357142857142858,True
+Urban_income_equity,Ash Sharai [SAU; UCDB 1627],8,8,0,52.83,52.833333333333336,True
+Urban_income_equity,Hpakant [MMR; UCDB 1018],8,8,0,5.19,5.1923076923076925,True
+Urban_income_equity,Hrodna [BLR; UCDB 105],6,6,0,52.5,52.5,True
+Urban_income_equity,Huacho [PER; UCDB 1842],8,8,0,35.19,35.19230769230769,True
+Urban_income_equity,Huadian [CHN; UCDB 10225],7,7,0,47.5,47.5,True
+Urban_income_equity,Huadong [CHN; UCDB 10967],6,6,0,47.5,47.5,True
+Urban_income_equity,Huadu [CHN; UCDB 10937],6,6,0,59.5,59.5,True
+Urban_income_equity,Huai'an District [CHN; UCDB 10753],6,6,0,60.23,60.22727272727273,True
+Urban_income_equity,Huaibei [CHN; UCDB 10127],8,8,0,47.5,47.5,True
+Urban_income_equity,Huaiji [CHN; UCDB 10699],6,6,0,55.83,55.833333333333336,True
+Urban_income_equity,Huairen [CHN; UCDB 7521],6,6,0,50.28,50.27777777777778,True
+Urban_income_equity,Kisarazu [JPN; UCDB 6233],8,8,0,72.5,72.5,True
+Urban_income_equity,Kishanganj [IND; UCDB 11096],6,6,0,23.61,23.61111111111111,True
+Urban_income_equity,Kishi [NGA; UCDB 2942],7,7,0,7.5,7.5,True
+Urban_income_equity,Kishim [AFG; UCDB 4688],8,8,0,2.5,2.5,True
+Urban_income_equity,Kishoreganj [BGD; UCDB 6297],7,7,0,23.5,23.5,True
+Urban_income_equity,Kisii [KEN; UCDB 746],7,7,0,27.5,27.5,True
+Urban_income_equity,Kislovodsk [RUS; UCDB 6085],6,6,0,59.32,59.31818181818182,True
+Urban_income_equity,Kismayo [SOM; UCDB 882],8,8,0,2.5,2.5,True
+Urban_income_equity,Kissidougou [GIN; UCDB 1480],7,7,0,7.5,7.5,True
+Urban_income_equity,Kisumu [KEN; UCDB 994],7,7,0,29.0,29.0,True
+Urban_income_equity,Maragheh [IRN; UCDB 1809],8,8,0,35.83,35.833333333333336,True
+Urban_income_equity,Marand [IRN; UCDB 999],7,7,0,40.0,40.0,True
+Urban_income_equity,Marawi [PHL; UCDB 5476],7,7,0,17.0,17.0,True
+Urban_income_equity,Marbella [ESP; UCDB 2749],7,7,0,67.5,67.5,True
+Urban_income_equity,Mardan [PAK; UCDB 5314],7,7,0,14.58,14.583333333333334,True
+Urban_income_equity,Margao [IND; UCDB 8630],8,8,0,40.71,40.714285714285715,True
+Urban_income_equity,Margate [GBR; UCDB 6351],7,7,0,58.21,58.214285714285715,True
+Urban_income_equity,Marhaura [IND; UCDB 10444],7,7,0,7.5,7.5,True
+Urban_income_equity,Marigaon [IND; UCDB 11516],8,8,0,26.73,26.73076923076923,True
+Urban_income_equity,Maringá [BRA; UCDB 4056],8,8,0,36.17,36.166666666666664,True
+Urban_income_equity,Nguru [NGA; UCDB 8450],8,8,0,14.42,14.423076923076923,True
+Urban_income_equity,Nha Trang [VNM; UCDB 6092],6,6,0,41.67,41.666666666666664,True
+Urban_income_equity,Niamey [NER; UCDB 548],8,8,0,6.0,6.0,True
+Urban_income_equity,Nianzhuang [CHN; UCDB 10269],6,6,0,52.5,52.5,True
+Urban_income_equity,Nice [FRA; UCDB 4746],7,7,0,72.5,72.5,True
+Urban_income_equity,Niigata [JPN; UCDB 4907],7,7,0,78.33,78.33333333333333,True
+Urban_income_equity,Niihama [JPN; UCDB 4006],7,7,0,75.0,75.0,True
+Urban_income_equity,Nijmegen [NLD; UCDB 3003],8,8,0,79.04,79.03846153846153,True
+Urban_income_equity,Nikli [BGD; UCDB 6573],6,6,0,11.94,11.944444444444445,True
+Urban_income_equity,Nikopol [UKR; UCDB 3566],7,7,0,37.5,37.5,True
+Urban_income_equity,Ras Al Khaimah [ARE; UCDB 1338],8,8,0,64.5,64.5,True
+Urban_income_equity,Rasht [IRN; UCDB 3627],7,7,0,47.5,47.5,True
+Urban_income_equity,Rasoi [IND; UCDB 8047],6,6,0,21.5,21.5,True
+Urban_income_equity,Rath [IND; UCDB 9178],6,6,0,18.12,18.125,True
+Urban_income_equity,Ratlam [IND; UCDB 8156],7,7,0,21.0,21.0,True
+Urban_income_equity,Ratnagiri [IND; UCDB 8246],6,6,0,21.88,21.875,True
+Urban_income_equity,Rawang [MYS; UCDB 1740],6,6,0,55.0,55.0,True
+Urban_income_equity,Raxaul [IND; UCDB 10370],8,8,0,9.5,9.5,True
+Urban_income_equity,Rayachoti [IND; UCDB 9868],6,6,0,14.64,14.642857142857142,True
+Urban_income_equity,Rayagada [IND; UCDB 10756],7,7,0,9.72,9.722222222222221,True
+Urban_income_equity,Shanghai [CHN; UCDB 11345],8,8,0,72.86,72.85714285714286,True
+Urban_income_equity,Shangjie [CHN; UCDB 9217],8,8,0,47.5,47.5,True
+Urban_income_equity,Shangluo [CHN; UCDB 8669],8,8,0,42.5,42.5,True
+Urban_income_equity,Shangqiu [CHN; UCDB 9761],6,6,0,42.5,42.5,True
+Urban_income_equity,Shangrao [CHN; UCDB 11211],8,8,0,51.14,51.13636363636363,True
+Urban_income_equity,Shangyu District [CHN; UCDB 11485],8,8,0,64.04,64.03846153846153,True
+Urban_income_equity,Shangzhi [CHN; UCDB 9835],8,8,0,42.0,42.0,True
+Urban_income_equity,Shanhaiguan [CHN; UCDB 9511],8,8,0,51.67,51.666666666666664,True
+Urban_income_equity,Shantipur [IND; UCDB 11378],7,7,0,15.28,15.277777777777779,True
+Urban_income_equity,Shantou [CHN; UCDB 11407],8,8,0,57.5,57.5,True
+Urban_safety_and_social_cohesion,Satna [IND; UCDB 9576],8,8,0,44.17,44.166666666666664,True
+Urban_safety_and_social_cohesion,Sattahip [THA; UCDB 3095],8,8,0,55.83,55.833333333333336,True
+Urban_safety_and_social_cohesion,Saurimo [AGO; UCDB 3896],6,6,0,25.83,25.833333333333332,True
+Urban_safety_and_social_cohesion,Savannah [USA; UCDB 7550],6,6,0,61.67,61.666666666666664,True
+Urban_safety_and_social_cohesion,Savar [BGD; UCDB 6000],6,6,0,35.0,35.0,True
+Urban_safety_and_social_cohesion,Saveh [IRN; UCDB 4864],8,8,0,54.17,54.166666666666664,True
+Urban_safety_and_social_cohesion,Sawai Madhopur [IND; UCDB 8310],6,6,0,36.94,36.94444444444444,True
+Urban_safety_and_social_cohesion,Sawakin [SDN; UCDB 5584],8,8,0,14.17,14.166666666666666,True
+Urban_safety_and_social_cohesion,Say'un [YEM; UCDB 5364],6,6,0,5.62,5.625,True
+Urban_safety_and_social_cohesion,Seattle [USA; UCDB 5098],8,8,0,79.0,79.0,True
+Housing_habitability,Kisarazu [JPN; UCDB 6233],7,7,0,75.58,75.57692307692308,True
+Housing_habitability,Kishanganj [IND; UCDB 11096],8,8,0,39.81,39.80769230769231,True
+Housing_habitability,Kishi [NGA; UCDB 2942],7,7,0,18.33,18.333333333333332,True
+Housing_habitability,Kishim [AFG; UCDB 4688],7,7,0,3.41,3.409090909090909,True
+Housing_habitability,Kishoreganj [BGD; UCDB 6297],7,7,0,38.33,38.333333333333336,True
+Housing_habitability,Kisii [KEN; UCDB 746],7,7,0,47.08,47.083333333333336,True
+Housing_habitability,Kislovodsk [RUS; UCDB 6085],6,6,0,69.77,69.77272727272727,True
+Housing_habitability,Kismayo [SOM; UCDB 882],7,7,0,6.0,6.0,True
+Housing_habitability,Kissidougou [GIN; UCDB 1480],7,7,0,17.92,17.916666666666668,True
+Housing_habitability,Kisumu [KEN; UCDB 994],7,7,0,54.32,54.31818181818182,True
+Housing_habitability,Ordos [CHN; UCDB 5724],8,8,0,58.75,58.75,True
+Housing_habitability,Ordu [TUR; UCDB 6048],8,8,0,57.12,57.11538461538461,True
+Housing_habitability,Ore [NGA; UCDB 4916],7,7,0,24.77,24.772727272727273,True
+Housing_habitability,Orekhovo-Zouïevo [RUS; UCDB 3717],8,8,0,51.17,51.166666666666664,True
+Housing_habitability,Orenburg [RUS; UCDB 7018],8,8,0,51.73,51.73076923076923,True
+Housing_habitability,Orizaba [MEX; UCDB 6200],7,7,0,42.5,42.5,True
+Housing_habitability,Orlando [USA; UCDB 7243],8,8,0,75.54,75.53571428571429,True
+Housing_habitability,Orléans [CAN; UCDB 3598],8,8,0,72.5,72.5,True
+Housing_habitability,Orléans [FRA; UCDB 2625],8,8,0,75.0,75.0,True
+Housing_habitability,Ormoc [PHL; UCDB 5349],7,7,0,13.86,13.863636363636363,True
+Infrastructure_quality,Aguascalientes [MEX; UCDB 4212],6,6,0,60.83,60.833333333333336,True
+Infrastructure_quality,Ahmedabad [IND; UCDB 6143],6,6,0,63.41,63.40909090909091,True
+Infrastructure_quality,Ahmedpur East [PAK; UCDB 7072],6,6,0,36.94,36.94444444444444,True
+Infrastructure_quality,Ahoada [NGA; UCDB 6962],6,6,0,28.75,28.75,True
+Infrastructure_quality,Ahwaz [IRN; UCDB 4538],6,6,0,44.0,44.0,True
+Infrastructure_quality,Ain Beida [DZA; UCDB 5602],6,6,0,28.06,28.055555555555557,True
+Infrastructure_quality,Ain Mlila [DZA; UCDB 5355],6,6,0,20.5,20.5,True
+Infrastructure_quality,Ain Oussara [DZA; UCDB 3554],6,6,0,20.62,20.625,True
+Infrastructure_quality,Aizawl [IND; UCDB 11580],6,6,0,52.5,52.5,True
+Infrastructure_quality,Ajmer [IND; UCDB 7008],6,6,0,58.0,58.0,True
+Infrastructure_quality,Bedford [GBR; UCDB 5876],8,8,0,68.75,68.75,True
+Infrastructure_quality,Beechwood [USA; UCDB 7404],8,8,0,62.12,62.11538461538461,True
+Infrastructure_quality,Beed [IND; UCDB 8844],7,7,0,30.28,30.27777777777778,True
+Infrastructure_quality,Beersheba [ISR; UCDB 1798],8,8,0,73.44,73.4375,True
+Infrastructure_quality,Begusarai [IND; UCDB 10816],8,8,0,31.14,31.136363636363637,True
+Infrastructure_quality,Behbahan [IRN; UCDB 5490],6,6,0,34.72,34.72222222222222,True
+Infrastructure_quality,Bei'an [CHN; UCDB 8703],8,8,0,47.12,47.11538461538461,True
+Infrastructure_quality,Beibei [CHN; UCDB 8512],8,8,0,61.83,61.833333333333336,True
+Infrastructure_quality,Beihai [CHN; UCDB 10223],8,8,0,58.21,58.214285714285715,True
+Infrastructure_quality,Beijing [CHN; UCDB 8745],7,7,0,74.25,74.25,True
+Infrastructure_quality,Breda [NLD; UCDB 1685],7,7,0,70.58,70.57692307692308,True
+Infrastructure_quality,Bremen [DEU; UCDB 3180],8,8,0,73.93,73.92857142857143,True
+Infrastructure_quality,Bremerhaven [DEU; UCDB 2819],8,8,0,68.27,68.26923076923077,True
+Infrastructure_quality,Brescia [ITA; UCDB 2195],8,8,0,61.79,61.785714285714285,True
+Infrastructure_quality,Brest [BLR; UCDB 280],8,8,0,42.5,42.5,True
+Infrastructure_quality,Brest [FRA; UCDB 56],7,7,0,62.88,62.88461538461539,True
+Infrastructure_quality,Bridgeport [USA; UCDB 8177],7,7,0,51.14,51.13636363636363,True
+Infrastructure_quality,Brighton [GBR; UCDB 5915],8,8,0,69.5,69.5,True
+Infrastructure_quality,Brikama [GMB; UCDB 221],8,8,0,17.5,17.5,True
+Infrastructure_quality,Brisbane [AUS; UCDB 2734],8,8,0,80.96,80.96153846153847,True
+Infrastructure_quality,Bukan [IRN; UCDB 2060],8,8,0,28.12,28.125,True
+Infrastructure_quality,Bukavu [COD; UCDB 6745],8,8,0,11.35,11.346153846153847,True
+Infrastructure_quality,Bukhara [UZB; UCDB 1635],8,8,0,47.5,47.5,True
+Infrastructure_quality,Bukit Mertajam [MYS; UCDB 495],8,8,0,67.5,67.5,True
+Infrastructure_quality,Bukittinggi [IDN; UCDB 3154],8,8,0,48.57,48.57142857142857,True
+Infrastructure_quality,Bukoba [TZA; UCDB 1103],8,8,0,23.27,23.26923076923077,True
+Infrastructure_quality,Bulandshahr [IND; UCDB 8481],8,8,0,44.5,44.5,True
+Infrastructure_quality,Bulawayo [ZWE; UCDB 117],8,8,0,14.5,14.5,True
+Infrastructure_quality,Buldhana [IND; UCDB 8834],8,8,0,40.36,40.357142857142854,True
+Infrastructure_quality,Bule Hora [ETH; UCDB 5514],8,8,0,20.19,20.192307692307693,True
+Infrastructure_quality,Camberley [GBR; UCDB 5529],7,7,0,72.5,72.5,True
+Infrastructure_quality,Cambridge [CAN; UCDB 2549],7,7,0,73.93,73.92857142857143,True
+Infrastructure_quality,Cambridge [GBR; UCDB 6080],8,8,0,80.17,80.16666666666667,True
+Infrastructure_quality,Campbelltown [AUS; UCDB 2166],8,8,0,73.75,73.75,True
+Infrastructure_quality,Campeche [MEX; UCDB 6861],8,8,0,50.71,50.714285714285715,True
+Infrastructure_quality,Campina Grande [BRA; UCDB 8348],7,7,0,43.33,43.333333333333336,True
+Infrastructure_quality,Campinas [BRA; UCDB 7078],7,7,0,52.12,52.11538461538461,True
+Infrastructure_quality,Campo Grande [BRA; UCDB 2618],8,8,0,50.36,50.357142857142854,True
+Infrastructure_quality,Campos dos Goytacazes [BRA; UCDB 8037],6,6,0,37.5,37.5,True
+Infrastructure_quality,Cancún [MEX; UCDB 6959],7,7,0,61.67,61.666666666666664,True
+Infrastructure_quality,Chhapra [IND; UCDB 10462],6,6,0,23.5,23.5,True
+Infrastructure_quality,Chhatak [BGD; UCDB 7009],6,6,0,19.17,19.166666666666668,True
+Infrastructure_quality,Chhatarpur [IND; UCDB 9250],6,6,0,26.39,26.38888888888889,True
+Infrastructure_quality,Chhatrapati Sambhajinagar [IND; UCDB 8672],6,6,0,46.14,46.13636363636363,True
+Infrastructure_quality,Chhibramau [IND; UCDB 9022],6,6,0,24.17,24.166666666666668,True
+Infrastructure_quality,Chhindwara [IND; UCDB 9340],6,6,0,24.17,24.166666666666668,True
+Infrastructure_quality,Chi'an [CHN; UCDB 10749],6,6,0,50.5,50.5,True
+Infrastructure_quality,Chiang Mai [THA; UCDB 173],6,6,0,77.5,77.5,True
+Infrastructure_quality,Chiang Rai [THA; UCDB 493],6,6,0,53.06,53.05555555555556,True
+Infrastructure_quality,Chibi [CHN; UCDB 10227],6,6,0,52.5,52.5,True
+Infrastructure_quality,Diyarb Nigm [EGY; UCDB 5993],8,8,0,27.0,27.0,True
+Infrastructure_quality,Diyarbakir [TUR; UCDB 6477],8,8,0,40.71,40.714285714285715,True
+Infrastructure_quality,Djelfa [DZA; UCDB 3890],8,8,0,29.77,29.772727272727273,True
+Infrastructure_quality,Djibouti [DJI; UCDB 474],8,8,0,35.58,35.57692307692308,True
+Infrastructure_quality,Djougou [BEN; UCDB 401],8,8,0,22.05,22.045454545454547,True
+Infrastructure_quality,Dnipro [UKR; UCDB 3618],8,8,0,50.5,50.5,True
+Infrastructure_quality,Doba [TCD; UCDB 1697],8,8,0,7.5,7.5,True
+Infrastructure_quality,Doddaballapura [IND; UCDB 9592],8,8,0,52.86,52.857142857142854,True
+Infrastructure_quality,Dodolla [ETH; UCDB 6494],8,8,0,18.86,18.863636363636363,True
+Infrastructure_quality,Dodoma [TZA; UCDB 3079],8,8,0,29.58,29.583333333333332,True
+Infrastructure_quality,Florianópolis [BRA; UCDB 6961],6,6,0,57.95,57.95454545454545,True
+Infrastructure_quality,Foggia [ITA; UCDB 4784],8,8,0,63.21,63.214285714285715,True
+Infrastructure_quality,Fomboni [COM; UCDB 320],8,8,0,18.86,18.863636363636363,True
+Infrastructure_quality,Forbesganj [IND; UCDB 10974],8,8,0,40.83,40.833333333333336,True
+Infrastructure_quality,Formosa [ARG; UCDB 3651],6,6,0,49.32,49.31818181818182,True
+Infrastructure_quality,Formosa [BRA; UCDB 6413],8,8,0,46.79,46.785714285714285,True
+Infrastructure_quality,Fort Abbas [PAK; UCDB 7843],8,8,0,32.5,32.5,True
+Infrastructure_quality,Fort Collins [USA; UCDB 6060],8,8,0,79.42,79.42307692307692,True
+Infrastructure_quality,Fort Wayne [USA; UCDB 7683],8,8,0,75.0,75.0,True
+Infrastructure_quality,Fort Worth [USA; UCDB 6218],8,8,0,73.93,73.92857142857143,True
+Infrastructure_quality,Gurudaspur [BGD; UCDB 4203],7,7,0,27.05,27.045454545454547,True
+Infrastructure_quality,Gurue [MOZ; UCDB 3020],7,7,0,11.25,11.25,True
+Infrastructure_quality,Gusau [NGA; UCDB 6906],6,6,0,30.83,30.833333333333332,True
+Infrastructure_quality,Gushi [CHN; UCDB 10207],7,7,0,51.79,51.785714285714285,True
+Infrastructure_quality,Guwahati [IND; UCDB 11500],7,7,0,48.33,48.333333333333336,True
+Infrastructure_quality,Guxian [CHN; UCDB 9133],8,8,0,50.5,50.5,True
+Infrastructure_quality,Guzarah [AFG; UCDB 889],7,7,0,4.32,4.318181818181818,True
+Infrastructure_quality,Gwagwalada [NGA; UCDB 7267],7,7,0,23.5,23.5,True
+Infrastructure_quality,Gwalior [IND; UCDB 8806],7,7,0,55.19,55.19230769230769,True
+Infrastructure_quality,Gwangju [KOR; UCDB 2667],7,7,0,81.46,81.45833333333333,True
+Infrastructure_quality,Hamilton [NZL; UCDB 1031],7,7,0,76.79,76.78571428571429,True
+Infrastructure_quality,Hamirpur [IND; UCDB 9286],6,6,0,45.5,45.5,True
+Infrastructure_quality,Hammamet [TUN; UCDB 1691],8,8,0,52.5,52.5,True
+Infrastructure_quality,Hancheng [CHN; UCDB 8439],7,7,0,37.88,37.88461538461539,True
+Infrastructure_quality,Hanchuan [CHN; UCDB 10053],7,7,0,40.68,40.68181818181818,True
+Infrastructure_quality,Handan [CHN; UCDB 9107],6,6,0,51.14,51.13636363636363,True
+Infrastructure_quality,Handen [SWE; UCDB 1873],7,7,0,82.5,82.5,True
+Infrastructure_quality,Handley [USA; UCDB 6235],6,6,0,63.41,63.40909090909091,True
+Infrastructure_quality,Hangkongjidi [CHN; UCDB 8163],6,6,0,50.28,50.27777777777778,True
+Infrastructure_quality,Hangu [PAK; UCDB 3954],7,7,0,25.83,25.833333333333332,True
+Infrastructure_quality,Huixian [CHN; UCDB 9201],6,6,0,36.5,36.5,True
+Infrastructure_quality,Huiyang [CHN; UCDB 11207],6,6,0,47.95,47.95454545454545,True
+Infrastructure_quality,Huize [CHN; UCDB 7922],6,6,0,40.23,40.22727272727273,True
+Infrastructure_quality,Huizhou [CHN; UCDB 11173],6,6,0,59.17,59.166666666666664,True
+Infrastructure_quality,Hulan [CHN; UCDB 9397],6,6,0,43.06,43.05555555555556,True
+Infrastructure_quality,Hull [GBR; UCDB 5934],6,6,0,69.72,69.72222222222223,True
+Infrastructure_quality,Huludao [CHN; UCDB 9543],6,6,0,50.68,50.68181818181818,True
+Infrastructure_quality,Hulunbuir [CHN; UCDB 5059],6,6,0,40.5,40.5,True
+Infrastructure_quality,Hunan [CHN; UCDB 11667],6,6,0,49.77,49.77272727272727,True
+Infrastructure_quality,Hunchun [CHN; UCDB 10969],6,6,0,37.5,37.5,True
+Infrastructure_quality,Koutiala [MLI; UCDB 1768],6,6,0,13.61,13.61111111111111,True
+Infrastructure_quality,Kovilpatti [IND; UCDB 9852],6,6,0,19.32,19.318181818181817,True
+Infrastructure_quality,Kovrov [RUS; UCDB 4268],7,7,0,42.88,42.88461538461539,True
+Infrastructure_quality,Koyilandy [IND; UCDB 9210],6,6,0,20.83,20.833333333333332,True
+Infrastructure_quality,Koyra [BGD; UCDB 5806],6,6,0,6.5,6.5,True
+Infrastructure_quality,Kozhikode [IND; UCDB 9230],6,6,0,60.83,60.833333333333336,True
+Infrastructure_quality,Košice [SVK; UCDB 967],6,6,0,69.17,69.16666666666667,True
+Infrastructure_quality,Kpalimé [TGO; UCDB 546],6,6,0,11.94,11.944444444444445,True
+Infrastructure_quality,Kragujevac [SRB; UCDB 1305],6,6,0,43.5,43.5,True
+Infrastructure_quality,Krakow [POL; UCDB 3662],6,6,0,79.17,79.16666666666667,True
+Infrastructure_quality,Kralpora [IND; UCDB 164],7,7,0,24.17,24.166666666666668,True
+Infrastructure_quality,Krasnodar [RUS; UCDB 5080],6,6,0,54.77,54.77272727272727,True
+Infrastructure_quality,Krasnoyarsk [RUS; UCDB 7499],7,7,0,52.05,52.04545454545455,True
+Infrastructure_quality,Krefeld [DEU; UCDB 407],7,7,0,69.04,69.03846153846153,True
+Infrastructure_quality,Kremenchuk [UKR; UCDB 3132],6,6,0,34.5,34.5,True
+Infrastructure_quality,Kribi [CMR; UCDB 1077],6,6,0,21.79,21.785714285714285,True
+Infrastructure_quality,Krishnagiri [IND; UCDB 9804],7,7,0,25.0,25.0,True
+Infrastructure_quality,Krishnanagar [IND; UCDB 11374],7,7,0,22.5,22.5,True
+Infrastructure_quality,Kropyvnytskyi [UKR; UCDB 2953],7,7,0,35.0,35.0,True
+Infrastructure_quality,Kryvyi Rih [UKR; UCDB 3299],7,7,0,40.23,40.22727272727273,True
+Infrastructure_quality,Kuytun [CHN; UCDB 1908],8,8,0,47.83,47.833333333333336,True
+Infrastructure_quality,KwaMhlanga [ZAF; UCDB 4228],8,8,0,35.58,35.57692307692308,True
+Infrastructure_quality,KwaNobuhle [ZAF; UCDB 1880],8,8,0,35.42,35.416666666666664,True
+Infrastructure_quality,Kwale [NGA; UCDB 6774],8,8,0,26.43,26.428571428571427,True
+Infrastructure_quality,Kwekwe [ZWE; UCDB 594],8,8,0,23.21,23.214285714285715,True
+Infrastructure_quality,Kwilu-Ngongo [COD; UCDB 1505],8,8,0,13.41,13.409090909090908,True
+Infrastructure_quality,Kyaiklat [MMR; UCDB 4837],8,8,0,17.5,17.5,True
+Infrastructure_quality,Kyaukme [MMR; UCDB 3374],8,8,0,9.32,9.318181818181818,True
+Infrastructure_quality,Kyiv [UKR; UCDB 2125],8,8,0,69.5,69.5,True
+Infrastructure_quality,Kyolo [COD; UCDB 6305],8,8,0,12.95,12.954545454545455,True
+Infrastructure_quality,Lafia [NGA; UCDB 8197],8,8,0,20.83,20.833333333333332,True
+Infrastructure_quality,Lages [BRA; UCDB 6151],8,8,0,49.38,49.375,True
+Infrastructure_quality,Laghouat [DZA; UCDB 3450],8,8,0,43.57,43.57142857142857,True
+Infrastructure_quality,Lago Norte [BRA; UCDB 6043],8,8,0,60.0,60.0,True
+Infrastructure_quality,Lagos [NGA; UCDB 1289],8,8,0,33.27,33.26923076923077,True
+Infrastructure_quality,Lagos de Moreno [MEX; UCDB 4440],6,6,0,63.33,63.333333333333336,True
+Infrastructure_quality,Lahad Datu [MYS; UCDB 3590],8,8,0,55.0,55.0,True
+Infrastructure_quality,Laharpur [IND; UCDB 9280],8,7,0,16.5,16.5,True
+Infrastructure_quality,Lahat [IDN; UCDB 4434],8,7,0,33.5,33.5,True
+Infrastructure_quality,Lahore [PAK; UCDB 7794],8,8,0,40.96,40.96153846153846,True
+Infrastructure_quality,Ludhiana [IND; UCDB 6229],6,6,0,49.77,49.77272727272727,True
+Infrastructure_quality,Luena [AGO; UCDB 3806],7,7,0,13.41,13.409090909090908,True
+Infrastructure_quality,Luena [COD; UCDB 5557],7,7,0,7.95,7.954545454545454,True
+Infrastructure_quality,Lufeng [CHN; UCDB 11373],6,6,0,49.17,49.166666666666664,True
+Infrastructure_quality,Luhansk [UKR; UCDB 4789],7,7,0,4.32,4.318181818181818,True
+Infrastructure_quality,Luhe [CHN; UCDB 11347],7,7,0,68.21,68.21428571428571,True
+Infrastructure_quality,Luiza [COD; UCDB 4378],7,7,0,9.5,9.5,True
+Infrastructure_quality,Lujiang [CHN; UCDB 10757],7,7,0,65.58,65.57692307692308,True
+Infrastructure_quality,Lumajang [IDN; UCDB 7585],7,7,0,35.96,35.96153846153846,True
+Infrastructure_quality,Lumding [IND; UCDB 11558],7,7,0,37.08,37.083333333333336,True
+Infrastructure_quality,Nagapattinam [IND; UCDB 10362],6,6,0,27.5,27.5,True
+Infrastructure_quality,Nagasaki [JPN; UCDB 1252],6,6,0,80.56,80.55555555555556,True
+Infrastructure_quality,Nagaur [IND; UCDB 5722],7,7,0,31.67,31.666666666666668,True
+Infrastructure_quality,Nagcarlan [PHL; UCDB 3922],6,6,0,21.94,21.944444444444443,True
+Infrastructure_quality,Nagda [IND; UCDB 8330],7,7,0,28.33,28.333333333333332,True
+Infrastructure_quality,Nagercoil [IND; UCDB 9780],7,7,0,38.27,38.26923076923077,True
+Infrastructure_quality,Nagoya [JPN; UCDB 5213],7,7,0,84.17,84.16666666666667,True
+Infrastructure_quality,Nagpur [IND; UCDB 9410],7,7,0,50.83,50.833333333333336,True
+Infrastructure_quality,Naha [JPN; UCDB 4512],7,7,0,76.14,76.13636363636364,True
+Infrastructure_quality,Nairobi [KEN; UCDB 1717],6,6,0,37.5,37.5,True
+Infrastructure_quality,Netrokona [BGD; UCDB 6179],8,8,0,18.65,18.653846153846153,True
+Infrastructure_quality,Neuquén [ARG; UCDB 2410],6,6,0,47.5,47.5,True
+Infrastructure_quality,Nevinnomyssk [RUS; UCDB 5861],8,8,0,43.93,43.92857142857143,True
+Infrastructure_quality,New Bedford [USA; UCDB 8249],8,8,0,67.5,67.5,True
+Infrastructure_quality,New Delhi [IND; UCDB 7963],8,8,0,48.12,48.125,True
+Infrastructure_quality,New Halfa [SDN; UCDB 5141],6,6,0,4.5,4.5,True
+Infrastructure_quality,New Haven [USA; UCDB 8183],8,8,0,73.17,73.16666666666667,True
+Infrastructure_quality,New Hope [USA; UCDB 7798],8,8,0,62.12,62.11538461538461,True
+Infrastructure_quality,New Orleans [USA; UCDB 6607],8,8,0,61.25,61.25,True
+Infrastructure_quality,New York City [USA; UCDB 8099],8,8,0,82.5,82.5,True
+Infrastructure_quality,Pishva [IRN; UCDB 5389],8,8,0,22.95,22.954545454545453,True
+Infrastructure_quality,Pitești [ROU; UCDB 1790],8,8,0,49.38,49.375,True
+Infrastructure_quality,Pithampur [IND; UCDB 8535],8,8,0,34.64,34.642857142857146,True
+Infrastructure_quality,Pithoragarh [IND; UCDB 8926],8,8,0,18.33,18.333333333333332,True
+Infrastructure_quality,Pittsburgh [USA; UCDB 7847],8,8,0,78.57,78.57142857142857,True
+Infrastructure_quality,Piura [PER; UCDB 514],8,8,0,38.21,38.214285714285715,True
+Infrastructure_quality,Planaltina [BRA; UCDB 6236],8,8,0,27.5,27.5,True
+Infrastructure_quality,Playa del Carmen [MEX; UCDB 6931],8,8,0,51.88,51.875,True
+Infrastructure_quality,Pleasanton [USA; UCDB 2167],8,8,0,80.33,80.33333333333333,True
+Infrastructure_quality,Pleiku [VNM; UCDB 5592],8,8,0,26.79,26.785714285714285,True
+Infrastructure_quality,Pokhariya [NPL; UCDB 1545],7,7,0,23.0,23.0,True
+Infrastructure_quality,Polegate [GBR; UCDB 6134],8,8,0,72.17,72.16666666666667,True
+Infrastructure_quality,Pollachi [IND; UCDB 9570],8,8,0,45.23,45.22727272727273,True
+Infrastructure_quality,Polokwane [ZAF; UCDB 4604],7,7,0,50.58,50.57692307692308,True
+Infrastructure_quality,Polomolok [PHL; UCDB 5792],8,8,0,30.42,30.416666666666668,True
+Infrastructure_quality,Poltava [UKR; UCDB 3408],7,7,0,37.5,37.5,True
+Infrastructure_quality,Poncowati [IDN; UCDB 5210],6,6,0,27.5,27.5,True
+Infrastructure_quality,Ponnani [IND; UCDB 9298],8,8,0,45.42,45.416666666666664,True
+Infrastructure_quality,Ponorogo [IDN; UCDB 7154],7,7,0,22.5,22.5,True
+Infrastructure_quality,Ponta Grossa [BRA; UCDB 5689],8,8,0,52.5,52.5,True
+Infrastructure_quality,Raigarh [IND; UCDB 10542],6,6,0,35.62,35.625,True
+Infrastructure_quality,Raipur [IND; UCDB 10074],8,8,0,42.5,42.5,True
+Infrastructure_quality,Raiwind [PAK; UCDB 7976],7,7,0,25.36,25.357142857142858,True
+Infrastructure_quality,Rajamahendravaram [IND; UCDB 10524],6,6,0,30.0,30.0,True
+Infrastructure_quality,Rajapalayam [IND; UCDB 9778],8,8,0,26.94,26.944444444444443,True
+Infrastructure_quality,Rajbari [BGD; UCDB 5494],6,6,0,10.36,10.357142857142858,True
+Infrastructure_quality,Rajgangpur [IND; UCDB 10780],8,8,0,25.0,25.0,True
+Infrastructure_quality,Rajim [IND; UCDB 10206],8,8,0,22.5,22.5,True
+Infrastructure_quality,Rajkot [IND; UCDB 3823],8,8,0,51.17,51.166666666666664,True
+Infrastructure_quality,Rajmahal [IND; UCDB 11142],8,8,0,21.94,21.944444444444443,True
+Infrastructure_quality,San Miguel de Cozumel [MEX; UCDB 6945],8,8,0,39.38,39.375,True
+Infrastructure_quality,San Miguel de Tucumán [ARG; UCDB 1476],6,6,0,43.5,43.5,True
+Infrastructure_quality,San Nicolás de los Arroyos [ARG; UCDB 3839],6,6,0,39.5,39.5,True
+Infrastructure_quality,San Pablo [PHL; UCDB 3644],6,6,0,25.83,25.833333333333332,True
+Infrastructure_quality,San Pedro Sacatepéquez [San Marcos] [GTM; UCDB 359],8,8,0,15.96,15.961538461538462,True
+Infrastructure_quality,San Pedro Sula [HND; UCDB 511],6,6,0,37.05,37.04545454545455,True
+Infrastructure_quality,San Pedro de Macorís [DOM; UCDB 1759],6,6,0,31.5,31.5,True
+Infrastructure_quality,San Rafael [ARG; UCDB 1761],6,6,0,41.0,41.0,True
+Infrastructure_quality,San Salvador [SLV; UCDB 916],6,6,0,46.59,46.59090909090909,True
+Infrastructure_quality,San Salvador de Jujuy [ARG; UCDB 377],6,6,0,49.77,49.77272727272727,True
+Infrastructure_quality,Sangasumi [NGA; UCDB 8537],8,8,0,17.5,17.5,True
+Infrastructure_quality,Sangatta Utara [IDN; UCDB 8000],8,8,0,26.73,26.73076923076923,True
+Infrastructure_quality,Sangla Hill [PAK; UCDB 7536],8,8,0,19.58,19.583333333333332,True
+Infrastructure_quality,Sangli [IND; UCDB 8694],6,6,0,39.5,39.5,True
+Infrastructure_quality,Sangrur [IND; UCDB 6527],6,6,0,36.39,36.388888888888886,True
+Infrastructure_quality,Sanhe [CHN; UCDB 8947],6,6,0,68.5,68.5,True
+Infrastructure_quality,Sanhur [EGY; UCDB 3077],6,6,0,29.72,29.72222222222222,True
+Infrastructure_quality,Sanmenxia [CHN; UCDB 8763],6,6,0,66.5,66.5,True
+Infrastructure_quality,Sanming [CHN; UCDB 11381],6,6,0,63.06,63.05555555555556,True
+Infrastructure_quality,Sanshui [CHN; UCDB 10913],6,6,0,71.0,71.0,True
+Infrastructure_quality,Sant Boi de Llobregat [ESP; UCDB 5040],8,8,0,60.62,60.625,True
+Infrastructure_quality,Santa Ana [SLV; UCDB 510],6,6,0,33.06,33.05555555555556,True
+Infrastructure_quality,Santa Clara [CUB; UCDB 1370],6,6,0,28.5,28.5,True
+Infrastructure_quality,Santa Cruz [PHL; UCDB 3742],8,8,0,27.5,27.5,True
+Infrastructure_quality,Santa Cruz de Tenerife [ESP; UCDB 382],6,6,0,70.83,70.83333333333333,True
+Infrastructure_quality,Santa Cruz de la Sierra [BOL; UCDB 1375],6,6,0,41.67,41.666666666666664,True
+Infrastructure_quality,Santa Cruz do Capibaribe [BRA; UCDB 8333],6,6,0,17.5,17.5,True
+Infrastructure_quality,Santa Fe [ARG; UCDB 3112],6,6,0,56.67,56.666666666666664,True
+Infrastructure_quality,Santa Lucía Cotzumalguapa [GTM; UCDB 1463],6,6,0,16.5,16.5,True
+Infrastructure_quality,Santa Maria [BRA; UCDB 4014],6,6,0,40.83,40.833333333333336,True
+Infrastructure_quality,Talegaon Dabhade [IND; UCDB 8192],7,7,0,37.92,37.916666666666664,True
+Infrastructure_quality,Taliparamba [IND; UCDB 9106],8,8,0,42.5,42.5,True
+Infrastructure_quality,Tallinn [EST; UCDB 99],6,6,0,81.14,81.13636363636364,True
+Infrastructure_quality,Taloqan [AFG; UCDB 4465],6,6,0,5.5,5.5,True
+Infrastructure_quality,Tam Hồng [VNM; UCDB 1247],8,8,0,39.81,39.80769230769231,True
+Infrastructure_quality,Tamaca [VEN; UCDB 2678],7,7,0,17.5,17.5,True
+Infrastructure_quality,Tamale [GHA; UCDB 2558],8,8,0,39.04,39.03846153846154,True
+Infrastructure_quality,Tamanrasset [DZA; UCDB 5011],7,7,0,30.5,30.5,True
+Infrastructure_quality,Tambacounda [SEN; UCDB 2483],7,7,0,29.32,29.318181818181817,True
+Infrastructure_quality,Tambov [RUS; UCDB 4681],7,7,0,55.83,55.833333333333336,True
+Infrastructure_quality,Tamkuhi Raj [IND; UCDB 10212],7,7,0,31.14,31.136363636363637,True
+Infrastructure_quality,Tamluk [IND; UCDB 11302],7,7,0,35.23,35.22727272727273,True
+Infrastructure_quality,Tampa [USA; UCDB 7012],8,8,0,78.17,78.16666666666667,True
+Infrastructure_quality,Tampere [FIN; UCDB 425],6,6,0,87.5,87.5,True
+Infrastructure_quality,Tampico [MEX; UCDB 6441],8,8,0,46.35,46.34615384615385,True
+Infrastructure_quality,Tancheng [CHN; UCDB 10333],6,6,0,61.59,61.59090909090909,True
+Infrastructure_quality,Tanda [IND; UCDB 9822],7,7,0,27.95,27.954545454545453,True
+Infrastructure_quality,Tandil [ARG; UCDB 4703],8,8,0,45.58,45.57692307692308,True
+Infrastructure_quality,Tandlianwala [PAK; UCDB 7571],6,6,0,19.17,19.166666666666668,True
+Infrastructure_quality,Tando Adam [PAK; UCDB 6088],7,7,0,13.86,13.863636363636363,True
+Infrastructure_quality,Taourirt [MAR; UCDB 4741],8,8,0,25.96,25.96153846153846,True
+Infrastructure_quality,Tapachula [MEX; UCDB 6756],8,8,0,43.93,43.92857142857143,True
+Infrastructure_quality,Taranto [ITA; UCDB 5222],8,8,0,59.29,59.285714285714285,True
+Infrastructure_quality,Tarapoto [PER; UCDB 2404],8,8,0,36.25,36.25,True
+Infrastructure_quality,Tarapur [IND; UCDB 10966],8,8,0,40.5,40.5,True
+Infrastructure_quality,Taraz [KAZ; UCDB 2592],8,8,0,56.17,56.166666666666664,True
+Infrastructure_quality,Tarija [BOL; UCDB 1163],8,8,0,41.35,41.34615384615385,True
+Infrastructure_quality,Tarim [YEM; UCDB 5390],8,8,0,7.12,7.115384615384615,True
+Infrastructure_quality,Tarinkot [AFG; UCDB 3730],8,8,0,4.64,4.642857142857143,True
+Infrastructure_quality,Tarkeshwar [IND; UCDB 11332],8,8,0,25.23,25.227272727272727,True
+Infrastructure_quality,Tarlac City [PHL; UCDB 1834],6,6,0,34.5,34.5,True
+Infrastructure_quality,Tarn Taran Sahib [IND; UCDB 4616],7,7,0,42.08,42.083333333333336,True
+Infrastructure_quality,Tarogong [IDN; UCDB 5830],8,8,0,19.42,19.423076923076923,True
+Infrastructure_quality,Tarragona [ESP; UCDB 4743],7,7,0,75.68,75.68181818181819,True
+Infrastructure_quality,Tarsus [TUR; UCDB 5535],8,8,0,53.57,53.57142857142857,True
+Infrastructure_quality,Tarzoho [NGA; UCDB 8083],8,8,0,7.86,7.857142857142857,True
+Infrastructure_quality,Tashkent [UZB; UCDB 2907],8,8,0,64.64,64.64285714285714,True
+Infrastructure_quality,Tasikmalaya [IDN; UCDB 5985],8,8,0,35.36,35.357142857142854,True
+Infrastructure_quality,Tasouj [IRN; UCDB 6244],8,8,0,13.93,13.928571428571429,True
+Infrastructure_quality,Taubaté [BRA; UCDB 7506],8,8,0,56.43,56.42857142857143,True
+Infrastructure_quality,Tumaco [COL; UCDB 204],6,6,0,44.17,44.166666666666664,True
+Infrastructure_quality,Tumakuru [IND; UCDB 9462],8,8,0,42.5,42.5,True
+Infrastructure_quality,Tumbes [PER; UCDB 656],8,8,0,37.5,37.5,True
+Infrastructure_quality,Tundla [IND; UCDB 8736],7,7,0,44.17,44.166666666666664,True
+Infrastructure_quality,Tunduma [TZA; UCDB 1621],7,7,0,20.83,20.833333333333332,True
+Infrastructure_quality,Tuni [IND; UCDB 10696],7,7,0,42.5,42.5,True
+Infrastructure_quality,Tunis [TUN; UCDB 1399],7,7,0,56.79,56.785714285714285,True
+Infrastructure_quality,Tunja [COL; UCDB 4516],7,7,0,47.5,47.5,True
+Infrastructure_quality,Turbat [PAK; UCDB 330],7,7,0,22.08,22.083333333333332,True
+Infrastructure_quality,Turgutlu [TUR; UCDB 2284],7,7,0,57.88,57.88461538461539,True
+Infrastructure_quality,Valladolid [ESP; UCDB 2997],8,8,0,69.38,69.375,True
+Infrastructure_quality,Valle de La Pascua [VEN; UCDB 4095],6,6,0,19.0,19.0,True
+Infrastructure_quality,Valledupar [COL; UCDB 4878],8,8,0,40.36,40.357142857142854,True
+Infrastructure_quality,Vallejo [USA; UCDB 2325],8,8,0,65.62,65.625,True
+Infrastructure_quality,Valletta [MLT; UCDB 87],7,7,0,79.64,79.64285714285714,True
+Infrastructure_quality,Valley Hi [USA; UCDB 5773],6,6,0,57.5,57.5,True
+Infrastructure_quality,Valparaíso [CHL; UCDB 1162],8,8,0,69.38,69.375,True
+Infrastructure_quality,Valparaíso de Goiás [BRA; UCDB 5952],8,8,0,30.19,30.192307692307693,True
+Infrastructure_quality,Valsad [IND; UCDB 7338],7,7,0,23.27,23.26923076923077,True
+Infrastructure_quality,Van [TUR; UCDB 6792],7,7,0,25.58,25.576923076923077,True
+Infrastructure_quality,Wenlan [CHN; UCDB 8695],8,8,0,49.81,49.80769230769231,True
+Infrastructure_quality,Wenling [CHN; UCDB 11676],8,8,0,60.96,60.96153846153846,True
+Infrastructure_quality,Wenshan [CHN; UCDB 8867],8,8,0,40.19,40.19230769230769,True
+Infrastructure_quality,Wenshui [CHN; UCDB 8351],8,8,0,37.5,37.5,True
+Infrastructure_quality,Wenzhou [CHN; UCDB 11630],8,8,0,70.62,70.625,True
+Infrastructure_quality,Wetmore [USA; UCDB 5834],8,8,0,55.19,55.19230769230769,True
+Infrastructure_quality,Wheaton [USA; UCDB 7505],8,8,0,71.17,71.16666666666667,True
+Infrastructure_quality,Whydah [BEN; UCDB 1182],8,8,0,13.27,13.26923076923077,True
+Infrastructure_quality,Wichita [USA; UCDB 6547],8,8,0,70.0,70.0,True
+Infrastructure_quality,Wiesbaden [DEU; UCDB 2944],8,8,0,78.21,78.21428571428571,True
+Infrastructure_quality,Águas Lindas de Goiás [BRA; UCDB 5753],6,6,0,37.5,37.5,True
+Infrastructure_quality,Çanakkale [TUR; UCDB 287],6,6,0,52.5,52.5,True
+Infrastructure_quality,Çerkezköy [TUR; UCDB 1415],6,6,0,53.41,53.40909090909091,True
+Infrastructure_quality,Çorlu [TUR; UCDB 1312],6,6,0,57.5,57.5,True
+Infrastructure_quality,Çorum [TUR; UCDB 5281],6,6,0,37.5,37.5,True
+Infrastructure_quality,Ürümqi [CHN; UCDB 2659],6,6,0,66.5,66.5,True
+Infrastructure_quality,Đà Lạt [VNM; UCDB 6002],6,6,0,51.59,51.59090909090909,True
+Infrastructure_quality,Đà Nẵng [VNM; UCDB 5294],6,6,0,66.0,66.0,True
+Infrastructure_quality,Đông Anh [VNM; UCDB 2079],6,6,0,42.5,42.5,True
+Infrastructure_quality,Đồng Xoài [VNM; UCDB 5346],6,6,0,36.0,36.0,True
+Infrastructure_quality,小名浜愛宕上 [JPN; UCDB 6094],8,8,0,76.43,76.42857142857143,True
+Infrastructure_quality,市中区 [CHN; UCDB 10125],8,8,0,57.5,57.5,True
+Infrastructure_quality,新华村 [CHN; UCDB 11121],8,8,0,25.23,25.227272727272727,True
+Infrastructure_quality,新垵 [CHN; UCDB 11575],8,8,0,42.5,42.5,True
+Infrastructure_quality,新城子区 [CHN; UCDB 9771],8,8,0,52.88,52.88461538461539,True
+Infrastructure_quality,石上村 [CHN; UCDB 10883],8,8,0,30.23,30.227272727272727,True
+Infrastructure_quality,禅妙村 [CHN; UCDB 10569],8,8,0,28.41,28.40909090909091,True
+Infrastructure_quality,胶南 [CHN; UCDB 10469],8,8,0,54.29,54.285714285714285,True
+Infrastructure_quality,赵家沟 [CHN; UCDB 10095],8,8,0,32.5,32.5,True
+Infrastructure_quality,锯木沟 [CHN; UCDB 8551],8,8,0,22.5,22.5,True
+Municipal_public_integrity,Eldoret [KEN; UCDB 1220],8,8,0,25.0,25.0,True
+Municipal_public_integrity,Elektrostal [RUS; UCDB 3565],8,8,0,32.88,32.88461538461539,True
+Municipal_public_integrity,Elelim [IDN; UCDB 8424],8,8,0,10.68,10.681818181818182,True
+Municipal_public_integrity,Elland [GBR; UCDB 4219],8,8,0,72.17,72.16666666666667,True
+Municipal_public_integrity,Eluru [IND; UCDB 10368],8,8,0,30.96,30.96153846153846,True
+Municipal_public_integrity,Elx / Elche [ESP; UCDB 4409],8,8,0,63.93,63.92857142857143,True
+Municipal_public_integrity,Emam Saheb [AFG; UCDB 2455],8,8,0,4.0,4.0,True
+Municipal_public_integrity,Embu [KEN; UCDB 2447],8,8,0,24.81,24.807692307692307,True
+Municipal_public_integrity,Emeishan [CHN; UCDB 6769],8,8,0,42.5,42.5,True
+Municipal_public_integrity,Emmiganuru [IND; UCDB 9418],8,8,0,25.96,25.96153846153846,True
+Municipal_public_integrity,Shahrud [IRN; UCDB 6123],8,8,0,26.25,26.25,True
+Municipal_public_integrity,Shaikh Muhammad [IRQ; UCDB 1329],6,6,0,10.28,10.277777777777779,True
+Municipal_public_integrity,Shaistaganj [BGD; UCDB 7022],8,8,0,22.92,22.916666666666668,True
+Municipal_public_integrity,Shakar Garh [PAK; UCDB 8053],7,7,0,29.0,29.0,True
+Municipal_public_integrity,Shakhty [RUS; UCDB 5140],8,8,0,43.93,43.92857142857143,True
+Municipal_public_integrity,Shakiso [ETH; UCDB 6309],8,8,0,12.08,12.083333333333334,True
+Municipal_public_integrity,Shamli [IND; UCDB 8019],6,6,0,39.5,39.5,True
+Municipal_public_integrity,Shancheng [CHN; UCDB 9205],6,6,0,61.59,61.59090909090909,True
+Municipal_public_integrity,Shangcai [CHN; UCDB 9689],8,8,0,54.17,54.166666666666664,True
+Municipal_public_integrity,Shanggao [CHN; UCDB 10723],8,8,0,52.88,52.88461538461539,True
+Municipal_public_integrity,Shiyan [CHN; UCDB 9029],8,8,0,54.5,54.5,True
+Municipal_public_integrity,Shizuoka [JPN; UCDB 6040],8,8,0,76.83,76.83333333333333,True
+Municipal_public_integrity,Shorapur [IND; UCDB 9220],8,8,0,39.32,39.31818181818182,True
+Municipal_public_integrity,Shorsh [IRQ; UCDB 3140],6,6,0,18.21,18.214285714285715,True
+Municipal_public_integrity,Shouguang [CHN; UCDB 9971],8,8,0,59.38,59.375,True
+Municipal_public_integrity,Shrirampur [IND; UCDB 8502],8,8,0,38.41,38.40909090909091,True
+Municipal_public_integrity,Shuangcheng [CHN; UCDB 9497],7,7,0,56.35,56.34615384615385,True
+Municipal_public_integrity,Shuanglong [CHN; UCDB 8697],8,8,0,49.32,49.31818181818182,True
+Municipal_public_integrity,Shuangyang [CHN; UCDB 9837],8,8,0,56.5,56.5,True
+Municipal_public_integrity,Shuangyashan [CHN; UCDB 10067],7,7,0,53.33,53.333333333333336,True
+Local_financial_buffer_capacity,Kisarazu [JPN; UCDB 6233],6,6,0,67.92,67.91666666666667,True
+Local_financial_buffer_capacity,Kishanganj [IND; UCDB 11096],6,6,0,23.33,23.333333333333332,True
+Local_financial_buffer_capacity,Kishi [NGA; UCDB 2942],7,7,0,17.5,17.5,True
+Local_financial_buffer_capacity,Kishim [AFG; UCDB 4688],8,8,0,2.5,2.5,True
+Local_financial_buffer_capacity,Kishoreganj [BGD; UCDB 6297],7,7,0,28.27,28.26923076923077,True
+Local_financial_buffer_capacity,Kisii [KEN; UCDB 746],6,6,0,17.5,17.5,True
+Local_financial_buffer_capacity,Kislovodsk [RUS; UCDB 6085],6,6,0,57.5,57.5,True
+Local_financial_buffer_capacity,Kismayo [SOM; UCDB 882],8,8,0,2.5,2.5,True
+Local_financial_buffer_capacity,Kissidougou [GIN; UCDB 1480],7,7,0,17.5,17.5,True
+Local_financial_buffer_capacity,Kisumu [KEN; UCDB 994],6,6,0,47.5,47.5,True
+Logistics_performance_index,Huntfield Heights [AUS; UCDB 909],8,8,0,17.95,17.954545454545453,True
+Logistics_performance_index,Huntsville [USA; UCDB 6960],8,8,0,62.5,62.5,True
+Logistics_performance_index,Hunyuan [CHN; UCDB 8034],8,8,0,31.59,31.59090909090909,True
+Logistics_performance_index,Huolong [CHN; UCDB 10971],8,8,0,35.23,35.22727272727273,True
+Logistics_performance_index,Huozhou [CHN; UCDB 8524],8,8,0,43.57,43.57142857142857,True
+Logistics_performance_index,Hurghada [EGY; UCDB 7356],8,8,0,40.83,40.833333333333336,True
+Logistics_performance_index,Huyi [CHN; UCDB 8041],8,8,0,39.77,39.77272727272727,True
+Logistics_performance_index,Huzhou [CHN; UCDB 11259],8,8,0,58.57,58.57142857142857,True
+Logistics_performance_index,Huánuco [PER; UCDB 2546],8,8,0,19.32,19.318181818181817,True
+Logistics_performance_index,Huế [VNM; UCDB 4905],6,6,0,47.5,47.5,True
+Logistics_performance_index,Kisarazu [JPN; UCDB 6233],8,8,0,69.17,69.16666666666667,True
+Logistics_performance_index,Kishanganj [IND; UCDB 11096],6,6,0,42.5,42.5,True
+Logistics_performance_index,Kishi [NGA; UCDB 2942],6,6,0,24.17,24.166666666666668,True
+Logistics_performance_index,Kishim [AFG; UCDB 4688],8,8,0,2.5,2.5,True
+Logistics_performance_index,Kishoreganj [BGD; UCDB 6297],7,7,0,42.88,42.88461538461539,True
+Logistics_performance_index,Kisii [KEN; UCDB 746],8,8,0,33.17,33.166666666666664,True
+Logistics_performance_index,Kislovodsk [RUS; UCDB 6085],6,6,0,32.5,32.5,True
+Logistics_performance_index,Kismayo [SOM; UCDB 882],8,8,0,3.41,3.409090909090909,True
+Logistics_performance_index,Kissidougou [GIN; UCDB 1480],7,7,0,22.08,22.083333333333332,True
+Logistics_performance_index,Kisumu [KEN; UCDB 994],7,7,0,52.5,52.5,True
+Logistics_performance_index,Shibin Al-Kom [EGY; UCDB 3464],8,8,0,36.73,36.73076923076923,True
+Logistics_performance_index,Shibpur [BGD; UCDB 6886],7,7,0,37.05,37.04545454545455,True
+Logistics_performance_index,Shifang [CHN; UCDB 6484],6,6,0,54.17,54.166666666666664,True
+Logistics_performance_index,Shihezi [CHN; UCDB 2310],7,7,0,61.07,61.07142857142857,True
+Logistics_performance_index,Shihr [YEM; UCDB 5491],8,8,0,8.41,8.409090909090908,True
+Logistics_performance_index,Shijiao [CHN; UCDB 10965],6,6,0,58.61,58.611111111111114,True
+Logistics_performance_index,Shijiazhuang [CHN; UCDB 8789],8,8,0,68.83,68.83333333333333,True
+Logistics_performance_index,Shikarpur [PAK; UCDB 4315],6,6,0,35.0,35.0,True
+Logistics_performance_index,Shikohabad [IND; UCDB 8826],6,6,0,43.61,43.611111111111114,True
+Logistics_performance_index,Shiling [CHN; UCDB 10929],7,7,0,60.96,60.96153846153846,True
+Logistics_performance_index,Talegaon Dabhade [IND; UCDB 8192],8,8,0,33.57,33.57142857142857,True
+Logistics_performance_index,Taliparamba [IND; UCDB 9106],8,8,0,35.71,35.714285714285715,True
+Logistics_performance_index,Tallinn [EST; UCDB 99],8,8,0,71.5,71.5,True
+Logistics_performance_index,Taloqan [AFG; UCDB 4465],8,8,0,6.35,6.346153846153846,True
+Logistics_performance_index,Tam Hồng [VNM; UCDB 1247],8,8,0,33.21,33.214285714285715,True
+Logistics_performance_index,Tamaca [VEN; UCDB 2678],8,8,0,23.21,23.214285714285715,True
+Logistics_performance_index,Tamale [GHA; UCDB 2558],8,8,0,47.5,47.5,True
+Logistics_performance_index,Tamanrasset [DZA; UCDB 5011],8,8,0,23.33,23.333333333333332,True
+Logistics_performance_index,Tambacounda [SEN; UCDB 2483],8,8,0,32.5,32.5,True
+Logistics_performance_index,Tambov [RUS; UCDB 4681],8,8,0,47.5,47.5,True
+Local_economic_stability,Bhamo [MMR; UCDB 2725],7,7,0,11.94,11.944444444444445,True
+Local_economic_stability,Bhandara [IND; UCDB 9596],8,8,0,17.12,17.115384615384617,True
+Local_economic_stability,Bhaptiyahi [IND; UCDB 10878],7,7,0,16.5,16.5,True
+Local_economic_stability,Bharatpur [IND; UCDB 8544],7,7,0,16.0,16.0,True
+Local_economic_stability,Bharatpur [NPL; UCDB 1445],8,8,0,15.0,15.0,True
+Local_economic_stability,Bhargama [IND; UCDB 10958],7,7,0,16.25,16.25,True
+Local_economic_stability,Bharuch [IND; UCDB 7099],7,7,0,31.39,31.38888888888889,True
+Local_economic_stability,Bhatapara [IND; UCDB 10144],8,8,0,15.83,15.833333333333334,True
+Local_economic_stability,Bhatkal [IND; UCDB 8840],7,7,0,23.0,23.0,True
+Local_economic_stability,Bhavnagar [IND; UCDB 6178],7,7,0,41.39,41.388888888888886,True
+Local_economic_stability,Choeng Thale [THA; UCDB 1449],6,6,0,48.86,48.86363636363637,True
+Local_economic_stability,Choluteca [HND; UCDB 1261],6,6,0,23.61,23.61111111111111,True
+Local_economic_stability,Choma [ZMB; UCDB 731],6,6,0,28.86,28.863636363636363,True
+Local_economic_stability,Chon Buri [THA; UCDB 2790],7,7,0,67.5,67.5,True
+Local_economic_stability,Chongming [CHN; UCDB 11369],6,6,0,65.0,65.0,True
+Local_economic_stability,Chongqing [CHN; UCDB 8557],8,8,0,73.17,73.16666666666667,True
+Local_economic_stability,Chongzhou [CHN; UCDB 6298],7,7,0,62.5,62.5,True
+Local_economic_stability,Chopda [IND; UCDB 8568],7,7,0,22.95,22.954545454545453,True
+Local_economic_stability,Christchurch [NZL; UCDB 353],6,6,0,81.75,81.75,True
+Local_economic_stability,Chuadanga [BGD; UCDB 3956],6,6,0,16.94,16.944444444444443,True
+Local_economic_stability,Hopkins Mill [USA; UCDB 7287],7,7,0,57.5,57.5,True
+Local_economic_stability,Horlivka [UKR; UCDB 4421],8,8,0,2.5,2.5,True
+Local_economic_stability,Hosapete [IND; UCDB 9194],6,6,0,45.23,45.22727272727273,True
+Local_economic_stability,Hoshiarpur [IND; UCDB 5943],7,7,0,49.04,49.03846153846154,True
+Local_economic_stability,Hossana [ETH; UCDB 4861],7,7,0,30.23,30.227272727272727,True
+Local_economic_stability,Hosur [IND; UCDB 9664],6,6,0,62.5,62.5,True
+Local_economic_stability,Hotan [CHN; UCDB 2231],7,7,0,33.33,33.333333333333336,True
+Local_economic_stability,Houma [CHN; UCDB 8649],7,7,0,30.19,30.192307692307693,True
+Local_economic_stability,Houston [USA; UCDB 6167],7,7,0,81.5,81.5,True
+Local_economic_stability,Hpa-An [MMR; UCDB 5614],7,7,0,10.96,10.961538461538462,True
+Local_governance_stability,Ambatolahy II [MDG; UCDB 1119],8,8,0,9.77,9.772727272727273,True
+Local_governance_stability,Ambikapur [IND; UCDB 10366],8,8,0,50.36,50.357142857142854,True
+Local_governance_stability,Ambo [ETH; UCDB 4646],8,8,0,38.27,38.26923076923077,True
+Local_governance_stability,Ambon [IDN; UCDB 8332],8,8,0,53.83,53.833333333333336,True
+Local_governance_stability,Ambovombe [MDG; UCDB 756],8,8,0,15.23,15.227272727272727,True
+Local_governance_stability,Ambur [IND; UCDB 9918],8,8,0,45.17,45.166666666666664,True
+Local_governance_stability,Americana [BRA; UCDB 7013],8,8,0,59.29,59.285714285714285,True
+Local_governance_stability,Amersfoort [NLD; UCDB 2494],6,6,0,80.0,80.0,True
+Local_governance_stability,Amiens [FRA; UCDB 3000],6,6,0,78.41,78.4090909090909,True
+Local_governance_stability,Amman [JOR; UCDB 992],8,8,0,66.88,66.875,True
+Local_governance_stability,Ciudad Victoria [MEX; UCDB 6217],8,8,0,51.83,51.833333333333336,True
+Local_governance_stability,Ciudad del Carmen [MEX; UCDB 6846],8,8,0,47.17,47.166666666666664,True
+Local_governance_stability,Ciudad del Este [PRY; UCDB 1050],6,6,0,43.41,43.40909090909091,True
+Local_governance_stability,Cixi [CHN; UCDB 11489],8,8,0,76.5,76.5,True
+Local_governance_stability,Cixian [CHN; UCDB 9159],8,8,0,66.07,66.07142857142857,True
+Local_governance_stability,Cizre [TUR; UCDB 6732],8,8,0,35.36,35.357142857142854,True
+Local_governance_stability,Ciénaga [COL; UCDB 4365],8,8,0,43.5,43.5,True
+Local_governance_stability,Clermont-Ferrand [FRA; UCDB 3605],8,8,0,74.83,74.83333333333333,True
+Local_governance_stability,Cleveland [USA; UCDB 7833],8,8,0,65.17,65.16666666666667,True
+Local_governance_stability,Cluj-Napoca [ROU; UCDB 972],8,8,0,65.83,65.83333333333333,True
+Local_governance_stability,Jinghai [CHN; UCDB 9175],8,8,0,70.71,70.71428571428571,True
+Local_governance_stability,Jingjiang [CHN; UCDB 11153],8,8,0,71.35,71.34615384615384,True
+Local_governance_stability,Jingmen [CHN; UCDB 9615],8,8,0,72.17,72.16666666666667,True
+Local_governance_stability,Jingzhou [CHN; UCDB 9715],8,8,0,71.73,71.73076923076923,True
+Local_governance_stability,Jinhae-gu [KOR; UCDB 3485],8,8,0,78.75,78.75,True
+Local_governance_stability,Jinhe [CHN; UCDB 11403],8,8,0,70.19,70.1923076923077,True
+Local_governance_stability,Jinhu County [CHN; UCDB 10807],8,8,0,68.27,68.26923076923077,True
+Local_governance_stability,Jinhua [CHN; UCDB 11379],8,8,0,75.71,75.71428571428571,True
+Local_governance_stability,Jining [CHN; UCDB 9781],8,8,0,74.81,74.8076923076923,True
+Local_governance_stability,Jinja [UGA; UCDB 2134],8,8,0,33.41,33.40909090909091,True
+Government_Effectiveness_Index,Culiacán [MEX; UCDB 2401],8,8,0,37.5,37.5,True
+Government_Effectiveness_Index,Cumana [VEN; UCDB 4328],8,8,0,7.5,7.5,True
+Government_Effectiveness_Index,Cumbaya [ECU; UCDB 2610],8,8,0,58.5,58.5,True
+Government_Effectiveness_Index,Cumbum [IND; UCDB 9674],6,6,0,37.5,37.5,True
+Government_Effectiveness_Index,Curicó [CHL; UCDB 2680],7,7,0,69.04,69.03846153846153,True
+Government_Effectiveness_Index,Curitiba [BRA; UCDB 6350],7,7,0,80.5,80.5,True
+Government_Effectiveness_Index,Curup [IDN; UCDB 4086],8,8,0,24.77,24.772727272727273,True
+Government_Effectiveness_Index,Cusco [PER; UCDB 3386],7,7,0,49.58,49.583333333333336,True
+Government_Effectiveness_Index,Cuttack [IND; UCDB 11118],6,6,0,44.17,44.166666666666664,True
+Government_Effectiveness_Index,Częstochowa [POL; UCDB 3068],6,6,0,72.5,72.5,True
+Government_Effectiveness_Index,Nawanagar [IND; UCDB 10394],8,8,0,42.95,42.95454545454545,True
+Government_Effectiveness_Index,Naxi [CHN; UCDB 8376],7,7,0,63.75,63.75,True
+Government_Effectiveness_Index,Nazareth [ISR; UCDB 2210],6,6,0,69.77,69.77272727272727,True
+Government_Effectiveness_Index,Nazilli [TUR; UCDB 3186],6,6,0,54.38,54.375,True
+Government_Effectiveness_Index,Nazirhat [BGD; UCDB 7457],6,6,0,27.5,27.5,True
+Government_Effectiveness_Index,Nazran [RUS; UCDB 6478],6,6,0,42.5,42.5,True
+Government_Effectiveness_Index,Nchelenge [ZMB; UCDB 2288],6,6,0,18.61,18.61111111111111,True
+Government_Effectiveness_Index,Ndola [ZMB; UCDB 2130],6,6,0,38.75,38.75,True
+Government_Effectiveness_Index,Neem Ka Thana [IND; UCDB 7581],6,6,0,49.17,49.166666666666664,True
+Government_Effectiveness_Index,Neemuch [IND; UCDB 7781],6,6,0,55.23,55.22727272727273,True
+Human_Development_Index,Asyut [EGY; UCDB 6776],8,8,0,45.36,45.357142857142854,True
+Human_Development_Index,At Ta'if [SAU; UCDB 1719],8,8,0,71.88,71.875,True
+Human_Development_Index,Atakpamé [TGO; UCDB 946],7,7,0,22.95,22.954545454545453,True
+Human_Development_Index,Atambua [IDN; UCDB 8266],8,8,0,50.5,50.5,True
+Human_Development_Index,Atbara [SDN; UCDB 4719],7,7,0,24.17,24.166666666666668,True
+Human_Development_Index,Athens [GRC; UCDB 854],8,8,0,81.15,81.15384615384616,True
+Human_Development_Index,Ati [TCD; UCDB 2122],8,8,0,7.5,7.5,True
+Human_Development_Index,Atlanta [USA; UCDB 7219],8,8,0,80.62,80.625,True
+Human_Development_Index,Attingal [IND; UCDB 9586],8,8,0,58.75,58.75,True
+Human_Development_Index,Attock [PAK; UCDB 6279],8,8,0,34.64,34.642857142857146,True
+Human_Development_Index,Bà Rịa [VNM; UCDB 5661],8,8,0,52.5,52.5,True
+Human_Development_Index,Bétou [COG; UCDB 851],6,6,0,12.5,12.5,True
+Human_Development_Index,Bạc Liêu [VNM; UCDB 4872],6,6,0,48.33,48.333333333333336,True
+Human_Development_Index,Bảo Lộc [VNM; UCDB 5908],7,7,0,54.17,54.166666666666664,True
+Human_Development_Index,Bắc Giang [VNM; UCDB 2393],8,8,0,57.5,57.5,True
+Human_Development_Index,Bắc Ninh [VNM; UCDB 2317],7,7,0,70.23,70.22727272727273,True
+Human_Development_Index,Bến Tre [VNM; UCDB 5182],8,8,0,48.21,48.214285714285715,True
+Human_Development_Index,Caaguazú [PRY; UCDB 803],7,7,0,52.5,52.5,True
+Human_Development_Index,Cabanatuan [PHL; UCDB 2797],8,8,0,47.5,47.5,True
+Human_Development_Index,Cabimas [VEN; UCDB 1569],7,7,0,24.5,24.5,True
+Human_Development_Index,Ciudad Victoria [MEX; UCDB 6217],8,8,0,63.17,63.166666666666664,True
+Human_Development_Index,Ciudad del Carmen [MEX; UCDB 6846],8,8,0,56.25,56.25,True
+Human_Development_Index,Ciudad del Este [PRY; UCDB 1050],8,8,0,54.64,54.642857142857146,True
+Human_Development_Index,Cixi [CHN; UCDB 11489],8,8,0,73.12,73.125,True
+Human_Development_Index,Cixian [CHN; UCDB 9159],8,8,0,52.83,52.833333333333336,True
+Human_Development_Index,Cizre [TUR; UCDB 6732],8,8,0,44.83,44.833333333333336,True
+Human_Development_Index,Ciénaga [COL; UCDB 4365],8,8,0,47.5,47.5,True
+Human_Development_Index,Clermont-Ferrand [FRA; UCDB 3605],8,7,0,80.0,80.0,True
+Human_Development_Index,Cleveland [USA; UCDB 7833],8,8,0,79.82,79.82142857142857,True
+Human_Development_Index,Cluj-Napoca [ROU; UCDB 972],8,8,0,74.83,74.83333333333333,True
+Human_Development_Index,Zaragoza [ESP; UCDB 4333],7,7,0,80.77,80.76923076923077,True
+Human_Development_Index,Zaria [NGA; UCDB 7807],8,8,0,27.5,27.5,True
+Human_Development_Index,Zelenograd [RUS; UCDB 2438],7,7,0,74.81,74.8076923076923,True
+Human_Development_Index,Zengjia [CHN; UCDB 8518],7,7,0,53.61,53.611111111111114,True
+Human_Development_Index,Zeralda [DZA; UCDB 3343],7,7,0,51.25,51.25,True
+Human_Development_Index,Zhaishang [CHN; UCDB 9293],7,7,0,55.5,55.5,True
+Human_Development_Index,Zhanaozen [KAZ; UCDB 883],7,7,0,46.73,46.73076923076923,True
+Human_Development_Index,Zhangbei [CHN; UCDB 7640],7,7,0,52.05,52.04545454545455,True
+Human_Development_Index,Zhangjiagang [CHN; UCDB 11195],7,7,0,70.19,70.1923076923077,True
+Human_Development_Index,Zhangjiajie [CHN; UCDB 9541],7,7,0,62.5,62.5,True
+Research_Development,Abakaliki [NGA; UCDB 8038],7,7,0,11.59,11.590909090909092,True
+Research_Development,Abakan [RUS; UCDB 7526],6,6,0,19.77,19.772727272727273,True
+Research_Development,Abalak [NER; UCDB 1868],8,8,0,2.5,2.5,True
+Research_Development,Abat [NGA; UCDB 7884],7,7,0,8.86,8.863636363636363,True
+Research_Development,Abbasabad [IRN; UCDB 4897],6,6,0,4.5,4.5,True
+Research_Development,Abbotsford [CAN; UCDB 914],6,6,0,42.95,42.95454545454545,True
+Research_Development,Abbottabad [PAK; UCDB 6811],7,7,0,20.96,20.96153846153846,True
+Research_Development,Abengourou [CIV; UCDB 3228],7,7,0,10.68,10.681818181818182,True
+Research_Development,Abeokuta [NGA; UCDB 1589],7,7,0,22.5,22.5,True
+Research_Development,Abepura [IDN; UCDB 8436],7,7,0,11.59,11.590909090909092,True
+Research_Development,Bangko [IDN; UCDB 4003],6,6,0,16.25,16.25,True
+Research_Development,Bangkok [THA; UCDB 2315],6,6,0,59.17,59.166666666666664,True
+Research_Development,Bangui [CAF; UCDB 582],8,8,0,4.81,4.8076923076923075,True
+Research_Development,Banha [EGY; UCDB 4305],6,6,0,20.0,20.0,True
+Research_Development,Bani Gala [PAK; UCDB 6940],6,6,0,14.38,14.375,True
+Research_Development,Baniachong [BGD; UCDB 6900],6,6,0,15.62,15.625,True
+Research_Development,Banjar [IDN; UCDB 6232],6,6,0,16.39,16.38888888888889,True
+Research_Development,Banjarbaru [IDN; UCDB 7825],6,6,0,13.41,13.409090909090908,True
+Research_Development,Banjari [IND; UCDB 10416],6,6,0,11.88,11.875,True
+Research_Development,Banjariya [NPL; UCDB 488],6,6,0,4.17,4.166666666666667,True
+Research_Development,Benguela [AGO; UCDB 1195],8,8,0,6.59,6.590909090909091,True
+Research_Development,Beni [COD; UCDB 7054],8,8,0,3.65,3.6538461538461537,True
+Research_Development,Beni Mazar [EGY; UCDB 5224],8,8,0,26.25,26.25,True
+Research_Development,Beni Mellal [MAR; UCDB 3282],6,6,0,27.95,27.954545454545453,True
+Research_Development,Beni Muhammadiyat [EGY; UCDB 6731],7,7,0,15.83,15.833333333333334,True
+Research_Development,Beni Suef [EGY; UCDB 5758],6,6,0,22.5,22.5,True
+Research_Development,Benin City [NGA; UCDB 5935],6,6,0,27.5,27.5,True
+Research_Development,Benipur [IND; UCDB 10774],6,6,0,18.12,18.125,True
+Research_Development,Benxi [CHN; UCDB 10025],6,6,0,51.67,51.666666666666664,True
+Research_Development,Beppu [JPN; UCDB 3101],6,6,0,58.86,58.86363636363637,True
+Research_Development,Delingat [EGY; UCDB 1518],7,7,0,17.5,17.5,True
+Research_Development,Demba [COD; UCDB 4340],7,7,0,9.5,9.5,True
+Research_Development,Dengfeng [CHN; UCDB 9227],6,6,0,32.95,32.95454545454545,True
+Research_Development,Dengzhou [CHN; UCDB 9329],6,6,0,27.5,27.5,True
+Research_Development,Denizli [TUR; UCDB 3666],7,7,0,29.17,29.166666666666668,True
+Research_Development,Denov [UZB; UCDB 3526],7,7,0,25.0,25.0,True
+Research_Development,Denpasar [IDN; UCDB 7783],6,6,0,34.0,34.0,True
+Research_Development,Denton [USA; UCDB 6427],7,7,0,63.75,63.75,True
+Research_Development,Denver [USA; UCDB 5932],7,7,0,78.61,78.61111111111111,True
+Research_Development,Deoband [IND; UCDB 8162],6,6,0,17.5,17.5,True
+Research_Development,Fresnillo [MEX; UCDB 4250],8,8,0,22.5,22.5,True
+Research_Development,Fresno [USA; UCDB 4008],8,8,0,39.5,39.5,True
+Research_Development,Fu'an [CHN; UCDB 11589],8,8,0,37.5,37.5,True
+Research_Development,Fuguancun [CHN; UCDB 10889],6,6,0,9.64,9.642857142857142,True
+Research_Development,Fuji [JPN; UCDB 6004],8,8,0,42.5,42.5,True
+Research_Development,Fujieda [JPN; UCDB 5986],8,8,0,38.27,38.26923076923077,True
+Research_Development,Fujin [CHN; UCDB 10065],8,8,0,22.5,22.5,True
+Research_Development,Fukang [CHN; UCDB 2723],8,8,0,20.83,20.833333333333332,True
+Research_Development,Fukaya [JPN; UCDB 5851],8,8,0,43.12,43.125,True
+Research_Development,Fukui [JPN; UCDB 4475],6,6,0,57.95,57.95454545454545,True
+Research_Development,Gimhae [KOR; UCDB 3589],7,7,0,57.5,57.5,True
+Research_Development,Gimpo [KOR; UCDB 642],7,7,0,58.86,58.86363636363637,True
+Research_Development,Girardot [COL; UCDB 3491],6,6,0,44.17,44.166666666666664,True
+Research_Development,Giresun [TUR; UCDB 6120],7,7,0,32.05,32.04545454545455,True
+Research_Development,Girga [EGY; UCDB 7145],6,6,0,13.93,13.928571428571429,True
+Research_Development,Giridih [IND; UCDB 10954],7,7,0,16.0,16.0,True
+Research_Development,Girishk [AFG; UCDB 3203],8,8,0,2.5,2.5,True
+Research_Development,Girona [ESP; UCDB 5190],7,7,0,66.73,66.73076923076923,True
+Research_Development,Girza [EGY; UCDB 6223],6,6,0,10.83,10.833333333333334,True
+Research_Development,Girón [COL; UCDB 4627],8,8,0,43.41,43.40909090909091,True
+Research_Development,Huntfield Heights [AUS; UCDB 909],8,8,0,24.5,24.5,True
+Research_Development,Huntsville [USA; UCDB 6960],8,8,0,78.75,78.75,True
+Research_Development,Hunyuan [CHN; UCDB 8034],8,8,0,22.5,22.5,True
+Research_Development,Huolong [CHN; UCDB 10971],8,8,0,20.19,20.192307692307693,True
+Research_Development,Huozhou [CHN; UCDB 8524],8,8,0,26.59,26.59090909090909,True
+Research_Development,Hurghada [EGY; UCDB 7356],8,8,0,22.12,22.115384615384617,True
+Research_Development,Huyi [CHN; UCDB 8041],8,8,0,36.35,36.34615384615385,True
+Research_Development,Huzhou [CHN; UCDB 11259],8,8,0,59.04,59.03846153846154,True
+Research_Development,Huánuco [PER; UCDB 2546],8,8,0,20.42,20.416666666666668,True
+Research_Development,Huế [VNM; UCDB 4905],8,8,0,23.27,23.26923076923077,True
+Research_Development,Kothagudem [IND; UCDB 10134],7,7,0,10.83,10.833333333333334,True
+Research_Development,Kothamangalam [IND; UCDB 9480],7,7,0,12.5,12.5,True
+Research_Development,Kotli [PAK; UCDB 7369],7,7,0,8.06,8.055555555555555,True
+Research_Development,Kotputli [IND; UCDB 7809],7,7,0,11.5,11.5,True
+Research_Development,Kottarakkara [IND; UCDB 9574],7,7,0,11.39,11.38888888888889,True
+Research_Development,Kottayam [IND; UCDB 9472],7,7,0,17.5,17.5,True
+Research_Development,Kotwali [IND; UCDB 11026],7,7,0,11.39,11.38888888888889,True
+Research_Development,Koudougou [BFA; UCDB 1062],7,7,0,10.5,10.5,True
+Research_Development,Koumra [TCD; UCDB 1877],7,7,0,6.39,6.388888888888889,True
+Research_Development,Kousseri [CMR; UCDB 3456],7,7,0,8.0,8.0,True
+Research_Development,Kyzylorda [KAZ; UCDB 1538],7,7,0,14.72,14.722222222222221,True
+Research_Development,Kütahya [TUR; UCDB 3985],8,8,0,25.0,25.0,True
+Research_Development,Kırıkhan [TUR; UCDB 6012],8,8,0,10.0,10.0,True
+Research_Development,Kırşehir [TUR; UCDB 5225],8,8,0,15.83,15.833333333333334,True
+Research_Development,Kızıltepe [TUR; UCDB 6552],7,7,0,6.88,6.875,True
+Research_Development,La Ceiba [HND; UCDB 1563],8,8,0,17.5,17.5,True
+Research_Development,La Chorrera [PAN; UCDB 366],7,7,0,22.12,22.115384615384617,True
+Research_Development,La Paz [BOL; UCDB 212],8,8,0,34.64,34.642857142857146,True
+Research_Development,La Paz [MEX; UCDB 1149],7,7,0,39.81,39.80769230769231,True
+Research_Development,La Piedad de Cabadas [MEX; UCDB 3967],8,8,0,6.94,6.944444444444445,True
+Research_Development,Laksmipur [NPL; UCDB 334],8,7,0,2.5,2.5,True
+Research_Development,Lalamusa [PAK; UCDB 7553],7,6,0,3.61,3.611111111111111,True
+Research_Development,Lalganj [IND; UCDB 9440],7,6,0,5.0,5.0,True
+Research_Development,Lalgola [IND; UCDB 11266],7,6,0,4.72,4.722222222222222,True
+Research_Development,Lalitpur [IND; UCDB 9004],6,6,0,5.0,5.0,True
+Research_Development,Lalmonirhat [BGD; UCDB 2596],7,6,0,3.75,3.75,True
+Research_Development,Lalpur [BGD; UCDB 3582],7,6,0,3.61,3.611111111111111,True
+Research_Development,Lampang [THA; UCDB 635],6,5,0,22.5,22.5,True
+Research_Development,Lanckhul [IND; UCDB 2911],7,6,0,4.72,4.722222222222222,True
+Research_Development,Langfang [CHN; UCDB 8975],6,5,0,69.64,69.64285714285714,True
+Research_Development,Ludhiana [IND; UCDB 6229],8,8,0,21.25,21.25,True
+Research_Development,Luena [AGO; UCDB 3806],8,8,0,3.33,3.3333333333333335,True
+Research_Development,Luena [COD; UCDB 5557],8,8,0,3.41,3.409090909090909,True
+Research_Development,Lufeng [CHN; UCDB 11373],7,7,0,31.79,31.785714285714285,True
+Research_Development,Luhansk [UKR; UCDB 4789],6,6,0,7.5,7.5,True
+Research_Development,Luhe [CHN; UCDB 11347],8,8,0,36.17,36.166666666666664,True
+Research_Development,Luiza [COD; UCDB 4378],8,8,0,3.5,3.5,True
+Research_Development,Lujiang [CHN; UCDB 10757],8,8,0,36.17,36.166666666666664,True
+Research_Development,Lumajang [IDN; UCDB 7585],6,6,0,27.5,27.5,True
+Research_Development,Lumding [IND; UCDB 11558],7,7,0,22.92,22.916666666666668,True
+Research_Development,Luoding [CHN; UCDB 10697],6,6,0,14.38,14.375,True
+Research_Development,Luohe [CHN; UCDB 9571],6,6,0,28.41,28.40909090909091,True
+Research_Development,Luojiang [CHN; UCDB 11609],7,7,0,20.5,20.5,True
+Research_Development,Luoping [CHN; UCDB 8729],6,6,0,14.17,14.166666666666666,True
+Research_Development,Luoyang [CHN; UCDB 9025],7,7,0,36.07,36.07142857142857,True
+Research_Development,Luputa [COD; UCDB 5045],7,7,0,4.5,4.5,True
+Research_Development,Lusaka [ZMB; UCDB 1517],6,6,0,27.5,27.5,True
+Research_Development,Luton [GBR; UCDB 5856],7,7,0,59.64,59.642857142857146,True
+Research_Development,Lutsk [UKR; UCDB 1202],7,7,0,27.5,27.5,True
+Research_Development,Luwuk [IDN; UCDB 8236],7,7,0,14.5,14.5,True
+Research_Development,Mejia [IND; UCDB 11128],8,8,0,14.32,14.318181818181818,True
+Research_Development,Mek'elē [ETH; UCDB 6277],8,8,0,21.43,21.428571428571427,True
+Research_Development,Mekarsari [IDN; UCDB 5947],8,8,0,18.41,18.40909090909091,True
+Research_Development,Meki [ETH; UCDB 6158],8,8,0,15.23,15.227272727272727,True
+Research_Development,Meknes [MAR; UCDB 4015],8,8,0,37.5,37.5,True
+Research_Development,Melandaha [BGD; UCDB 4835],8,8,0,7.95,7.954545454545454,True
+Research_Development,Melbourne [AUS; UCDB 1747],7,7,0,87.5,87.5,True
+Research_Development,Melitopol [UKR; UCDB 3988],8,8,0,30.36,30.357142857142858,True
+Research_Development,Mellit [SDN; UCDB 2640],8,8,0,3.5,3.5,True
+Research_Development,Memphis [USA; UCDB 6757],8,8,0,68.75,68.75,True
+Research_Development,Mersin [TUR; UCDB 5436],8,8,0,24.64,24.642857142857142,True
+Research_Development,Meru [KEN; UCDB 2517],8,8,0,15.96,15.961538461538462,True
+Research_Development,Mesa [USA; UCDB 4736],7,7,0,73.21,73.21428571428571,True
+Research_Development,Messaad [DZA; UCDB 3977],8,8,0,10.68,10.681818181818182,True
+Research_Development,Messina [ITA; UCDB 4919],6,6,0,49.77,49.77272727272727,True
+Research_Development,Mestre [ITA; UCDB 3454],7,7,0,59.81,59.80769230769231,True
+Research_Development,Metallurgicheskiy District [RUS; UCDB 7161],6,6,0,31.25,31.25,True
+Research_Development,Metro [IDN; UCDB 5238],7,7,0,15.68,15.681818181818182,True
+Research_Development,Mettur [IND; UCDB 9740],6,6,0,28.0,28.0,True
+Research_Development,Metz [FRA; UCDB 4336],8,8,0,63.93,63.92857142857143,True
+Research_Development,Nilphamari [BGD; UCDB 1347],8,8,0,3.86,3.8636363636363638,True
+Research_Development,Nimes [FRA; UCDB 3935],7,7,0,52.5,52.5,True
+Research_Development,Nimule [SSD; UCDB 1104],8,8,0,2.5,2.5,True
+Research_Development,Ningbo [CHN; UCDB 11563],8,8,0,75.36,75.35714285714286,True
+Research_Development,Ningde [CHN; UCDB 11617],6,6,0,64.17,64.16666666666667,True
+Research_Development,Ningdu [CHN; UCDB 11123],8,8,0,19.0,19.0,True
+Research_Development,Ningguo [CHN; UCDB 11137],8,8,0,35.58,35.57692307692308,True
+Research_Development,Ninghai County [CHN; UCDB 11625],8,8,0,39.04,39.03846153846154,True
+Research_Development,Ninghe [CHN; UCDB 9267],8,8,0,28.86,28.863636363636363,True
+Research_Development,Ningi [NGA; UCDB 8374],6,6,0,2.5,2.5,True
+Research_Development,Ningjiang [CHN; UCDB 9253],6,6,0,52.95,52.95454545454545,True
+Research_Development,Ningjin [CHN; UCDB 9009],6,6,0,49.5,49.5,True
+Research_Development,Ningxiang [CHN; UCDB 10157],7,7,0,55.0,55.0,True
+Research_Development,Ningyang [CHN; UCDB 9763],6,6,0,45.68,45.68181818181818,True
+Research_Development,Ninh Bình [VNM; UCDB 2978],7,7,0,42.5,42.5,True
+Research_Development,Nirmal [IND; UCDB 9412],7,7,0,25.83,25.833333333333332,True
+Research_Development,Niterói [BRA; UCDB 7890],6,6,0,64.5,64.5,True
+Research_Development,Nizamabad [IND; UCDB 9388],6,6,0,27.95,27.954545454545453,True
+Research_Development,Nizhnekamsk [RUS; UCDB 6403],6,6,0,44.77,44.77272727272727,True
+Research_Development,Nizhnevartovsk [RUS; UCDB 7325],6,6,0,40.28,40.27777777777778,True
+Research_Development,North Lakes [AUS; UCDB 2984],8,8,0,36.79,36.785714285714285,True
+Research_Development,North Lakhimpur [IND; UCDB 11566],6,6,0,19.38,19.375,True
+Research_Development,North Richland Hills [USA; UCDB 6252],7,7,0,67.5,67.5,True
+Research_Development,Northampton [GBR; UCDB 5455],6,6,0,62.5,62.5,True
+Research_Development,Norwich [GBR; UCDB 6335],7,7,0,63.65,63.65384615384615,True
+Research_Development,Nottingham [GBR; UCDB 5070],7,7,0,73.33,73.33333333333333,True
+Research_Development,Nouadhibou [MRT; UCDB 41],6,6,0,5.36,5.357142857142857,True
+Research_Development,Nouakchott [MRT; UCDB 222],7,7,0,25.42,25.416666666666668,True
+Research_Development,Novi Sad [SRB; UCDB 271],7,7,0,47.5,47.5,True
+Research_Development,Novo Hamburgo [BRA; UCDB 5933],7,7,0,47.5,47.5,True
+Research_Development,Paris [FRA; UCDB 2878],8,8,0,87.5,87.5,True
+Research_Development,Parli [IND; UCDB 9024],8,8,0,6.0,6.0,True
+Research_Development,Parma [ITA; UCDB 2352],8,8,0,63.12,63.125,True
+Research_Development,Parnamirim [BRA; UCDB 8368],8,8,0,32.92,32.916666666666664,True
+Research_Development,Parnaíba [BRA; UCDB 7778],8,8,0,26.59,26.59090909090909,True
+Research_Development,Paroo [IND; UCDB 10508],8,8,0,8.86,8.863636363636363,True
+Research_Development,Pasirukem [IDN; UCDB 5790],8,8,0,5.83,5.833333333333333,True
+Research_Development,Pasrur [PAK; UCDB 7983],8,8,0,3.41,3.409090909090909,True
+Research_Development,Passo Fundo [BRA; UCDB 4630],8,8,0,47.5,47.5,True
+Research_Development,Passos [BRA; UCDB 7143],8,8,0,26.14,26.136363636363637,True
+Research_Development,Shahdadkot [PAK; UCDB 2150],7,7,0,6.94,6.944444444444445,True
+Research_Development,Shahdadpur [PAK; UCDB 5884],7,7,0,6.5,6.5,True
+Research_Development,Shahdol [IND; UCDB 9844],8,8,0,15.36,15.357142857142858,True
+Research_Development,Shahe [CHN; UCDB 9083],8,8,0,40.36,40.357142857142854,True
+Research_Development,Shahganj [IND; UCDB 9888],7,7,0,12.5,12.5,True
+Research_Development,Shahin Shahr [IRN; UCDB 5699],6,6,0,31.5,31.5,True
+Research_Development,Shahjahanpur [IND; UCDB 9028],7,7,0,12.5,12.5,True
+Research_Development,Shahkot [PAK; UCDB 7544],7,7,0,6.94,6.944444444444445,True
+Research_Development,Shahrasti [BGD; UCDB 7074],6,6,0,3.75,3.75,True
+Research_Development,Shahrisabz [UZB; UCDB 2590],8,8,0,20.96,20.96153846153846,True
+Research_Development,Shanghai [CHN; UCDB 11345],8,8,0,74.17,74.16666666666667,True
+Research_Development,Shangjie [CHN; UCDB 9217],7,7,0,27.08,27.083333333333332,True
+Research_Development,Shangluo [CHN; UCDB 8669],6,6,0,21.88,21.875,True
+Research_Development,Shangqiu [CHN; UCDB 9761],8,8,0,24.04,24.03846153846154,True
+Research_Development,Shangrao [CHN; UCDB 11211],8,8,0,27.5,27.5,True
+Research_Development,Shangyu District [CHN; UCDB 11485],7,7,0,35.23,35.22727272727273,True
+Research_Development,Shangzhi [CHN; UCDB 9835],8,8,0,13.86,13.863636363636363,True
+Research_Development,Shanhaiguan [CHN; UCDB 9511],7,7,0,14.17,14.166666666666666,True
+Research_Development,Shantipur [IND; UCDB 11378],7,7,0,18.0,18.0,True
+Research_Development,Shantou [CHN; UCDB 11407],7,7,0,56.79,56.785714285714285,True
+Research_Development,Strovolos [Nicosia] [CYP; UCDB 450],8,8,0,22.5,22.5,True
+Research_Development,Stuttgart [DEU; UCDB 4022],6,6,0,79.72,79.72222222222223,True
+Research_Development,Subang [IDN; UCDB 5870],6,6,0,31.94,31.944444444444443,True
+Research_Development,Subic [PHL; UCDB 1458],6,6,0,35.0,35.0,True
+Research_Development,Sucre [BOL; UCDB 1047],6,6,0,13.61,13.61111111111111,True
+Research_Development,Suez [EGY; UCDB 7132],6,6,0,26.94,26.944444444444443,True
+Research_Development,Suhaj [EGY; UCDB 7093],6,6,0,11.88,11.875,True
+Research_Development,Suichuan [CHN; UCDB 10885],6,6,0,30.0,30.0,True
+Research_Development,Suifenhe [CHN; UCDB 10747],6,6,0,31.88,31.875,True
+Research_Development,Suihua [CHN; UCDB 9275],6,6,0,37.5,37.5,True
+Research_Development,Talegaon Dabhade [IND; UCDB 8192],7,7,0,20.5,20.5,True
+Research_Development,Taliparamba [IND; UCDB 9106],6,6,0,13.12,13.125,True
+Research_Development,Tallinn [EST; UCDB 99],6,6,0,77.5,77.5,True
+Research_Development,Taloqan [AFG; UCDB 4465],8,8,0,2.5,2.5,True
+Research_Development,Tam Hồng [VNM; UCDB 1247],6,6,0,22.5,22.5,True
+Research_Development,Tamaca [VEN; UCDB 2678],7,7,0,11.59,11.590909090909092,True
+Research_Development,Tamale [GHA; UCDB 2558],7,7,0,23.27,23.26923076923077,True
+Research_Development,Tamanrasset [DZA; UCDB 5011],6,6,0,13.75,13.75,True
+Research_Development,Tambacounda [SEN; UCDB 2483],7,7,0,13.0,13.0,True
+Research_Development,Tambov [RUS; UCDB 4681],7,7,0,46.25,46.25,True
+Research_Development,Tanjung Balai [IDN; UCDB 2854],7,7,0,7.5,7.5,True
+Research_Development,Tanjung Balai Karimun [IDN; UCDB 4396],7,7,0,9.17,9.166666666666666,True
+Research_Development,Tanjung Pandan [IDN; UCDB 6039],7,7,0,9.17,9.166666666666666,True
+Research_Development,Tanjung Pinang [IDN; UCDB 4838],7,7,0,18.41,18.40909090909091,True
+Research_Development,Tanjung Redeb [IDN; UCDB 7972],7,7,0,7.95,7.954545454545454,True
+Research_Development,Tanta [EGY; UCDB 3191],7,7,0,22.5,22.5,True
+Research_Development,Tanuku [IND; UCDB 10514],7,7,0,13.75,13.75,True
+Research_Development,Tanur [IND; UCDB 9278],7,7,0,12.0,12.0,True
+Research_Development,Taojiang County [CHN; UCDB 10005],7,7,0,35.58,35.57692307692308,True
+Research_Development,Taonan [CHN; UCDB 8801],6,6,0,30.83,30.833333333333332,True
+Research_Development,Taourirt [MAR; UCDB 4741],6,6,0,13.75,13.75,True
+Research_Development,Tapachula [MEX; UCDB 6756],7,7,0,42.05,42.04545454545455,True
+Research_Development,Taranto [ITA; UCDB 5222],6,6,0,45.83,45.833333333333336,True
+Research_Development,Tarapoto [PER; UCDB 2404],6,6,0,24.72,24.72222222222222,True
+Research_Development,Tarapur [IND; UCDB 10966],6,6,0,27.5,27.5,True
+Research_Development,Taraz [KAZ; UCDB 2592],6,6,0,39.32,39.31818181818182,True
+Research_Development,Tarija [BOL; UCDB 1163],7,7,0,29.17,29.166666666666668,True
+Research_Development,Tarim [YEM; UCDB 5390],8,8,0,2.5,2.5,True
+Research_Development,Tarinkot [AFG; UCDB 3730],8,8,0,2.5,2.5,True
+Research_Development,Tarkeshwar [IND; UCDB 11332],6,6,0,12.5,12.5,True
+Research_Development,Termez [UZB; UCDB 3422],8,8,0,7.0,7.0,True
+Research_Development,Ternate [IDN; UCDB 8317],8,8,0,12.92,12.916666666666666,True
+Research_Development,Ternopil [UKR; UCDB 1410],6,6,0,42.5,42.5,True
+Research_Development,Terrassa [ESP; UCDB 4978],6,6,0,62.5,62.5,True
+Research_Development,Tessaoua [NER; UCDB 2629],8,8,0,6.88,6.875,True
+Research_Development,Tete [MOZ; UCDB 1325],6,6,0,16.79,16.785714285714285,True
+Research_Development,Texcoco de Mora [MEX; UCDB 5687],7,7,0,45.5,45.5,True
+Research_Development,Texmelucan [MEX; UCDB 5813],8,8,0,32.5,32.5,True
+Research_Development,Teziutlán [MEX; UCDB 6284],6,6,0,25.0,25.0,True
+Research_Development,Tezpur [IND; UCDB 11520],7,7,0,38.41,38.40909090909091,True
+Research_Development,Teófilo Otoni [BRA; UCDB 7967],8,8,0,10.0,10.0,True
+Research_Development,Tha Chang [THA; UCDB 3637],8,8,0,8.0,8.0,True
+Research_Development,Thakurdwara [IND; UCDB 8686],8,8,0,12.92,12.916666666666666,True
+Research_Development,Thakurgaon [BGD; UCDB 169],8,8,0,8.5,8.5,True
+Research_Development,Thalaiyuthu [IND; UCDB 9838],8,8,0,2.5,2.5,True
+Research_Development,Thalassery [IND; UCDB 9150],6,6,0,14.72,14.722222222222221,True
+Research_Development,Thana [PAK; UCDB 5205],8,8,0,10.83,10.833333333333334,True
+Research_Development,Thanh Hoá [VNM; UCDB 2917],7,7,0,31.67,31.666666666666668,True
+Research_Development,Thanjavur [IND; UCDB 10132],8,8,0,30.42,30.416666666666668,True
+Research_Development,Thanlyin [MMR; UCDB 5318],7,7,0,11.25,11.25,True
+Research_Development,Tshikapa [COD; UCDB 3562],8,8,0,2.5,2.5,True
+Research_Development,Tshimbalanga [COD; UCDB 4676],8,8,0,2.5,2.5,True
+Research_Development,Tshimbulu [COD; UCDB 4639],8,8,0,2.5,2.5,True
+Research_Development,Tsuchiura [JPN; UCDB 6182],6,6,0,64.17,64.16666666666667,True
+Research_Development,Tual [IDN; UCDB 8352],8,8,0,10.96,10.961538461538462,True
+Research_Development,Tuban [IDN; UCDB 7393],6,6,0,29.32,29.318181818181817,True
+Research_Development,Tubruq [LBY; UCDB 1608],8,8,0,7.12,7.115384615384615,True
+Research_Development,Tucson [USA; UCDB 4843],6,6,0,79.38,79.375,True
+Research_Development,Tucupita [VEN; UCDB 4702],8,8,0,10.42,10.416666666666666,True
+Research_Development,Tucuruí [BRA; UCDB 3840],8,8,0,29.29,29.285714285714285,True
+Research_Development,Wuhu [CHN; UCDB 10927],8,8,0,60.5,60.5,True
+Research_Development,Wuhua [CHN; UCDB 11303],6,6,0,46.79,46.785714285714285,True
+Research_Development,Wukari [NGA; UCDB 8409],6,6,0,16.07,16.071428571428573,True
+Research_Development,Wulian [CHN; UCDB 10303],6,6,0,39.72,39.72222222222222,True
+Research_Development,Wuppertal [DEU; UCDB 1293],8,8,0,70.58,70.57692307692308,True
+Research_Development,Wuqing [CHN; UCDB 9069],8,8,0,64.5,64.5,True
+Research_Development,Wuwei [CHN; UCDB 3686],6,6,0,38.61,38.611111111111114,True
+Research_Development,Wuwei [CHN; UCDB 10855],6,6,0,29.0,29.0,True
+Research_Development,Wuxue [CHN; UCDB 10611],6,6,0,52.5,52.5,True
+Research_Development,Wuzhong [CHN; UCDB 4997],6,6,0,51.94,51.94444444444444,True
+Research_Development,Zhob [PAK; UCDB 2385],6,6,0,5.0,5.0,True
+Research_Development,Zhodzina [BLR; UCDB 974],6,6,0,24.32,24.318181818181817,True
+Research_Development,Zhong [CHN; UCDB 8825],6,6,0,15.36,15.357142857142858,True
+Research_Development,Zhongjiang [CHN; UCDB 6957],6,6,0,40.68,40.68181818181818,True
+Research_Development,Zhongmu County [CHN; UCDB 9401],6,6,0,37.5,37.5,True
+Research_Development,Zhongwei [CHN; UCDB 4581],6,6,0,45.0,45.0,True
+Research_Development,Zhongxiang [CHN; UCDB 9687],6,6,0,34.32,34.31818181818182,True
+Research_Development,Zhoucun [CHN; UCDB 9773],6,6,0,41.59,41.59090909090909,True
+Research_Development,Zhoukou [CHN; UCDB 9703],6,6,0,43.5,43.5,True
+Research_Development,Zhoukoudian [CHN; UCDB 8795],6,6,0,39.5,39.5,True
+Research_Development,Zhuanghe [CHN; UCDB 10251],7,7,0,22.5,22.5,True
+Research_Development,Zhuhai [Macau] [CHN; UCDB 11079],8,8,0,66.79,66.78571428571429,True
+Research_Development,Zhuji [CHN; UCDB 11409],6,6,0,40.0,40.0,True
+Research_Development,Zhujing [CHN; UCDB 11429],7,7,0,15.83,15.833333333333334,True
+Research_Development,Zhukovsky [RUS; UCDB 3246],8,8,0,47.5,47.5,True
+Research_Development,Zhumadian [CHN; UCDB 9685],8,8,0,24.77,24.772727272727273,True
+Research_Development,Zhuozhou [CHN; UCDB 8841],7,7,0,28.61,28.61111111111111,True
+Research_Development,Zhuzhou [CHN; UCDB 10323],8,8,0,64.29,64.28571428571429,True
+Research_Development,Zhytomyr [UKR; UCDB 1879],7,7,0,24.72,24.72222222222222,True
+Research_Development,Zibo [CHN; UCDB 9801],7,7,0,59.42,59.42307692307692,True

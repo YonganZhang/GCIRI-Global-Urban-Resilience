@@ -1,0 +1,4 @@
+route,r1,r2,adjusted,kept,kept_models,drop_models,evidence_weights,kept_valid,fallback_votes,cells
+fallback,2105,1500,995,505,0,0,0,0,1500,280
+ordinary,806663,750357,504978,245396,747635,86493,747635,668968,0,104266
+rescue,7399,7127,4864,2264,6934,826,0,6336,0,970

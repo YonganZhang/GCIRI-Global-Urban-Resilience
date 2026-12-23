@@ -13,7 +13,6 @@ V=ROOT/'_pipelines/01_baseline_gciri/outputs/v29_full5862_cardona_detaut_2026111
 PAPER=ROOT/'_paper/gciri_full5862_spine_20260704'
 OUT=PAPER/'external_validation_v29_20261114'
 LOCAL=ROOT/'_data/external_validation_v29'
-SIB=ROOT.parent/'自己-严老师的能源安全指数-6b51dd/data'
 CAP=['gciri','absorptive_strength','response_strength','restorative_strength']
 ROWS=[];INPUTS={};MATCHES={}
 def load(p):
@@ -36,11 +35,6 @@ def demean(d,cols):
 
 def main():
  OUT.mkdir(parents=True,exist_ok=True);LOCAL.mkdir(parents=True,exist_ok=True)
- # Copy explicitly allowed read-only sibling sources, never mutate the sibling.
- sources=[SIB/'processed/cesi_master_indicators_poc500.csv',SIB/'processed/cesi_indicator_c2_wb_outage_poc500.csv']+list((SIB/'raw/indicators/world_bank').glob('*_wb_*.csv'))
- sources=[p for p in sources if p.name.startswith('cesi_') or any(t in p.name for t in ['outages_per','firms_pct','value_lost','td_loss'])]
- for src in sources:
-  if src.exists():shutil.copy2(src,LOCAL/src.name)
  c=load(V/'analysis/full_gciri_with_meta.csv');assert len(c)==5862 and c.city.is_unique
  master=load(ROOT/'_outputs/master_v27_6/master_v28_ucdb.parquet');c=c.merge(master[['ucdb_id','exp_ntl_city__RAW']],on='ucdb_id',how='left',validate='one_to_one');c['log_ntl']=np.log1p(c.exp_ntl_city__RAW)
  dm=demean(c,CAP+['r_ph_city','log_ntl']);assert len(dm)==5819 and dm.iso3.nunique()==127
@@ -72,9 +66,8 @@ def main():
  # Conservative name matching: explicit historic mapping, then unique normalized city name.
  mapping=load(LOCAL/'city_name_mapping.csv');names={}
  for row in c.itertuples():names.setdefault(key(row.city_name),[]).append(row)
- for filename,cols,mapcol in [('eiu_safe_cities_2024.csv',['raw_score','infra_security','health_security'],'eiu_safe_name'),('numbeo_qol_2024.csv',['qol_index','pollution','purchasing_power'],'numbeo_name')]:
-  src=ROOT/'代码/pipeline_v25/data/external_validation'/filename
-  if src.exists():shutil.copy2(src,LOCAL/filename)
+ for filename,cols,mapcol in [('numbeo_qol_2024.csv',['qol_index','pollution','purchasing_power'],'numbeo_name')]:
+  if not (LOCAL/filename).exists():continue
   e=load(LOCAL/filename).drop_duplicates('city_name_external');matched=[];unmatched=[]
   maps={str(row[mapcol]):row for _,row in mapping.dropna(subset=[mapcol]).iterrows()}
   for _,row in e.iterrows():
@@ -87,24 +80,26 @@ def main():
   m=pd.DataFrame(matched).drop_duplicates('city');m.to_csv(OUT/(filename.replace('.csv','_matches.csv')),index=False);MATCHES[filename]={'source_unique':len(e),'matched_unique':len(m),'unmatched':unmatched,'rule':'explicit mapping or unique accent/punctuation-normalized name, restricted ISO3 where known'}
   for col in cols:
    for x in CAP:corr(m,x,col,'city-benchmark',filename)
- # Observational historical run contrast, not a randomized retrieval-only ablation.
- old=V.parent/'v28_b50_7council_20260530';off=V.parent/'v28_b50_post_cityf_fix_20260603_000552';a=load(old/'step_05_consul.csv');z=load(off/'step_05_consul.csv');m=a[['city','indicator','mean_score']].merge(z[['city','indicator','mean_score']],on=['city','indicator'],suffixes=('_retrieval','_off'),validate='one_to_one');assert len(m)==900 and m.mean_score_retrieval.between(0,100).all();corr(m,'mean_score_retrieval','mean_score_off','50-city-retrieval-cross-run','cell-level');cm=m.groupby('city')[['mean_score_retrieval','mean_score_off']].mean();corr(cm,'mean_score_retrieval','mean_score_off','50-city-retrieval-cross-run','city-mean')
- retrieval={'n_cells':len(m),'n_cities':len(cm),'cell_MAE_0_100':float(abs(m.mean_score_retrieval-m.mean_score_off).mean()),'cell_MAD_0_100':float(np.median(abs(m.mean_score_retrieval-m.mean_score_off))),'city_MAE_0_100':float(abs(cm.mean_score_retrieval-cm.mean_score_off).mean()),'city_MAD_0_100':float(np.median(abs(cm.mean_score_retrieval-cm.mean_score_off))),'confounding':'historical runs differ in dates, council coverage and pipeline corrections; association is not a causal retrieval-only effect'}
- sys.path.insert(0,str(ROOT/'_pipelines/01_baseline_gciri'));from evidence_quality import detect_city_evidence_marker,CITY_EVIDENCE_RE
- retrieval['CITY_EVIDENCE_RE']=CITY_EVIDENCE_RE.pattern;retrieval['evidence']={}
- for label,path in [('audit',old),('baseline',V)]:
-  for stage in ['r1','r2']:
-   e=load(path/f'step_{"03" if stage=="r1" else "04"}_{stage}.csv');retrieval['evidence'][label+'_'+stage]={'n':len(e),'labels_pct':(e.evidence_strength.fillna('missing').value_counts(normalize=True)*100).to_dict(),'valid_labels_pct':(e.evidence_strength.dropna().value_counts(normalize=True)*100).to_dict(),'no_lexical_marker_pct':float((~e.reasoning.map(detect_city_evidence_marker)).mean()*100) if 'reasoning' in e else float((~e.city_evidence_marker.astype(bool)).mean()*100)}
- tavily=old/'step_02_tavily.yml';import yaml
- t=yaml.safe_load(tavily.read_text());retrieval['tavily_artifact']={'sha256':hashlib.sha256(tavily.read_bytes()).hexdigest(),'n_cities':t.get('n_cities'),'n_missing':t.get('n_missing'),'nonempty_contexts':sum(bool(v) for v in t.get('tavily',{}).values())}
- # Record the actual code injection switches without inferring historical booleans from current defaults.
- retrieval['historical_config_files']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in old.glob('*meta.yml')};retrieval['injection_note']='All50 step02 contexts exist. Historical commit e8528f9 prompt_builder.py lines214-222 gates injection on _include_tavily or LLM_INCLUDE_TAVILY; the persisted run metadata does not record that switch. Therefore injection into actual prompts is not independently established by the context file alone.'
- normc={key(row.city_name):row for row in c.itertuples()};align=[]
- for name in cm.index:
-  hits=[row for row in c.itertuples() if row.city_name==name]
-  if not hits:hits=[normc[key(name)]] if key(name) in normc else []
-  if len(hits)==1:align.append({'audit_city':name,'city':hits[0].city,'iso3':hits[0].iso3,'ucdb_id':hits[0].ucdb_id})
- pd.DataFrame(align).to_csv(OUT/'audit50_v29_alignment.csv',index=False);retrieval['v29_name_alignment_n']=len(align);retrieval['v29_unmatched_names']=sorted(set(cm.index)-{a['audit_city'] for a in align})
+ # Optional historical 50-city retrieval contrast (omitted in standalone public release).
+ old=V.parent/'v28_b50_7council_20260530';off=V.parent/'v28_b50_post_cityf_fix_20260603_000552'
+ retrieval={'status':'skipped_in_standalone_public_release'}
+ if old.exists() and off.exists():
+  a=load(old/'step_05_consul.csv');z=load(off/'step_05_consul.csv');m=a[['city','indicator','mean_score']].merge(z[['city','indicator','mean_score']],on=['city','indicator'],suffixes=('_retrieval','_off'),validate='one_to_one');assert len(m)==900 and m.mean_score_retrieval.between(0,100).all();corr(m,'mean_score_retrieval','mean_score_off','50-city-retrieval-cross-run','cell-level');cm=m.groupby('city')[['mean_score_retrieval','mean_score_off']].mean();corr(cm,'mean_score_retrieval','mean_score_off','50-city-retrieval-cross-run','city-mean')
+  retrieval={'n_cells':len(m),'n_cities':len(cm),'cell_MAE_0_100':float(abs(m.mean_score_retrieval-m.mean_score_off).mean()),'cell_MAD_0_100':float(np.median(abs(m.mean_score_retrieval-m.mean_score_off))),'city_MAE_0_100':float(abs(cm.mean_score_retrieval-cm.mean_score_off).mean()),'city_MAD_0_100':float(np.median(abs(cm.mean_score_retrieval-cm.mean_score_off))),'confounding':'historical runs differ in dates, council coverage and pipeline corrections; association is not a causal retrieval-only effect'}
+  sys.path.insert(0,str(ROOT/'_pipelines/01_baseline_gciri'));from evidence_quality import detect_city_evidence_marker,CITY_EVIDENCE_RE
+  retrieval['CITY_EVIDENCE_RE']=CITY_EVIDENCE_RE.pattern;retrieval['evidence']={}
+  for label,path in [('audit',old),('baseline',V)]:
+   for stage in ['r1','r2']:
+    e=load(path/f'step_{"03" if stage=="r1" else "04"}_{stage}.csv');retrieval['evidence'][label+'_'+stage]={'n':len(e),'labels_pct':(e.evidence_strength.fillna('missing').value_counts(normalize=True)*100).to_dict(),'valid_labels_pct':(e.evidence_strength.dropna().value_counts(normalize=True)*100).to_dict(),'no_lexical_marker_pct':float((~e.reasoning.map(detect_city_evidence_marker)).mean()*100) if 'reasoning' in e else float((~e.city_evidence_marker.astype(bool)).mean()*100)}
+  tavily=old/'step_02_tavily.yml';import yaml
+  t=yaml.safe_load(tavily.read_text());retrieval['tavily_artifact']={'sha256':hashlib.sha256(tavily.read_bytes()).hexdigest(),'n_cities':t.get('n_cities'),'n_missing':t.get('n_missing'),'nonempty_contexts':sum(bool(v) for v in t.get('tavily',{}).values())}
+  retrieval['historical_config_files']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in old.glob('*meta.yml')}
+  normc={key(row.city_name):row for row in c.itertuples()};align=[]
+  for name in cm.index:
+   hits=[row for row in c.itertuples() if row.city_name==name]
+   if not hits:hits=[normc[key(name)]] if key(name) in normc else []
+   if len(hits)==1:align.append({'audit_city':name,'city':hits[0].city,'iso3':hits[0].iso3,'ucdb_id':hits[0].ucdb_id})
+  pd.DataFrame(align).to_csv(OUT/'audit50_v29_alignment.csv',index=False);retrieval['v29_name_alignment_n']=len(align);retrieval['v29_unmatched_names']=sorted(set(cm.index)-{a['audit_city'] for a in align})
  # Full precision versus stored modes and exact tie policies.
  mode=load(PAPER/'result4_mode_validation_20261112_211732/city_mode_table.csv');strength=['absorptive_strength','response_strength','restorative_strength'];v=c[strength].to_numpy();vm=mode[strength].to_numpy();mega=c[c.pop_2025>=1e7];gap=mega[strength[1:]].min(axis=1)-mega[strength[0]]
  facts={'countries_ge3':127,'cities_ge3':len(dm),'city_coverage_pct':len(dm)/len(c)*100,'population_coverage_pct':dm.pop_2025.sum()/c.pop_2025.sum()*100,'megacities':len(mega),'megacity_positive_gap_gt001':int((gap>.01).sum()),'megacity_exact_zero_gap':int((gap==0).sum()),'megacity_negative_gap':int((gap<0).sum()),'megacity_deterministic_weakest':dict(zip(strength,np.bincount(np.argmin(mega[strength].to_numpy(),axis=1),minlength=3).tolist())),'full_precision_exact_minimum_ties':int(((v==v.min(axis=1)[:,None]).sum(axis=1)>1).sum()),'stored_exact_minimum_ties':int(((vm==vm.min(axis=1)[:,None]).sum(axis=1)>1).sum()),'rounded_two_decimal_minimum_ties':int(((np.round(vm,2)==np.round(vm,2).min(axis=1)[:,None]).sum(axis=1)>1).sum()),'stored_nearties_0011':int(((vm-vm.min(axis=1)[:,None]<=.011+1e-9).sum(axis=1)>1).sum())}
